@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="330" viewBox="0 0 640 330" role="img" aria-label="Author Tests: Story to reviewed test cases" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">
+<title>Author Tests: Story to reviewed test cases</title>
+<defs>
+  <linearGradient id="c-author-tests-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c0f1c"/><stop offset="1" stop-color="#1b1530"/></linearGradient>
+  <radialGradient id="c-author-tests-glow" cx="1" cy="0" r="0.9"><stop offset="0" stop-color="#ff4d5e" stop-opacity=".22"/><stop offset="1" stop-color="#ff4d5e" stop-opacity="0"/></radialGradient>
+  <pattern id="c-author-tests-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#ffffff" fill-opacity=".06"/></pattern>
+</defs>
+<rect width="640" height="330" rx="24" fill="url(#c-author-tests-bg)"/>
+<rect width="640" height="330" rx="24" fill="url(#c-author-tests-dots)"/>
+<rect width="640" height="330" rx="24" fill="url(#c-author-tests-glow)"/>
+<rect x=".5" y=".5" width="639" height="329" rx="24" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
+<rect x="44" y="40" width="96" height="96" rx="24" fill="#ff4d5e" fill-opacity=".14" stroke="#ff4d5e" stroke-opacity=".5"/>
+<g transform="translate(64 60) scale(2.3333333333333335)" fill="#ff4d5e"><path d="M16.54 11 13 7.46l1.41-1.41 2.12 2.12 4.24-4.24 1.41 1.41zM11 7H2v2h9zm10 6.41L19.59 12 17 14.59 14.41 12 13 13.41 15.59 16 13 18.59 14.41 20 17 17.41 19.59 20 21 18.59 18.41 16zM11 15H2v2h9z"/></g>
+<text x="164" y="88" font-size="31" font-weight="700" fill="#ffffff">Author Tests</text>
+<text x="164" y="118" font-size="17" font-weight="500" fill="#ff4d5e">Story to reviewed test cases</text>
+<text x="44" y="182" font-size="15.5" fill="#d4cfe6">An Analyst reads the story, your knowledge base and the linked</text>
+<text x="44" y="205" font-size="15.5" fill="#d4cfe6">code; a Tester drafts cases in your house style and drops</text>
+<text x="44" y="228" font-size="15.5" fill="#d4cfe6">duplicates of existing ones.</text>
+<rect x="44" y="268" width="84.32" height="27" rx="13.5" fill="#e6e2f5" fill-opacity="0" stroke="#e6e2f5" stroke-opacity=".55"/>
+<text x="86.16" y="284" text-anchor="middle" font-size="13" font-weight="600" fill="#e6e2f5">3 agents</text><rect x="138.32" y="268" width="114.47999999999999" height="27" rx="13.5" fill="#e6e2f5" fill-opacity="0" stroke="#e6e2f5" stroke-opacity=".55"/>
+<text x="195.56" y="284" text-anchor="middle" font-size="13" font-weight="600" fill="#e6e2f5">Human review</text><rect x="262.79999999999995" y="268" width="174.79999999999998" height="27" rx="13.5" fill="#e6e2f5" fill-opacity="0" stroke="#e6e2f5" stroke-opacity=".55"/>
+<text x="350.19999999999993" y="284" text-anchor="middle" font-size="13" font-weight="600" fill="#e6e2f5">Pushes to Test Plans</text>
+</svg>

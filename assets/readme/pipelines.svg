@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-label="Two agent pipelines: Author Tests (Analyst, Tester, human review, publish) and Find Bugs (Analyst, Code Verifier, Bug Writer, human review, publish)" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">
+<title>Two agent pipelines: Author Tests (Analyst, Tester, human review, publish) and Find Bugs (Analyst, Code Verifier, Bug Writer, human review, publish)</title>
+<defs>
+  <linearGradient id="pipe-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c0f1c"/><stop offset="1" stop-color="#1b1530"/></linearGradient>
+  <radialGradient id="pipe-glow" cx="1" cy="0" r="0.9"><stop offset="0" stop-color="#ff4d5e" stop-opacity=".22"/><stop offset="1" stop-color="#ff4d5e" stop-opacity="0"/></radialGradient>
+  <pattern id="pipe-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#ffffff" fill-opacity=".06"/></pattern>
+</defs>
+<rect width="1280" height="420" rx="26" fill="url(#pipe-bg)"/>
+<rect width="1280" height="420" rx="26" fill="url(#pipe-dots)"/>
+<rect width="1280" height="420" rx="26" fill="url(#pipe-glow)"/>
+<rect x=".5" y=".5" width="1279" height="419" rx="26" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
+<text x="64" y="64" font-size="14" font-weight="700" letter-spacing="2.5" fill="#ff4d5e">INSIDE THE AI</text>
+<text x="64" y="100" font-size="28" font-weight="700" fill="#ffffff">Specialised agents, and a person before every write</text>
+<text x="64" y="166" font-size="18" font-weight="700" fill="#ffffff">Author Tests</text>
+<text x="64" y="189" font-size="13.5" fill="#9a93b5">story → test cases</text><rect x="250" y="132" width="176" height="78" rx="16" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".12"/>
+<g transform="translate(266 148) scale(0.9166666666666666)" fill="#ff8fa0"><path d="M7 9H2V7h5zm0 3H2v2h5zm13.59 7-3.83-3.83c-.8.52-1.74.83-2.76.83-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5c0 1.02-.31 1.96-.83 2.75L22 17.59zM17 11c0-1.65-1.35-3-3-3s-3 1.35-3 3 1.35 3 3 3 3-1.35 3-3M2 19h10v-2H2z"/></g>
+<text x="296" y="165" font-size="15.5" font-weight="700" fill="#ffffff">Analyst</text>
+<text x="266" y="192" font-size="13" fill="#d4cfe6">Rules, edge cases, gaps</text>
+<path d="M432 171H456m-8 -8 8 8-8 8" fill="none" stroke="#ff8fa0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="462" y="132" width="176" height="78" rx="16" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".12"/>
+<g transform="translate(478 148) scale(0.9166666666666666)" fill="#ff8fa0"><path d="M16.54 11 13 7.46l1.41-1.41 2.12 2.12 4.24-4.24 1.41 1.41zM11 7H2v2h9zm10 6.41L19.59 12 17 14.59 14.41 12 13 13.41 15.59 16 13 18.59 14.41 20 17 17.41 19.59 20 21 18.59 18.41 16zM11 15H2v2h9z"/></g>
+<text x="508" y="165" font-size="15.5" font-weight="700" fill="#ffffff">Tester</text>
+<text x="478" y="192" font-size="13" fill="#d4cfe6">House-style test cases</text>
+<path d="M644 171H668m-8 -8 8 8-8 8" fill="none" stroke="#ff8fa0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="674" y="132" width="176" height="78" rx="16" fill="#ff4d5e" fill-opacity=".1" stroke="#ff4d5e" stroke-opacity=".7"/>
+<g transform="translate(690 148) scale(0.9166666666666666)" fill="#ff4d5e"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5zm-2 16-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9z"/></g>
+<text x="720" y="165" font-size="15.5" font-weight="700" fill="#ffffff">Review</text>
+<text x="690" y="192" font-size="13" fill="#d4cfe6">Edit, refine, approve</text>
+<path d="M856 171H880m-8 -8 8 8-8 8" fill="none" stroke="#ff8fa0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="886" y="132" width="214" height="78" rx="16" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".12"/>
+<g transform="translate(902 148) scale(0.9166666666666666)" fill="#ff8fa0"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></g>
+<text x="932" y="165" font-size="15.5" font-weight="700" fill="#ffffff">Publish</text>
+<text x="902" y="192" font-size="13" fill="#d4cfe6">Test Case, suite, link</text>
+
+<text x="64" y="296" font-size="18" font-weight="700" fill="#ffffff">Find Bugs</text>
+<text x="64" y="319" font-size="13.5" fill="#9a93b5">behaviour → bug reports</text><rect x="250" y="262" width="158" height="78" rx="16" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".12"/>
+<g transform="translate(266 278) scale(0.9166666666666666)" fill="#ffb08f"><path d="M7 9H2V7h5zm0 3H2v2h5zm13.59 7-3.83-3.83c-.8.52-1.74.83-2.76.83-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5c0 1.02-.31 1.96-.83 2.75L22 17.59zM17 11c0-1.65-1.35-3-3-3s-3 1.35-3 3 1.35 3 3 3 3-1.35 3-3M2 19h10v-2H2z"/></g>
+<text x="296" y="295" font-size="15.5" font-weight="700" fill="#ffffff">Analyst</text>
+<text x="266" y="322" font-size="13" fill="#d4cfe6">Expected behaviour</text>
+<path d="M414 301H438m-8 -8 8 8-8 8" fill="none" stroke="#ffb08f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="444" y="262" width="184" height="78" rx="16" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".12"/>
+<g transform="translate(460 278) scale(0.9166666666666666)" fill="#ffb08f"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6z"/></g>
+<text x="490" y="295" font-size="15.5" font-weight="700" fill="#ffffff">Code Verifier</text>
+<text x="460" y="322" font-size="13" fill="#d4cfe6">Pass, fail, inconclusive</text>
+<path d="M634 301H658m-8 -8 8 8-8 8" fill="none" stroke="#ffb08f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="664" y="262" width="184" height="78" rx="16" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".12"/>
+<g transform="translate(680 278) scale(0.9166666666666666)" fill="#ffb08f"><path d="M20 8h-2.81c-.45-.78-1.07-1.45-1.82-1.96L17 4.41 15.59 3l-2.17 2.17C12.96 5.06 12.49 5 12 5s-.96.06-1.41.17L8.41 3 7 4.41l1.62 1.63C7.88 6.55 7.26 7.22 6.81 8H4v2h2.09c-.05.33-.09.66-.09 1v1H4v2h2v1c0 .34.04.67.09 1H4v2h2.81c1.04 1.79 2.97 3 5.19 3s4.15-1.21 5.19-3H20v-2h-2.09c.05-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.04-.67-.09-1H20zm-6 8h-4v-2h4zm0-4h-4v-2h4z"/></g>
+<text x="710" y="295" font-size="15.5" font-weight="700" fill="#ffffff">Bug Writer</text>
+<text x="680" y="322" font-size="13" fill="#d4cfe6">Repro, severity, fix hint</text>
+<path d="M854 301H878m-8 -8 8 8-8 8" fill="none" stroke="#ffb08f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="884" y="262" width="158" height="78" rx="16" fill="#ff4d5e" fill-opacity=".1" stroke="#ff4d5e" stroke-opacity=".7"/>
+<g transform="translate(900 278) scale(0.9166666666666666)" fill="#ff4d5e"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5zm-2 16-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9z"/></g>
+<text x="930" y="295" font-size="15.5" font-weight="700" fill="#ffffff">Review</text>
+<text x="900" y="322" font-size="13" fill="#d4cfe6">Edit and approve</text>
+<path d="M1048 301H1072m-8 -8 8 8-8 8" fill="none" stroke="#ffb08f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1078" y="262" width="150" height="78" rx="16" fill="#ffffff" fill-opacity=".05" stroke="#ffffff" stroke-opacity=".12"/>
+<g transform="translate(1094 278) scale(0.9166666666666666)" fill="#ffb08f"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></g>
+<text x="1124" y="295" font-size="15.5" font-weight="700" fill="#ffffff">Publish</text>
+<text x="1094" y="322" font-size="13" fill="#d4cfe6">Bug, story link</text>
+
+<text x="64" y="398" font-size="13.5" fill="#9a93b5">Every agent runs on the provider you pick in the app bar: Claude Code CLI, GitHub Copilot CLI, Cursor CLI, Anthropic API, Azure OpenAI, any OpenAI-compatible endpoint, or Ollama.</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="460" viewBox="0 0 1280 460" role="img" aria-label="Redline: AI-assisted quality engineering for Azure DevOps teams, from user story to reviewed test cases, bug reports, automation runs and reports" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">
+<title>Redline: AI-assisted quality engineering for Azure DevOps teams, from user story to reviewed test cases, bug reports, automation runs and reports</title>
+<defs>
+  <linearGradient id="hero-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c0f1c"/><stop offset="1" stop-color="#1b1530"/></linearGradient>
+  <radialGradient id="hero-glow" cx="1" cy="0" r="0.9"><stop offset="0" stop-color="#ff4d5e" stop-opacity=".22"/><stop offset="1" stop-color="#ff4d5e" stop-opacity="0"/></radialGradient>
+  <pattern id="hero-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#ffffff" fill-opacity=".06"/></pattern>
+</defs>
+<rect width="1280" height="460" rx="30" fill="url(#hero-bg)"/>
+<rect width="1280" height="460" rx="30" fill="url(#hero-dots)"/>
+<rect width="1280" height="460" rx="30" fill="url(#hero-glow)"/>
+<rect x=".5" y=".5" width="1279" height="459" rx="30" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
+<text x="72" y="96" font-size="15" font-weight="700" letter-spacing="3" fill="#9a93b5">AI-ASSISTED QUALITY ENGINEERING</text>
+<text x="70" y="168" font-size="76" font-weight="800" letter-spacing="-1" fill="#ffffff">Redline</text>
+<rect x="74" y="186" width="292" height="5" rx="2.5" fill="#ff4d5e"/>
+<text x="72" y="236" font-size="25" font-weight="500" fill="#d4cfe6">From user story to reviewed test cases,</text>
+<text x="72" y="268" font-size="25" font-weight="500" fill="#d4cfe6">bug reports, automation runs and reports.</text>
+<text x="72" y="304" font-size="16" fill="#9a93b5">Self-hosted for Azure DevOps teams · a person approves every write</text>
+<rect x="72" y="324" width="69.24" height="27" rx="13.5" fill="#c9c3e6" fill-opacity="0.16" stroke="#c9c3e6" stroke-opacity=".55"/>
+<text x="106.62" y="340" text-anchor="middle" font-size="13" font-weight="600" fill="#c9c3e6">.NET 8</text><rect x="151.24" y="324" width="84.32" height="27" rx="13.5" fill="#c9c3e6" fill-opacity="0.16" stroke="#c9c3e6" stroke-opacity=".55"/>
+<text x="193.4" y="340" text-anchor="middle" font-size="13" font-weight="600" fill="#c9c3e6">React 19</text><rect x="245.56" y="324" width="122.02" height="27" rx="13.5" fill="#c9c3e6" fill-opacity="0.16" stroke="#c9c3e6" stroke-opacity=".55"/>
+<text x="306.57" y="340" text-anchor="middle" font-size="13" font-weight="600" fill="#c9c3e6">PostgreSQL 16</text><rect x="377.58" y="324" width="137.1" height="27" rx="13.5" fill="#c9c3e6" fill-opacity="0.16" stroke="#c9c3e6" stroke-opacity=".55"/>
+<text x="446.13" y="340" text-anchor="middle" font-size="13" font-weight="600" fill="#c9c3e6">7 LLM providers</text><rect x="524.68" y="324" width="99.39999999999999" height="27" rx="13.5" fill="#c9c3e6" fill-opacity="0.16" stroke="#c9c3e6" stroke-opacity=".55"/>
+<text x="574.38" y="340" text-anchor="middle" font-size="13" font-weight="600" fill="#c9c3e6">Playwright</text>
+<path d="M72 372H730" stroke="#ff4d5e" stroke-width="1.6" stroke-dasharray="6 6" stroke-opacity=".75"/>
+<text x="730" y="392" text-anchor="end" font-size="11" font-weight="700" letter-spacing="2" fill="#ff4d5e">QUALITY BAR</text>
+<polyline points="72,392 130,384 188,388 246,372 304,378 362,366 420,370 478,360 536,364 594,354 652,358 710,350" fill="none" stroke="#c9c3e6" stroke-opacity=".5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="710" cy="350" r="4" fill="#c9c3e6" fill-opacity=".8"/>
+<rect x="812" y="52" width="120" height="106" rx="24" fill="#ff4d5e" fill-opacity=".12" stroke="#ff4d5e" stroke-opacity=".45"/>
+<g transform="translate(850 70) scale(1.8333333333333333)" fill="#ff4d5e"><path d="M16.54 11 13 7.46l1.41-1.41 2.12 2.12 4.24-4.24 1.41 1.41zM11 7H2v2h9zm10 6.41L19.59 12 17 14.59 14.41 12 13 13.41 15.59 16 13 18.59 14.41 20 17 17.41 19.59 20 21 18.59 18.41 16zM11 15H2v2h9z"/></g><text x="872" y="142" text-anchor="middle" font-size="12" font-weight="600" fill="#d4cfe6">Author Tests</text>
+<rect x="952" y="52" width="120" height="106" rx="24" fill="#ff8a5c" fill-opacity=".12" stroke="#ff8a5c" stroke-opacity=".45"/>
+<g transform="translate(990 70) scale(1.8333333333333333)" fill="#ff8a5c"><path d="M20 8h-2.81c-.45-.78-1.07-1.45-1.82-1.96L17 4.41 15.59 3l-2.17 2.17C12.96 5.06 12.49 5 12 5s-.96.06-1.41.17L8.41 3 7 4.41l1.62 1.63C7.88 6.55 7.26 7.22 6.81 8H4v2h2.09c-.05.33-.09.66-.09 1v1H4v2h2v1c0 .34.04.67.09 1H4v2h2.81c1.04 1.79 2.97 3 5.19 3s4.15-1.21 5.19-3H20v-2h-2.09c.05-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.04-.67-.09-1H20zm-6 8h-4v-2h4zm0-4h-4v-2h4z"/></g><text x="1012" y="142" text-anchor="middle" font-size="12" font-weight="600" fill="#d4cfe6">Find Bugs</text>
+<rect x="1092" y="52" width="120" height="106" rx="24" fill="#f472b6" fill-opacity=".12" stroke="#f472b6" stroke-opacity=".45"/>
+<g transform="translate(1130 70) scale(1.8333333333333333)" fill="#f472b6"><path d="m19 9 1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25z"/></g><text x="1152" y="142" text-anchor="middle" font-size="12" font-weight="600" fill="#d4cfe6">QA Loop</text>
+<rect x="812" y="176" width="120" height="106" rx="24" fill="#a78bfa" fill-opacity=".12" stroke="#a78bfa" stroke-opacity=".45"/>
+<g transform="translate(850 194) scale(1.8333333333333333)" fill="#a78bfa"><path d="M20 4H4c-1.11 0-2 .9-2 2v12c0 1.1.89 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.89-2-2-2m0 14H4V8h16zm-2-1h-6v-2h6zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4z"/></g><text x="872" y="266" text-anchor="middle" font-size="12" font-weight="600" fill="#d4cfe6">Scripts Board</text>
+<rect x="952" y="176" width="120" height="106" rx="24" fill="#60a5fa" fill-opacity=".12" stroke="#60a5fa" stroke-opacity=".45"/>
+<g transform="translate(990 194) scale(1.8333333333333333)" fill="#60a5fa"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2M9.5 16.5v-9l7 4.5z"/></g><text x="1012" y="266" text-anchor="middle" font-size="12" font-weight="600" fill="#d4cfe6">QA Runs</text>
+<rect x="1092" y="176" width="120" height="106" rx="24" fill="#2dd4bf" fill-opacity=".12" stroke="#2dd4bf" stroke-opacity=".45"/>
+<g transform="translate(1130 194) scale(1.8333333333333333)" fill="#2dd4bf"><path d="M22 11V3h-7v3H9V3H2v8h7V8h2v10h4v3h7v-8h-7v3h-2V8h2v3z"/></g><text x="1152" y="266" text-anchor="middle" font-size="12" font-weight="600" fill="#d4cfe6">QA Pipelines</text>
+<rect x="812" y="300" width="120" height="106" rx="24" fill="#fbbf24" fill-opacity=".12" stroke="#fbbf24" stroke-opacity=".45"/>
+<g transform="translate(850 318) scale(1.8333333333333333)" fill="#fbbf24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2M9 17H7v-7h2zm4 0h-2V7h2zm4 0h-2v-4h2z"/></g><text x="872" y="390" text-anchor="middle" font-size="12" font-weight="600" fill="#d4cfe6">Reports</text>
+<rect x="952" y="300" width="120" height="106" rx="24" fill="#a3e635" fill-opacity=".12" stroke="#a3e635" stroke-opacity=".45"/>
+<g transform="translate(990 318) scale(1.8333333333333333)" fill="#a3e635"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1m0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5z"/><path d="M17.5 10.5c.88 0 1.73.09 2.5.26V9.24c-.79-.15-1.64-.24-2.5-.24-1.7 0-3.24.29-4.5.83v1.66c1.13-.64 2.7-.99 4.5-.99M13 12.49v1.66c1.13-.64 2.7-.99 4.5-.99.88 0 1.73.09 2.5.26V11.9c-.79-.15-1.64-.24-2.5-.24-1.7 0-3.24.3-4.5.83m4.5 1.84c-1.7 0-3.24.29-4.5.83v1.66c1.13-.64 2.7-.99 4.5-.99.88 0 1.73.09 2.5.26v-1.52c-.79-.16-1.64-.24-2.5-.24"/></g><text x="1012" y="390" text-anchor="middle" font-size="12" font-weight="600" fill="#d4cfe6">Knowledgebase</text>
+<rect x="1092" y="300" width="120" height="106" rx="24" fill="#38bdf8" fill-opacity=".12" stroke="#38bdf8" stroke-opacity=".45"/>
+<g transform="translate(1130 318) scale(1.8333333333333333)" fill="#38bdf8"><path d="M8.4 18.2c.38.5.6 1.12.6 1.8 0 1.66-1.34 3-3 3s-3-1.34-3-3 1.34-3 3-3c.44 0 .85.09 1.23.26l1.41-1.77c-.92-1.03-1.29-2.39-1.09-3.69l-2.03-.68c-.54.83-1.46 1.38-2.52 1.38-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3c0 .07 0 .14-.01.21l2.03.68c.64-1.21 1.82-2.09 3.22-2.32V5.91C9.96 5.57 9 4.4 9 3c0-1.66 1.34-3 3-3s3 1.34 3 3c0 1.4-.96 2.57-2.25 2.91v2.16c1.4.23 2.58 1.11 3.22 2.32L18 9.71V9.5c0-1.66 1.34-3 3-3s3 1.34 3 3-1.34 3-3 3c-1.06 0-1.98-.55-2.52-1.37l-2.03.68c.2 1.29-.16 2.65-1.09 3.69l1.41 1.77Q17.34 17 18 17c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3c0-.68.22-1.3.6-1.8l-1.41-1.77c-1.35.75-3.01.76-4.37 0z"/></g><text x="1152" y="390" text-anchor="middle" font-size="12" font-weight="600" fill="#d4cfe6">Schema Explorer</text>
+</svg>

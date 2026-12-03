@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="330" viewBox="0 0 640 330" role="img" aria-label="Runs and pipelines: Run, record and triage" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">
+<title>Runs and pipelines: Run, record and triage</title>
+<defs>
+  <linearGradient id="c-runs-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c0f1c"/><stop offset="1" stop-color="#1b1530"/></linearGradient>
+  <radialGradient id="c-runs-glow" cx="1" cy="0" r="0.9"><stop offset="0" stop-color="#ff4d5e" stop-opacity=".22"/><stop offset="1" stop-color="#ff4d5e" stop-opacity="0"/></radialGradient>
+  <pattern id="c-runs-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#ffffff" fill-opacity=".06"/></pattern>
+</defs>
+<rect width="640" height="330" rx="24" fill="url(#c-runs-bg)"/>
+<rect width="640" height="330" rx="24" fill="url(#c-runs-dots)"/>
+<rect width="640" height="330" rx="24" fill="url(#c-runs-glow)"/>
+<rect x=".5" y=".5" width="639" height="329" rx="24" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
+<rect x="44" y="40" width="96" height="96" rx="24" fill="#60a5fa" fill-opacity=".14" stroke="#60a5fa" stroke-opacity=".5"/>
+<g transform="translate(64 60) scale(2.3333333333333335)" fill="#60a5fa"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2M9.5 16.5v-9l7 4.5z"/></g>
+<text x="164" y="88" font-size="31" font-weight="700" fill="#ffffff">Runs and pipelines</text>
+<text x="164" y="118" font-size="17" font-weight="500" fill="#60a5fa">Run, record and triage</text>
+<text x="44" y="182" font-size="15.5" fill="#d4cfe6">Scripts Board launches Playwright with a live terminal; results</text>
+<text x="44" y="205" font-size="15.5" fill="#d4cfe6">land in Azure DevOps Test Runs and Allure, and a watcher runs</text>
+<text x="44" y="228" font-size="15.5" fill="#d4cfe6">impacted tests after builds.</text>
+<rect x="44" y="268" width="122.02" height="27" rx="13.5" fill="#e6e2f5" fill-opacity="0" stroke="#e6e2f5" stroke-opacity=".55"/>
+<text x="105.00999999999999" y="284" text-anchor="middle" font-size="13" font-weight="600" fill="#e6e2f5">ADO Test Runs</text><rect x="176.01999999999998" y="268" width="129.56" height="27" rx="13.5" fill="#e6e2f5" fill-opacity="0" stroke="#e6e2f5" stroke-opacity=".55"/>
+<text x="240.79999999999998" y="284" text-anchor="middle" font-size="13" font-weight="600" fill="#e6e2f5">Allure reports</text><rect x="315.58" y="268" width="144.64" height="27" rx="13.5" fill="#e6e2f5" fill-opacity="0" stroke="#e6e2f5" stroke-opacity=".55"/>
+<text x="387.9" y="284" text-anchor="middle" font-size="13" font-weight="600" fill="#e6e2f5">Impact selection</text>
+</svg>

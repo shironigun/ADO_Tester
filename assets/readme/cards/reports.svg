@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="330" viewBox="0 0 640 330" role="img" aria-label="Weekly reports: Board activity, ready to present" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">
+<title>Weekly reports: Board activity, ready to present</title>
+<defs>
+  <linearGradient id="c-reports-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c0f1c"/><stop offset="1" stop-color="#1b1530"/></linearGradient>
+  <radialGradient id="c-reports-glow" cx="1" cy="0" r="0.9"><stop offset="0" stop-color="#ff4d5e" stop-opacity=".22"/><stop offset="1" stop-color="#ff4d5e" stop-opacity="0"/></radialGradient>
+  <pattern id="c-reports-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#ffffff" fill-opacity=".06"/></pattern>
+</defs>
+<rect width="640" height="330" rx="24" fill="url(#c-reports-bg)"/>
+<rect width="640" height="330" rx="24" fill="url(#c-reports-dots)"/>
+<rect width="640" height="330" rx="24" fill="url(#c-reports-glow)"/>
+<rect x=".5" y=".5" width="639" height="329" rx="24" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
+<rect x="44" y="40" width="96" height="96" rx="24" fill="#fbbf24" fill-opacity=".14" stroke="#fbbf24" stroke-opacity=".5"/>
+<g transform="translate(64 60) scale(2.3333333333333335)" fill="#fbbf24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2M9 17H7v-7h2zm4 0h-2V7h2zm4 0h-2v-4h2z"/></g>
+<text x="164" y="88" font-size="31" font-weight="700" fill="#ffffff">Weekly reports</text>
+<text x="164" y="118" font-size="17" font-weight="500" fill="#fbbf24">Board activity, ready to present</text>
+<text x="44" y="182" font-size="15.5" fill="#d4cfe6">One self-contained HTML deck per week: a present mode with slides</text>
+<text x="44" y="205" font-size="15.5" fill="#d4cfe6">and speaker notes, and an explore mode with filters and every</text>
+<text x="44" y="228" font-size="15.5" fill="#d4cfe6">ticket.</text>
+<rect x="44" y="268" width="152.17999999999998" height="27" rx="13.5" fill="#e6e2f5" fill-opacity="0" stroke="#e6e2f5" stroke-opacity=".55"/>
+<text x="120.08999999999999" y="284" text-anchor="middle" font-size="13" font-weight="600" fill="#e6e2f5">Present + explore</text><rect x="206.17999999999998" y="268" width="91.86" height="27" rx="13.5" fill="#e6e2f5" fill-opacity="0" stroke="#e6e2f5" stroke-opacity=".55"/>
+<text x="252.10999999999999" y="284" text-anchor="middle" font-size="13" font-weight="600" fill="#e6e2f5">AI themes</text><rect x="308.03999999999996" y="268" width="91.86" height="27" rx="13.5" fill="#e6e2f5" fill-opacity="0" stroke="#e6e2f5" stroke-opacity=".55"/>
+<text x="353.96999999999997" y="284" text-anchor="middle" font-size="13" font-weight="600" fill="#e6e2f5">Scheduled</text>
+</svg>

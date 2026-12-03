@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="Redline architecture: a React app talks to an ASP.NET Core API; singleton orchestrators run agents in the background through a switchable LLM layer; PostgreSQL stores sessions, drafts, settings and the knowledge index; integrations reach Azure DevOps, Playwright and Microsoft Teams" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">
+<title>Redline architecture: a React app talks to an ASP.NET Core API; singleton orchestrators run agents in the background through a switchable LLM layer; PostgreSQL stores sessions, drafts, settings and the knowledge index; integrations reach Azure DevOps, Playwright and Microsoft Teams</title>
+<defs>
+  <linearGradient id="arch-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c0f1c"/><stop offset="1" stop-color="#1b1530"/></linearGradient>
+  <radialGradient id="arch-glow" cx="1" cy="0" r="0.9"><stop offset="0" stop-color="#ff4d5e" stop-opacity=".22"/><stop offset="1" stop-color="#ff4d5e" stop-opacity="0"/></radialGradient>
+  <pattern id="arch-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#ffffff" fill-opacity=".06"/></pattern>
+</defs>
+<rect width="1280" height="640" rx="26" fill="url(#arch-bg)"/>
+<rect width="1280" height="640" rx="26" fill="url(#arch-dots)"/>
+<rect width="1280" height="640" rx="26" fill="url(#arch-glow)"/>
+<rect x=".5" y=".5" width="1279" height="639" rx="26" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
+<text x="64" y="64" font-size="14" font-weight="700" letter-spacing="2.5" fill="#ff4d5e">ARCHITECTURE</text>
+<text x="64" y="100" font-size="28" font-weight="700" fill="#ffffff">One self-hosted app, clean layers, one database</text>
+<rect x="64" y="122" width="330" height="200" rx="18" fill="#ffffff" fill-opacity=".05" stroke="#60a5fa" stroke-opacity=".45"/>
+<rect x="80" y="138" width="44" height="44" rx="12" fill="#60a5fa" fill-opacity=".15" stroke="#60a5fa" stroke-opacity=".5"/>
+<g transform="translate(90 148) scale(1)" fill="#60a5fa"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2m-5 14H4v-4h11zm0-5H4V9h11zm5 5h-4V9h4z"/></g>
+<text x="138" y="158" font-size="16.5" font-weight="700" fill="#ffffff">Web app</text>
+<text x="138" y="178" font-size="12.5" fill="#9a93b5" font-family="Consolas, 'Cascadia Mono', Menlo, monospace">client/ · React 19 + Vite</text>
+<text x="82" y="212" font-size="13.5" fill="#d4cfe6">11 workspaces with MUI</text>
+<text x="82" y="233" font-size="13.5" fill="#d4cfe6">React Query, Redux Toolkit</text>
+<text x="82" y="254" font-size="13.5" fill="#d4cfe6">Live progress over SSE</text>
+<text x="82" y="275" font-size="13.5" fill="#d4cfe6">xterm console for runs</text>
+<path d="M394 222L452 222" stroke="#ff4d5e" stroke-opacity=".75" stroke-width="2" fill="none"/><text x="423" y="214" text-anchor="middle" font-size="11.5" fill="#ff4d5e" font-family="Consolas, 'Cascadia Mono', Menlo, monospace">/api</text>
+<rect x="452" y="122" width="376" height="200" rx="18" fill="#ffffff" fill-opacity=".05" stroke="#ff4d5e" stroke-opacity=".45"/>
+<rect x="468" y="138" width="44" height="44" rx="12" fill="#ff4d5e" fill-opacity=".15" stroke="#ff4d5e" stroke-opacity=".5"/>
+<g transform="translate(478 148) scale(1)" fill="#ff4d5e"><path d="m14 12-2 2-2-2 2-2zm-2-6 2.12 2.12 2.5-2.5L12 1 7.38 5.62l2.5 2.5zm-6 6 2.12-2.12-2.5-2.5L1 12l4.62 4.62 2.5-2.5zm12 0-2.12 2.12 2.5 2.5L23 12l-4.62-4.62-2.5 2.5zm-6 6-2.12-2.12-2.5 2.5L12 23l4.62-4.62-2.5-2.5z"/></g>
+<text x="526" y="158" font-size="16.5" font-weight="700" fill="#ffffff">Redline API</text>
+<text x="526" y="178" font-size="12.5" fill="#9a93b5" font-family="Consolas, 'Cascadia Mono', Menlo, monospace">backend/ · ASP.NET Core 8</text>
+<text x="470" y="212" font-size="13.5" fill="#d4cfe6">18 controllers, 162 endpoints</text>
+<text x="470" y="233" font-size="13.5" fill="#d4cfe6">JWT login gate outside Development</text>
+<text x="470" y="254" font-size="13.5" fill="#d4cfe6">Server-sent events with replay</text>
+<text x="470" y="275" font-size="13.5" fill="#d4cfe6">Exception middleware, CORS allow-list</text>
+<path d="M640 322L640 362" stroke="#ff4d5e" stroke-opacity=".75" stroke-width="2" fill="none"/>
+<rect x="452" y="362" width="376" height="230" rx="18" fill="#ffffff" fill-opacity=".05" stroke="#f472b6" stroke-opacity=".45"/>
+<rect x="468" y="378" width="44" height="44" rx="12" fill="#f472b6" fill-opacity=".15" stroke="#f472b6" stroke-opacity=".5"/>
+<g transform="translate(478 388) scale(1)" fill="#f472b6"><path d="m19 9 1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25z"/></g>
+<text x="526" y="398" font-size="16.5" font-weight="700" fill="#ffffff">Engine</text>
+<text x="526" y="418" font-size="12.5" fill="#9a93b5" font-family="Consolas, 'Cascadia Mono', Menlo, monospace">Infrastructure/</text>
+<text x="470" y="452" font-size="13.5" fill="#d4cfe6">Orchestrators: Author Tests, Find Bugs, QA Loop</text>
+<text x="470" y="473" font-size="13.5" fill="#d4cfe6">19 agent classes with embedded prompts</text>
+<text x="470" y="494" font-size="13.5" fill="#d4cfe6">Background work in its own DI scope</text>
+<text x="470" y="515" font-size="13.5" fill="#d4cfe6">Cancellation and a concurrency cap of 4</text>
+<text x="470" y="536" font-size="13.5" fill="#d4cfe6">LLM factory: a fresh client per call</text>
+<path d="M452 477L394 477" stroke="#ff4d5e" stroke-opacity=".75" stroke-width="2" fill="none"/>
+<rect x="64" y="382" width="330" height="210" rx="18" fill="#ffffff" fill-opacity=".05" stroke="#a3e635" stroke-opacity=".45"/>
+<rect x="80" y="398" width="44" height="44" rx="12" fill="#a3e635" fill-opacity=".15" stroke="#a3e635" stroke-opacity=".5"/>
+<g transform="translate(90 408) scale(1)" fill="#a3e635"><path d="M2 20h20v-4H2zm2-3h2v2H4zM2 4v4h20V4zm4 3H4V5h2zm-4 7h20v-4H2zm2-3h2v2H4z"/></g>
+<text x="138" y="418" font-size="16.5" font-weight="700" fill="#ffffff">PostgreSQL 16</text>
+<text x="138" y="438" font-size="12.5" fill="#9a93b5" font-family="Consolas, 'Cascadia Mono', Menlo, monospace">EF Core 8 · Npgsql</text>
+<text x="82" y="472" font-size="13.5" fill="#d4cfe6">Sessions, drafts and event logs</text>
+<text x="82" y="493" font-size="13.5" fill="#d4cfe6">Settings that override .env</text>
+<text x="82" y="514" font-size="13.5" fill="#d4cfe6">Knowledge base: tsvector + GIN</text>
+<text x="82" y="535" font-size="13.5" fill="#d4cfe6">Migrations applied on start</text>
+<path d="M828 420L886 300" stroke="#ff4d5e" stroke-opacity=".75" stroke-width="2" fill="none"/>
+<path d="M828 520L886 520" stroke="#ff4d5e" stroke-opacity=".75" stroke-width="2" fill="none"/>
+<rect x="886" y="122" width="330" height="248" rx="18" fill="#ffffff" fill-opacity=".05" stroke="#2dd4bf" stroke-opacity=".45"/>
+<rect x="902" y="138" width="44" height="44" rx="12" fill="#2dd4bf" fill-opacity=".15" stroke="#2dd4bf" stroke-opacity=".5"/>
+<g transform="translate(912 148) scale(1)" fill="#2dd4bf"><path d="M8.4 18.2c.38.5.6 1.12.6 1.8 0 1.66-1.34 3-3 3s-3-1.34-3-3 1.34-3 3-3c.44 0 .85.09 1.23.26l1.41-1.77c-.92-1.03-1.29-2.39-1.09-3.69l-2.03-.68c-.54.83-1.46 1.38-2.52 1.38-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3c0 .07 0 .14-.01.21l2.03.68c.64-1.21 1.82-2.09 3.22-2.32V5.91C9.96 5.57 9 4.4 9 3c0-1.66 1.34-3 3-3s3 1.34 3 3c0 1.4-.96 2.57-2.25 2.91v2.16c1.4.23 2.58 1.11 3.22 2.32L18 9.71V9.5c0-1.66 1.34-3 3-3s3 1.34 3 3-1.34 3-3 3c-1.06 0-1.98-.55-2.52-1.37l-2.03.68c.2 1.29-.16 2.65-1.09 3.69l1.41 1.77Q17.34 17 18 17c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3c0-.68.22-1.3.6-1.8l-1.41-1.77c-1.35.75-3.01.76-4.37 0z"/></g>
+<text x="960" y="158" font-size="16.5" font-weight="700" fill="#ffffff">Azure DevOps REST</text>
+<text x="960" y="178" font-size="12.5" fill="#9a93b5" font-family="Consolas, 'Cascadia Mono', Menlo, monospace">PAT · api-version 7.1</text>
+<text x="904" y="212" font-size="13.5" fill="#d4cfe6">Work items, comments, updates</text>
+<text x="904" y="233" font-size="13.5" fill="#d4cfe6">Test Plans, suites, Test Cases</text>
+<text x="904" y="254" font-size="13.5" fill="#d4cfe6">Test Runs and results</text>
+<text x="904" y="275" font-size="13.5" fill="#d4cfe6">Git: PRs, commits, code search</text>
+<text x="904" y="296" font-size="13.5" fill="#d4cfe6">Builds for the pipeline watcher</text>
+<rect x="886" y="402" width="330" height="190" rx="18" fill="#ffffff" fill-opacity=".05" stroke="#fbbf24" stroke-opacity=".45"/>
+<rect x="902" y="418" width="44" height="44" rx="12" fill="#fbbf24" fill-opacity=".15" stroke="#fbbf24" stroke-opacity=".5"/>
+<g transform="translate(912 428) scale(1)" fill="#fbbf24"><path d="M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66s.05-.08.07-.12C8.48 10.94 10.42 7.54 13 3h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 17.55 11 21 11 21"/></g>
+<text x="960" y="438" font-size="16.5" font-weight="700" fill="#ffffff">Runners and outputs</text>
+<text x="960" y="458" font-size="12.5" fill="#9a93b5" font-family="Consolas, 'Cascadia Mono', Menlo, monospace">child processes · webhooks</text>
+<text x="904" y="492" font-size="13.5" fill="#d4cfe6">Playwright with Allure reports</text>
+<text x="904" y="513" font-size="13.5" fill="#d4cfe6">7 LLM providers: 3 CLIs, 4 APIs</text>
+<text x="904" y="534" font-size="13.5" fill="#d4cfe6">Microsoft Teams summary cards</text>
+<text x="904" y="555" font-size="13.5" fill="#d4cfe6">HTML report decks on disk</text>
+<text x="64" y="620" font-size="13" fill="#6f6890">Single instance by design: the event bus and orchestrators live in memory. Core holds contracts only; Infrastructure implements them; the API stays thin.</text>
+</svg>

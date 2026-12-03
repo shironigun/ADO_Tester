@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="330" viewBox="0 0 640 330" role="img" aria-label="Find Bugs: Behaviour to verified bug reports" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">
+<title>Find Bugs: Behaviour to verified bug reports</title>
+<defs>
+  <linearGradient id="c-find-bugs-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c0f1c"/><stop offset="1" stop-color="#1b1530"/></linearGradient>
+  <radialGradient id="c-find-bugs-glow" cx="1" cy="0" r="0.9"><stop offset="0" stop-color="#ff4d5e" stop-opacity=".22"/><stop offset="1" stop-color="#ff4d5e" stop-opacity="0"/></radialGradient>
+  <pattern id="c-find-bugs-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#ffffff" fill-opacity=".06"/></pattern>
+</defs>
+<rect width="640" height="330" rx="24" fill="url(#c-find-bugs-bg)"/>
+<rect width="640" height="330" rx="24" fill="url(#c-find-bugs-dots)"/>
+<rect width="640" height="330" rx="24" fill="url(#c-find-bugs-glow)"/>
+<rect x=".5" y=".5" width="639" height="329" rx="24" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
+<rect x="44" y="40" width="96" height="96" rx="24" fill="#ff8a5c" fill-opacity=".14" stroke="#ff8a5c" stroke-opacity=".5"/>
+<g transform="translate(64 60) scale(2.3333333333333335)" fill="#ff8a5c"><path d="M20 8h-2.81c-.45-.78-1.07-1.45-1.82-1.96L17 4.41 15.59 3l-2.17 2.17C12.96 5.06 12.49 5 12 5s-.96.06-1.41.17L8.41 3 7 4.41l1.62 1.63C7.88 6.55 7.26 7.22 6.81 8H4v2h2.09c-.05.33-.09.66-.09 1v1H4v2h2v1c0 .34.04.67.09 1H4v2h2.81c1.04 1.79 2.97 3 5.19 3s4.15-1.21 5.19-3H20v-2h-2.09c.05-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.04-.67-.09-1H20zm-6 8h-4v-2h4zm0-4h-4v-2h4z"/></g>
+<text x="164" y="88" font-size="31" font-weight="700" fill="#ffffff">Find Bugs</text>
+<text x="164" y="118" font-size="17" font-weight="500" fill="#ff8a5c">Behaviour to verified bug reports</text>
+<text x="44" y="182" font-size="15.5" fill="#d4cfe6">You describe what happened; a Code Verifier checks each test case</text>
+<text x="44" y="205" font-size="15.5" fill="#d4cfe6">against the linked changes and a Bug Writer drafts the reports.</text>
+<rect x="44" y="268" width="84.32" height="27" rx="13.5" fill="#e6e2f5" fill-opacity="0" stroke="#e6e2f5" stroke-opacity=".55"/>
+<text x="86.16" y="284" text-anchor="middle" font-size="13" font-weight="600" fill="#e6e2f5">3 agents</text><rect x="138.32" y="268" width="144.64" height="27" rx="13.5" fill="#e6e2f5" fill-opacity="0" stroke="#e6e2f5" stroke-opacity=".55"/>
+<text x="210.64" y="284" text-anchor="middle" font-size="13" font-weight="600" fill="#e6e2f5">Verdict per case</text><rect x="292.96" y="268" width="144.64" height="27" rx="13.5" fill="#e6e2f5" fill-opacity="0" stroke="#e6e2f5" stroke-opacity=".55"/>
+<text x="365.28" y="284" text-anchor="middle" font-size="13" font-weight="600" fill="#e6e2f5">Bug + story link</text>
+</svg>

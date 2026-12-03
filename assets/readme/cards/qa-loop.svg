@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="330" viewBox="0 0 640 330" role="img" aria-label="QA Loop: Source code to API automation" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">
+<title>QA Loop: Source code to API automation</title>
+<defs>
+  <linearGradient id="c-qa-loop-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c0f1c"/><stop offset="1" stop-color="#1b1530"/></linearGradient>
+  <radialGradient id="c-qa-loop-glow" cx="1" cy="0" r="0.9"><stop offset="0" stop-color="#ff4d5e" stop-opacity=".22"/><stop offset="1" stop-color="#ff4d5e" stop-opacity="0"/></radialGradient>
+  <pattern id="c-qa-loop-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#ffffff" fill-opacity=".06"/></pattern>
+</defs>
+<rect width="640" height="330" rx="24" fill="url(#c-qa-loop-bg)"/>
+<rect width="640" height="330" rx="24" fill="url(#c-qa-loop-dots)"/>
+<rect width="640" height="330" rx="24" fill="url(#c-qa-loop-glow)"/>
+<rect x=".5" y=".5" width="639" height="329" rx="24" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
+<rect x="44" y="40" width="96" height="96" rx="24" fill="#f472b6" fill-opacity=".14" stroke="#f472b6" stroke-opacity=".5"/>
+<g transform="translate(64 60) scale(2.3333333333333335)" fill="#f472b6"><path d="m19 9 1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25z"/></g>
+<text x="164" y="88" font-size="31" font-weight="700" fill="#ffffff">QA Loop</text>
+<text x="164" y="118" font-size="17" font-weight="500" fill="#f472b6">Source code to API automation</text>
+<text x="44" y="182" font-size="15.5" fill="#d4cfe6">Scans a module, then contract, endpoint and workflow generators</text>
+<text x="44" y="205" font-size="15.5" fill="#d4cfe6">write Playwright TypeScript specs and matching Test Cases.</text>
+<rect x="44" y="268" width="114.47999999999999" height="27" rx="13.5" fill="#e6e2f5" fill-opacity="0" stroke="#e6e2f5" stroke-opacity=".55"/>
+<text x="101.24" y="284" text-anchor="middle" font-size="13" font-weight="600" fill="#e6e2f5">4 generators</text><rect x="168.48" y="268" width="144.64" height="27" rx="13.5" fill="#e6e2f5" fill-opacity="0" stroke="#e6e2f5" stroke-opacity=".55"/>
+<text x="240.79999999999998" y="284" text-anchor="middle" font-size="13" font-weight="600" fill="#e6e2f5">Playwright specs</text><rect x="323.12" y="268" width="174.79999999999998" height="27" rx="13.5" fill="#e6e2f5" fill-opacity="0" stroke="#e6e2f5" stroke-opacity=".55"/>
+<text x="410.52" y="284" text-anchor="middle" font-size="13" font-weight="600" fill="#e6e2f5">UI phase in progress</text>
+</svg>

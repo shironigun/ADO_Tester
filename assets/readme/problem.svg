@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="470" viewBox="0 0 1280 470" role="img" aria-label="The problem and the approach: manual QA work on the left, the same work with Redline on the right" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">
+<title>The problem and the approach: manual QA work on the left, the same work with Redline on the right</title>
+<defs>
+  <linearGradient id="prob-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c0f1c"/><stop offset="1" stop-color="#1b1530"/></linearGradient>
+  <radialGradient id="prob-glow" cx="1" cy="0" r="0.9"><stop offset="0" stop-color="#ff4d5e" stop-opacity=".22"/><stop offset="1" stop-color="#ff4d5e" stop-opacity="0"/></radialGradient>
+  <pattern id="prob-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#ffffff" fill-opacity=".06"/></pattern>
+</defs>
+<rect width="1280" height="470" rx="26" fill="url(#prob-bg)"/>
+<rect width="1280" height="470" rx="26" fill="url(#prob-dots)"/>
+<rect width="1280" height="470" rx="26" fill="url(#prob-glow)"/>
+<rect x=".5" y=".5" width="1279" height="469" rx="26" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
+<text x="64" y="64" font-size="14" font-weight="700" letter-spacing="2.5" fill="#ff4d5e">WHY REDLINE</text>
+<text x="64" y="100" font-size="28" font-weight="700" fill="#ffffff">The same QA work, without the busywork</text>
+<rect x="64" y="122" width="540" height="304" rx="20" fill="#ffffff" fill-opacity=".03" stroke="#ffffff" stroke-opacity=".1"/>
+<text x="92" y="150" font-size="13" font-weight="700" letter-spacing="2" fill="#9a93b5">TODAY</text>
+<circle cx="106" cy="194" r="13" fill="#9a93b5" fill-opacity=".14" stroke="#9a93b5" stroke-opacity=".5"/>
+<g transform="translate(97 185) scale(0.75)" fill="#9a93b5"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></g>
+<text x="132" y="200" font-size="16" fill="#d4cfe6">Stories read by hand, one at a time</text>
+<circle cx="106" cy="254" r="13" fill="#9a93b5" fill-opacity=".14" stroke="#9a93b5" stroke-opacity=".5"/>
+<g transform="translate(97 245) scale(0.75)" fill="#9a93b5"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></g>
+<text x="132" y="260" font-size="16" fill="#d4cfe6">Test cases typed into Test Plans</text>
+<circle cx="106" cy="314" r="13" fill="#9a93b5" fill-opacity=".14" stroke="#9a93b5" stroke-opacity=".5"/>
+<g transform="translate(97 305) scale(0.75)" fill="#9a93b5"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></g>
+<text x="132" y="320" font-size="16" fill="#d4cfe6">Bugs written from memory, in many styles</text>
+<circle cx="106" cy="374" r="13" fill="#9a93b5" fill-opacity=".14" stroke="#9a93b5" stroke-opacity=".5"/>
+<g transform="translate(97 365) scale(0.75)" fill="#9a93b5"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></g>
+<text x="132" y="380" font-size="16" fill="#d4cfe6">Run results spread across tools and chats</text>
+<rect x="676" y="122" width="540" height="304" rx="20" fill="#ff4d5e" fill-opacity=".06" stroke="#ff4d5e" stroke-opacity=".45"/>
+<text x="704" y="150" font-size="13" font-weight="700" letter-spacing="2" fill="#ff4d5e">WITH REDLINE</text>
+<circle cx="718" cy="194" r="13" fill="#ff4d5e" fill-opacity=".14" stroke="#ff4d5e" stroke-opacity=".5"/>
+<g transform="translate(709 185) scale(0.75)" fill="#ff4d5e"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8z"/></g>
+<text x="744" y="200" font-size="16" fill="#d4cfe6">Agents read the story, your knowledge base and the</text>
+<text x="744" y="220" font-size="16" fill="#d4cfe6">linked code</text>
+<circle cx="718" cy="254" r="13" fill="#ff4d5e" fill-opacity=".14" stroke="#ff4d5e" stroke-opacity=".5"/>
+<g transform="translate(709 245) scale(0.75)" fill="#ff4d5e"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8z"/></g>
+<text x="744" y="260" font-size="16" fill="#d4cfe6">Draft cases in your house style, checked against</text>
+<text x="744" y="280" font-size="16" fill="#d4cfe6">existing ones</text>
+<circle cx="718" cy="314" r="13" fill="#ff4d5e" fill-opacity=".14" stroke="#ff4d5e" stroke-opacity=".5"/>
+<g transform="translate(709 305) scale(0.75)" fill="#ff4d5e"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8z"/></g>
+<text x="744" y="320" font-size="16" fill="#d4cfe6">Bug drafts verified against the change, then</text>
+<text x="744" y="340" font-size="16" fill="#d4cfe6">reviewed</text>
+<circle cx="718" cy="374" r="13" fill="#ff4d5e" fill-opacity=".14" stroke="#ff4d5e" stroke-opacity=".5"/>
+<g transform="translate(709 365) scale(0.75)" fill="#ff4d5e"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8z"/></g>
+<text x="744" y="380" font-size="16" fill="#d4cfe6">Runs recorded in Azure DevOps, with Allure and</text>
+<text x="744" y="400" font-size="16" fill="#d4cfe6">Teams summaries</text>
+<path d="M614 274H666m-8 -8 8 8-8 8" fill="none" stroke="#ff4d5e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
