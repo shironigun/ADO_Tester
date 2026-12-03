@@ -1,0 +1,198 @@
+<p align="center">
+  <img src="assets/readme/hero.svg" alt="Redline: AI-assisted quality engineering for Azure DevOps teams, from user story to reviewed test cases, bug reports, automation runs and reports" width="100%">
+</p>
+
+<p align="center">
+  <img alt=".NET 8" src="https://img.shields.io/badge/.NET-8-ff4d5e?style=for-the-badge">
+  <img alt="React 19" src="https://img.shields.io/badge/React-19-60a5fa?style=for-the-badge">
+  <img alt="PostgreSQL 16" src="https://img.shields.io/badge/PostgreSQL-16-a3e635?style=for-the-badge">
+  <img alt="Azure DevOps" src="https://img.shields.io/badge/Azure%20DevOps-integrated-2dd4bf?style=for-the-badge">
+</p>
+
+<p align="center">
+  <a href="#engineering-standards"><img alt="263 xUnit tests" src="https://img.shields.io/badge/tests-263%20xUnit-ff4d5e"></a>
+  <a href="#how-it-works"><img alt="Writes are human-approved" src="https://img.shields.io/badge/writes-human--approved-fbbf24"></a>
+  <a href="#ai-providers"><img alt="7 LLM providers" src="https://img.shields.io/badge/LLM%20providers-7-f472b6"></a>
+  <a href="SECURITY.md"><img alt="Private vulnerability reporting" src="https://img.shields.io/badge/security-private%20reporting-2dd4bf"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-c9c3e6"></a>
+</p>
+
+<p align="center">
+  <a href="#why-redline"><b>Why</b></a> ·
+  <a href="#what-it-does"><b>Features</b></a> ·
+  <a href="#how-it-works"><b>How it works</b></a> ·
+  <a href="#architecture"><b>Architecture</b></a> ·
+  <a href="#engineering-standards"><b>Standards</b></a> ·
+  <a href="#maturity-and-roadmap"><b>Roadmap</b></a> ·
+  <a href="#get-started"><b>Get started</b></a>
+</p>
+
+**Redline** is a self-hosted quality engineering workbench for teams that run their work in Azure DevOps. Specialised
+AI agents read a user story, your team's knowledge and the code behind it, then draft test cases, bug reports and
+API automation in your house style. **Nothing reaches Azure DevOps until a person has reviewed and approved it.**
+Runs are recorded back to Azure DevOps, and every week the board's activity becomes a deck you can present.
+
+> Formerly `ADO_Tester`. The name comes from the line a release must not cross: Redline keeps the quality bar
+> visible from the first story to the last run.
+
+## Why Redline
+
+<p align="center">
+  <img src="assets/readme/problem.svg" alt="Today: stories read by hand, test cases typed into Test Plans, bugs written from memory, run results spread across tools. With Redline: agents read the story, knowledge base and linked code; draft cases in house style, checked against existing ones; bug drafts verified against the change, then reviewed; runs recorded in Azure DevOps with Allure and Teams summaries" width="100%">
+</p>
+
+QA teams spend much of their week on translation: from a story to test cases, from a failure to a bug report, from
+a board to a status update. Redline does the drafting and keeps people in charge of the decisions. Every agent
+works from the same evidence a tester would use (the story, its acceptance criteria, linked pull requests and
+commits, existing test cases and your knowledge base) and every write to Azure DevOps waits for an approval.
+
+## What it does
+
+<table>
+  <tr>
+    <td width="50%"><img src="assets/readme/cards/author-tests.svg" alt="Author Tests: story to reviewed test cases. An Analyst reads the story, knowledge base and linked code; a Tester drafts cases in house style and drops duplicates. 3 agents, human review, pushes to Test Plans" width="100%"></td>
+    <td width="50%"><img src="assets/readme/cards/find-bugs.svg" alt="Find Bugs: behaviour to verified bug reports. A Code Verifier checks each test case against the linked changes and a Bug Writer drafts the reports. 3 agents, a verdict per case, bug plus story link" width="100%"></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/readme/cards/qa-loop.svg" alt="QA Loop: source code to API automation. Contract, endpoint and workflow generators write Playwright TypeScript specs and matching Test Cases. The UI phase is in progress" width="100%"></td>
+    <td width="50%"><img src="assets/readme/cards/runs.svg" alt="Runs and pipelines: Scripts Board launches Playwright with a live terminal; results land in Azure DevOps Test Runs and Allure; a watcher runs impacted tests after builds" width="100%"></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/readme/cards/reports.svg" alt="Weekly reports: one self-contained HTML deck per week with a present mode, speaker notes and an explore mode with filters" width="100%"></td>
+    <td width="50%"><img src="assets/readme/cards/grounding.svg" alt="Knowledge and schema: markdown knowledge in PostgreSQL full-text search feeds the agents; Schema Explorer maps services, tables and relations read-only" width="100%"></td>
+  </tr>
+</table>
+
+| Workspace | What you do there | What it writes |
+|---|---|---|
+| **Author Tests** | Pick a story, review the analysis, refine and approve draft test cases | Test Cases in a Test Plan suite, linked to the story as *Tested By* |
+| **Find Bugs** | Describe the actual behaviour; review per-case verdicts and bug drafts | Bugs linked to the story as *Related* |
+| **QA Loop** | Scan a module's source and plan; review generated API cases and specs | Playwright TypeScript specs on disk; Test Cases and suites in Azure DevOps |
+| **Scripts Board** | Pick specs and launch Playwright with a live terminal | Run history; Azure DevOps Test Runs |
+| **QA Runs** | Read failures, ask for an AI triage, file bugs from failures | Bugs with links to the Test Case and the story |
+| **QA Pipelines** | Watch build pipelines and run the impacted tests after each build | Test Runs (it reads pipelines, never changes them) |
+| **Reports** | Generate or schedule the weekly board report | A self-contained HTML deck on disk |
+| **Knowledgebase** | Upload markdown about your product and search it | A full-text index the agents read |
+| **Schema Explorer** | Map a product database's services, tables and relations | Nothing: read-only queries |
+
+Every list above is implemented today. Partial and planned work is listed under [Maturity and roadmap](#maturity-and-roadmap).
+
+## How it works
+
+<p align="center">
+  <img src="assets/readme/lifecycle.svg" alt="The lifecycle: story, analyse, design, human review, publish, automate, run, report" width="100%">
+</p>
+
+<p align="center">
+  <img src="assets/readme/pipelines.svg" alt="Author Tests runs Analyst, Tester, human review, publish. Find Bugs runs Analyst, Code Verifier, Bug Writer, human review, publish. Agents run on the provider chosen in the app bar" width="100%">
+</p>
+
+- **Live and resumable.** Each run starts in the background and streams its progress to the browser as it happens.
+  The narrative is saved with the session, so a reload picks up where it was.
+- **Refine, don't restart.** Edit the analysis, add context, re-run the Analyst or refine the Tester's drafts;
+  pushed drafts are never touched.
+- **Deduplicated.** Pick a reference Test Plan and the Tester sees its existing cases; after drafting, clear
+  duplicates are dropped and borderline ones are flagged for you.
+- **Batched.** Run a whole epic's stories through Author Tests or Find Bugs in one go and review them together.
+
+### AI providers
+
+Switch the provider live from the app bar; nothing restarts.
+
+| Provider | Runs through | Notes |
+|---|---|---|
+| Claude Code CLI | Your local `claude` sign-in | The default; streams output; no API key |
+| GitHub Copilot CLI | Your local `copilot` sign-in | |
+| Cursor CLI | Your local `agent` CLI | |
+| Anthropic API | `api.anthropic.com` | API key |
+| Azure OpenAI | Your Azure OpenAI resource | Endpoint, key and deployment |
+| OpenAI-compatible | Any compatible endpoint | GitHub Models works with a GitHub token |
+| Ollama | Local or cloud Ollama | Native chat API |
+
+## Architecture
+
+<p align="center">
+  <img src="assets/readme/architecture.svg" alt="A React web app talks to an ASP.NET Core API; singleton orchestrators run agents in the background through a switchable LLM layer; PostgreSQL stores sessions, drafts, settings and the knowledge index; integrations reach Azure DevOps, Playwright, LLM providers and Microsoft Teams" width="100%">
+</p>
+
+| Layer | Project | Responsibility |
+|---|---|---|
+| Contracts | `backend/src/QaAutomation.Core` | Interfaces, options, entities and DTOs; no implementation dependencies |
+| Implementation | `backend/src/QaAutomation.Infrastructure` | Azure DevOps client, agents, orchestrators, LLM providers, knowledge base, reports, runners; the dependency-injection root |
+| Host | `backend/src/QaAutomation.Api` | Thin ASP.NET Core host: controllers, error middleware, server-sent events |
+| Migrations | `backend/src/QaAutomation.Migrations.Npgsql` | PostgreSQL migrations, applied on start |
+| Web app | `client/` | React 19, MUI, React Query and Redux Toolkit; one page per workspace |
+
+**Key decisions**
+
+- **Background work in its own scope.** A request creates the session and returns its id at once; the pipeline runs
+  in a separate dependency-injection scope so it outlives the request, with cancellation and a concurrency cap.
+- **Byte-exact Azure DevOps payloads.** Test steps, bug bodies and patch order are locked by golden-file tests, so
+  what lands in Azure DevOps never drifts between releases.
+- **Settings in two layers.** A `.env` file sets the defaults and values saved in the app override them, so a team
+  can change providers and boards without a redeploy.
+- **Single instance by design.** The event bus and orchestrators live in memory: simple to run, one server per team.
+
+## Engineering standards
+
+| Area | Practice |
+|---|---|
+| Tests | 263 xUnit test methods (252 facts, 11 theories) across orchestrators, agents, the Azure DevOps client, parsers and runners; PostgreSQL-backed tests create and drop their own database |
+| Parity | Golden-file tests compare every Azure DevOps write body byte for byte against a captured reference |
+| Frontend | TypeScript build (`tsc -b`) and ESLint with React hooks rules |
+| Human gates | Drafts only reach Azure DevOps after a person approves them; pipeline watching is read-only |
+| Errors | One exception middleware returns problem details for every failure |
+| Documentation | Feature notes under [`docs/features/`](docs/features/), setup guides under [`docs/setup/`](docs/setup/), and a dated [changelog](docs/changelog/changelog.md) |
+
+### Security considerations
+
+- **Credentials stay local.** Secrets load from a git-ignored `.env`; values saved in Settings are masked in every
+  API response. They are stored in the application database, so protect that database like any secret store.
+- **Sign-in outside development.** Redline refuses to start in production unless a login and a JWT signing secret
+  are configured; the browser origin is limited by a CORS allow-list.
+- **Least access to Azure DevOps.** A personal access token with Work Items, Test Management, Code (read) and Build
+  (read) scopes covers every feature.
+- **Known limits, stated plainly.** The UI automation phase runs the Claude CLI with its permission prompts turned
+  off, and the Playwright runtime installs its packages at their latest versions. Weigh both for your deployment.
+
+Report vulnerabilities privately: see [SECURITY.md](SECURITY.md).
+
+## Maturity and roadmap
+
+Redline runs as one instance per team, with one project per installation.
+
+| Stage | Capabilities |
+|---|---|
+| **Implemented** | Author Tests, Find Bugs, epic batches, knowledge base, QA Loop API phase, Scripts Board, QA Runs with Azure DevOps Test Runs and Allure, pipeline watcher with impact selection, weekly report decks, Schema Explorer, 7 LLM providers, login gate, Teams notifications |
+| **In progress** | QA Loop UI phase: Playwright UI scripts generated through the Claude CLI; per-profile sign-in credentials for automation runs |
+| **Planned** | More than one project per installation |
+| **Ideas** ([concept brief](docs/tool-concept-and-blueprint.md)) | Trackers beyond Azure DevOps · embeddings alongside full-text search · roles and multi-user access · a shared event bus for more than one instance |
+
+## Get started
+
+You need the .NET 8 SDK, Node.js 18+, PostgreSQL 16, an Azure DevOps personal access token and one
+[AI provider](#ai-providers).
+
+1. Copy `.env.example` to `.env` and fill in your Azure DevOps organisation, project and token.
+2. Start the API from `backend/` and the web app from `client/`, or run all three services with Docker Compose.
+3. Open the web app, check **Settings → Diagnostics**, and pick a story in **Author Tests**.
+
+The [handbook](docs/handbook.md) walks through setup, running, every feature and troubleshooting. Deployment
+guides: [Docker](docs/setup/docker-deploy.md) · [local PostgreSQL](docs/setup/postgresql-docker.md) ·
+[Azure](docs/setup/postgresql-azure.md) · [Ollama](docs/setup/ollama.md) · [Copilot CLI](docs/setup/copilot-cli.md) ·
+[Cursor CLI](docs/setup/cursor-cli.md). Backend internals: [backend/README.md](backend/README.md).
+
+## Contributing
+
+Bug reports and proposals are welcome through the [issue forms](../../issues/new/choose).
+[CONTRIBUTING.md](CONTRIBUTING.md) explains how changes are proposed, reviewed and accepted, and everyone follows the
+[Code of Conduct](CODE_OF_CONDUCT.md).
+
+## License
+
+[MIT](LICENSE) © 2026 Mahmood Ahmad. Third-party packages keep their own licences; the README icons are Material
+Icons (Apache-2.0) via `@mui/icons-material` (MIT).
+
+---
+
+<p align="center"><sub>Built and maintained by <a href="https://github.com/shironigun">shironigun</a> · Redline, part of the same portfolio as the <a href="https://github.com/shironigun/marketplace">shironigun marketplace</a></sub></p>
