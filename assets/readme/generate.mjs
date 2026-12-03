@@ -5,10 +5,10 @@
 // Pictures first: icons and shapes carry the meaning, and words are labels of one to three words. Explanations
 // belong in the README text, never inside an image.
 //
-// The Redline mark is the app's own: the outlined Material "Science" flask in a brand-blue circle, as drawn in the
-// app bar (client/src/layout/Layout.tsx) and on the sign-in page (client/src/pages/LoginPage.tsx). The other icons
-// are Material Icons (filled) from @mui/icons-material, the same ones the app's sidebar uses. All paths are stored
-// in icons.json. Every fact drawn here comes from the code; change the code, then these tables.
+// The Redline logo: lines of code, one flagged red, on a dark rounded square. It is the artwork of the Redline
+// trailer and the app's new favicon; its colours are the brand's ground, navy, light and red. The other icons are
+// Material Icons (filled) from @mui/icons-material, the same ones the app's sidebar uses, stored in icons.json.
+// Every fact drawn here comes from the code; change the code, then these tables.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -16,19 +16,19 @@ import { fileURLToPath } from 'node:url';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ICONS = JSON.parse(readFileSync(join(HERE, 'icons.json'), 'utf8'));
 
-// README identity: a plum-navy ground, one red signal colour, and the red line a release must not cross.
-const RED = '#ff4d5e', INK = '#ffffff', BODY = '#d4cfe6', MUTED = '#9a93b5';
+// Brand colours (from the Redline trailer): ground #0B0E16, navy #3A4670, light #E7E9F0 and one red, the line a
+// release must not cross.
+const GROUND = '#0b0e16', NAVY = '#3a4670', LIGHT = '#e7e9f0';
+const RED = '#ff3b4e', INK = '#ffffff', BODY = '#cfd3e2', MUTED = '#8f96b3';
 const FONT = `font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif"`;
 const MONO = `font-family="Consolas, 'Cascadia Mono', Menlo, monospace"`;
 
-// The app's mark on a dark surface: primary.main in dark mode (client/src/theme/palette.ts) and the contrast text
-// MUI computes for it. The glyph is 19/30 of the circle, as in the app bar.
-const BRAND = '#5b9bff';
-const mark = (cx, cy, d) => {
-  const g = (d * 19) / 30;
-  return `<circle cx="${cx}" cy="${cy}" r="${d / 2}" fill="${BRAND}"/>
-<g transform="translate(${cx - g / 2} ${cy - g / 2}) scale(${g / 24})" fill="#000000" fill-opacity=".87">${ICONS.ScienceOutlined.map((p) => `<path d="${p}"/>`).join('')}</g>`;
-};
+// The logo, drawn at d x d with its top-left corner at (x, y) (64-unit artwork).
+const logo = (x, y, d) => `<g transform="translate(${x} ${y}) scale(${d / 64})">
+<rect x="1" y="1" width="62" height="62" rx="13" fill="${GROUND}" stroke="${NAVY}" stroke-width="2"/>
+<rect x="12" y="14" width="30" height="6" rx="3" fill="${LIGHT}"/><rect x="12" y="29" width="34" height="6" rx="3" fill="${RED}"/>
+<circle cx="53" cy="32" r="4" fill="${RED}"/><rect x="12" y="44" width="22" height="6" rx="3" fill="${LIGHT}"/></g>`;
+const mark = (cx, cy, d) => logo(cx - d / 2, cy - d / 2, d);
 
 // The app's workspaces, with the icon each one has in the app's sidebar (client/src/layout/Layout.tsx).
 const WORKSPACES = [
@@ -74,7 +74,7 @@ const FEATURES = [
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const icon = (name, x, y, size, fill) => `<g transform="translate(${x} ${y}) scale(${size / 24})" fill="${fill}">${ICONS[name].map((d) => `<path d="${d}"/>`).join('')}</g>`;
 const frame = (id, w, h, r = 26) => `<defs>
-  <linearGradient id="${id}-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c0f1c"/><stop offset="1" stop-color="#1b1530"/></linearGradient>
+  <linearGradient id="${id}-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${GROUND}"/><stop offset="1" stop-color="#161b31"/></linearGradient>
   <radialGradient id="${id}-glow" cx="1" cy="0" r="0.9"><stop offset="0" stop-color="${RED}" stop-opacity=".22"/><stop offset="1" stop-color="${RED}" stop-opacity="0"/></radialGradient>
   <pattern id="${id}-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#ffffff" fill-opacity=".06"/></pattern>
 </defs>
@@ -101,14 +101,14 @@ ${icon(w.icon, x + 38, y + 18, 44, w.color)}<text x="${x + 60}" y="${y + 90}" te
   }).join('\n');
   // A quality signal that climbs to the bar and stops there.
   const pts = [[72, 378], [130, 370], [188, 374], [246, 358], [304, 364], [362, 352], [420, 356], [478, 346], [536, 350], [594, 340], [652, 344], [710, 336]];
-  return svg(W, H, 'Redline: the flask mark and the tagline "From user story to reviewed tests and bugs", above a quality line that climbs to a red bar, beside the nine workspaces', `${frame('hero', W, H, 30)}
-${mark(118, 132, 92)}
+  return svg(W, H, 'Redline: the logo (lines of code, one flagged red) and the tagline "From user story to reviewed tests and bugs", above a quality line that climbs to a red bar, beside the nine workspaces', `${frame('hero', W, H, 30)}
+${mark(116, 130, 96)}
 <text x="186" y="160" font-size="80" font-weight="800" letter-spacing="-1" fill="${INK}">Redline</text>
 <rect x="190" y="180" width="300" height="6" rx="3" fill="${RED}"/>
 <text x="72" y="262" font-size="29" font-weight="500" fill="${BODY}">From user story to reviewed tests and bugs.</text>
 <path d="M72 336H730" stroke="${RED}" stroke-width="2" stroke-dasharray="7 6"/>
 <text x="730" y="362" text-anchor="end" font-size="12" font-weight="700" letter-spacing="2.5" fill="${RED}">QUALITY BAR</text>
-<polyline points="${pts.map((p) => p.join(',')).join(' ')}" fill="none" stroke="#c9c3e6" stroke-opacity=".55" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="${pts.map((p) => p.join(',')).join(' ')}" fill="none" stroke="#c4cadc" stroke-opacity=".55" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="710" cy="336" r="6" fill="${RED}"/>
 ${tiles}`);
 }
@@ -134,7 +134,7 @@ ${pillRow(746, y, i2, l2, RED, true)}`;
   }).join('\n');
   return svg(W, H, 'Today: stories read by hand, test cases typed one by one, bugs written from memory, results scattered. With Redline: agents analyse, house-style drafts, verified bugs, runs in Azure DevOps', `${frame('prob', W, H)}
 <text x="64" y="66" font-size="14" font-weight="700" letter-spacing="3" fill="${MUTED}">TODAY</text>
-${mark(758, 61, 24)}
+${mark(758, 61, 26)}
 <text x="780" y="66" font-size="14" font-weight="700" letter-spacing="3" fill="${RED}">WITH REDLINE</text>
 ${body}`);
 }
@@ -168,14 +168,14 @@ function lifecycle() {
   const x0 = 110, dx = (W - 2 * x0) / (steps.length - 1), cy = 150, r = 38;
   const gx = x0 + dx * 3;
   const nodes = steps.map(([ic, label, gate], i) => {
-    const x = x0 + dx * i, c = gate ? RED : '#e6e2f5';
-    return `<circle cx="${x}" cy="${cy}" r="${r}" fill="${gate ? RED : '#1a1630'}" fill-opacity="${gate ? '.22' : '1'}" stroke="${gate ? RED : '#ffffff'}" stroke-opacity="${gate ? '1' : '.18'}" stroke-width="${gate ? 2.5 : 1.5}"/>
+    const x = x0 + dx * i, c = gate ? RED : LIGHT;
+    return `<circle cx="${x}" cy="${cy}" r="${r}" fill="${gate ? RED : '#141a2c'}" fill-opacity="${gate ? '.22' : '1'}" stroke="${gate ? RED : '#ffffff'}" stroke-opacity="${gate ? '1' : '.18'}" stroke-width="${gate ? 2.5 : 1.5}"/>
 ${icon(ic, x - 16, cy - 16, 32, c)}
 <text x="${x}" y="${cy + r + 34}" text-anchor="middle" font-size="18" font-weight="700" fill="${gate ? RED : INK}">${esc(label)}</text>`;
   }).join('\n');
   const chevrons = steps.slice(0, -1).map((_, i) => {
     const x = x0 + dx * i + dx / 2;
-    return `<path d="M${x - 5} ${cy - 7}l7 7-7 7" fill="none" stroke="${i < 3 ? '#c9c3e6' : RED}" stroke-opacity="${i < 3 ? '.5' : '.9'}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+    return `<path d="M${x - 5} ${cy - 7}l7 7-7 7" fill="none" stroke="${i < 3 ? '#c4cadc' : RED}" stroke-opacity="${i < 3 ? '.5' : '.9'}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
   }).join('\n');
   return svg(W, H, 'The lifecycle on one track: story, analyse, design, then a human review gate drawn as a red line, then publish, automate, run and report', `${frame('life', W, H)}
 <path d="M${x0} ${cy}H${gx}" stroke="#ffffff" stroke-opacity=".16" stroke-width="3"/>
@@ -207,8 +207,8 @@ ${line('M332 250H452', '/api · SSE', 392, 238)}
 ${line('M640 362V404')}
 ${right.map((_, i) => line(`M828 260C888 260 888 ${ry(i) + 43} ${rx} ${ry(i) + 43}`)).join('\n')}
 ${node(64, 207, 'Web', 'Web app', 'React 19 · Vite', '#60a5fa')}
-<rect x="452" y="138" width="376" height="224" rx="28" fill="${BRAND}" fill-opacity=".07" stroke="${BRAND}" stroke-opacity=".55" stroke-width="1.5"/>
-${mark(640, 206, 76)}
+<rect x="452" y="138" width="376" height="224" rx="28" fill="${NAVY}" fill-opacity=".22" stroke="${NAVY}" stroke-width="2"/>
+${mark(640, 204, 80)}
 <text x="640" y="290" text-anchor="middle" font-size="32" font-weight="800" fill="${INK}">Redline</text>
 <text x="640" y="322" text-anchor="middle" font-size="14" fill="${MUTED}" ${MONO}>ASP.NET Core 8 · agents</text>
 ${node(506, 404, 'Storage', 'PostgreSQL 16', 'EF Core 8', '#a3e635')}

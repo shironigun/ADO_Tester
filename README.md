@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/readme/hero.svg" alt="Redline: the app's flask mark and the line From user story to reviewed tests and bugs, a quality line that climbs to a red bar, and the nine workspaces" width="100%">
+  <img src="assets/readme/hero.svg" alt="Redline: the logo, lines of code with one flagged red, and the line From user story to reviewed tests and bugs, a quality line that climbs to a red bar, and the nine workspaces" width="100%">
 </p>
 
 <p align="center">

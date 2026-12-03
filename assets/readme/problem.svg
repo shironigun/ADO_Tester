@@ -1,52 +1,54 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="392" viewBox="0 0 1280 392" role="img" aria-label="Today: stories read by hand, test cases typed one by one, bugs written from memory, results scattered. With Redline: agents analyse, house-style drafts, verified bugs, runs in Azure DevOps" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">
 <title>Today: stories read by hand, test cases typed one by one, bugs written from memory, results scattered. With Redline: agents analyse, house-style drafts, verified bugs, runs in Azure DevOps</title>
 <defs>
-  <linearGradient id="prob-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c0f1c"/><stop offset="1" stop-color="#1b1530"/></linearGradient>
-  <radialGradient id="prob-glow" cx="1" cy="0" r="0.9"><stop offset="0" stop-color="#ff4d5e" stop-opacity=".22"/><stop offset="1" stop-color="#ff4d5e" stop-opacity="0"/></radialGradient>
+  <linearGradient id="prob-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b0e16"/><stop offset="1" stop-color="#161b31"/></linearGradient>
+  <radialGradient id="prob-glow" cx="1" cy="0" r="0.9"><stop offset="0" stop-color="#ff3b4e" stop-opacity=".22"/><stop offset="1" stop-color="#ff3b4e" stop-opacity="0"/></radialGradient>
   <pattern id="prob-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#ffffff" fill-opacity=".06"/></pattern>
 </defs>
 <rect width="1280" height="392" rx="26" fill="url(#prob-bg)"/>
 <rect width="1280" height="392" rx="26" fill="url(#prob-dots)"/>
 <rect width="1280" height="392" rx="26" fill="url(#prob-glow)"/>
 <rect x=".5" y=".5" width="1279" height="391" rx="26" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
-<text x="64" y="66" font-size="14" font-weight="700" letter-spacing="3" fill="#9a93b5">TODAY</text>
-<circle cx="758" cy="61" r="12" fill="#5b9bff"/>
-<g transform="translate(750.4 53.4) scale(0.6333333333333333)" fill="#000000" fill-opacity=".87"><path d="M13 11.33 18 18H6l5-6.67V6h2m2.96-2H8.04c-.42 0-.65.48-.39.81L9 6.5v4.17L3.2 18.4c-.49.66-.02 1.6.8 1.6h16c.82 0 1.29-.94.8-1.6L15 10.67V6.5l1.35-1.69c.26-.33.03-.81-.39-.81"/></g>
-<text x="780" y="66" font-size="14" font-weight="700" letter-spacing="3" fill="#ff4d5e">WITH REDLINE</text>
+<text x="64" y="66" font-size="14" font-weight="700" letter-spacing="3" fill="#8f96b3">TODAY</text>
+<g transform="translate(745 48) scale(0.40625)">
+<rect x="1" y="1" width="62" height="62" rx="13" fill="#0b0e16" stroke="#3a4670" stroke-width="2"/>
+<rect x="12" y="14" width="30" height="6" rx="3" fill="#e7e9f0"/><rect x="12" y="29" width="34" height="6" rx="3" fill="#ff3b4e"/>
+<circle cx="53" cy="32" r="4" fill="#ff3b4e"/><rect x="12" y="44" width="22" height="6" rx="3" fill="#e7e9f0"/></g>
+<text x="780" y="66" font-size="14" font-weight="700" letter-spacing="3" fill="#ff3b4e">WITH REDLINE</text>
 <rect x="64" y="96" width="470" height="56" rx="28" fill="#ffffff" fill-opacity=".03" stroke="#ffffff" stroke-opacity=".1"/>
-<circle cx="92" cy="124" r="18" fill="#9a93b5" fill-opacity=".16"/>
-<g transform="translate(81 113) scale(0.9166666666666666)" fill="#9a93b5"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5M12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5m0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"/></g>
-<text x="124" y="131" font-size="20" font-weight="500" fill="#9a93b5">Read by hand</text>
-<path d="M566 124H700m-7 -7 7 7-7 7" fill="none" stroke="#ff4d5e" stroke-opacity="0.9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="746" y="96" width="470" height="56" rx="28" fill="#ff4d5e" fill-opacity=".08" stroke="#ff4d5e" stroke-opacity=".5"/>
-<circle cx="774" cy="124" r="18" fill="#ff4d5e" fill-opacity=".16"/>
-<g transform="translate(763 113) scale(0.9166666666666666)" fill="#ff4d5e"><path d="M7 9H2V7h5zm0 3H2v2h5zm13.59 7-3.83-3.83c-.8.52-1.74.83-2.76.83-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5c0 1.02-.31 1.96-.83 2.75L22 17.59zM17 11c0-1.65-1.35-3-3-3s-3 1.35-3 3 1.35 3 3 3 3-1.35 3-3M2 19h10v-2H2z"/></g>
+<circle cx="92" cy="124" r="18" fill="#8f96b3" fill-opacity=".16"/>
+<g transform="translate(81 113) scale(0.9166666666666666)" fill="#8f96b3"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5M12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5m0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"/></g>
+<text x="124" y="131" font-size="20" font-weight="500" fill="#8f96b3">Read by hand</text>
+<path d="M566 124H700m-7 -7 7 7-7 7" fill="none" stroke="#ff3b4e" stroke-opacity="0.9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="746" y="96" width="470" height="56" rx="28" fill="#ff3b4e" fill-opacity=".08" stroke="#ff3b4e" stroke-opacity=".5"/>
+<circle cx="774" cy="124" r="18" fill="#ff3b4e" fill-opacity=".16"/>
+<g transform="translate(763 113) scale(0.9166666666666666)" fill="#ff3b4e"><path d="M7 9H2V7h5zm0 3H2v2h5zm13.59 7-3.83-3.83c-.8.52-1.74.83-2.76.83-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5c0 1.02-.31 1.96-.83 2.75L22 17.59zM17 11c0-1.65-1.35-3-3-3s-3 1.35-3 3 1.35 3 3 3 3-1.35 3-3M2 19h10v-2H2z"/></g>
 <text x="806" y="131" font-size="20" font-weight="700" fill="#ffffff">Agents analyse</text>
 <rect x="64" y="166" width="470" height="56" rx="28" fill="#ffffff" fill-opacity=".03" stroke="#ffffff" stroke-opacity=".1"/>
-<circle cx="92" cy="194" r="18" fill="#9a93b5" fill-opacity=".16"/>
-<g transform="translate(81 183) scale(0.9166666666666666)" fill="#9a93b5"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></g>
-<text x="124" y="201" font-size="20" font-weight="500" fill="#9a93b5">Typed one by one</text>
-<path d="M566 194H700m-7 -7 7 7-7 7" fill="none" stroke="#ff4d5e" stroke-opacity="0.9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="746" y="166" width="470" height="56" rx="28" fill="#ff4d5e" fill-opacity=".08" stroke="#ff4d5e" stroke-opacity=".5"/>
-<circle cx="774" cy="194" r="18" fill="#ff4d5e" fill-opacity=".16"/>
-<g transform="translate(763 183) scale(0.9166666666666666)" fill="#ff4d5e"><path d="M16.54 11 13 7.46l1.41-1.41 2.12 2.12 4.24-4.24 1.41 1.41zM11 7H2v2h9zm10 6.41L19.59 12 17 14.59 14.41 12 13 13.41 15.59 16 13 18.59 14.41 20 17 17.41 19.59 20 21 18.59 18.41 16zM11 15H2v2h9z"/></g>
+<circle cx="92" cy="194" r="18" fill="#8f96b3" fill-opacity=".16"/>
+<g transform="translate(81 183) scale(0.9166666666666666)" fill="#8f96b3"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></g>
+<text x="124" y="201" font-size="20" font-weight="500" fill="#8f96b3">Typed one by one</text>
+<path d="M566 194H700m-7 -7 7 7-7 7" fill="none" stroke="#ff3b4e" stroke-opacity="0.9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="746" y="166" width="470" height="56" rx="28" fill="#ff3b4e" fill-opacity=".08" stroke="#ff3b4e" stroke-opacity=".5"/>
+<circle cx="774" cy="194" r="18" fill="#ff3b4e" fill-opacity=".16"/>
+<g transform="translate(763 183) scale(0.9166666666666666)" fill="#ff3b4e"><path d="M16.54 11 13 7.46l1.41-1.41 2.12 2.12 4.24-4.24 1.41 1.41zM11 7H2v2h9zm10 6.41L19.59 12 17 14.59 14.41 12 13 13.41 15.59 16 13 18.59 14.41 20 17 17.41 19.59 20 21 18.59 18.41 16zM11 15H2v2h9z"/></g>
 <text x="806" y="201" font-size="20" font-weight="700" fill="#ffffff">House-style drafts</text>
 <rect x="64" y="236" width="470" height="56" rx="28" fill="#ffffff" fill-opacity=".03" stroke="#ffffff" stroke-opacity=".1"/>
-<circle cx="92" cy="264" r="18" fill="#9a93b5" fill-opacity=".16"/>
-<g transform="translate(81 253) scale(0.9166666666666666)" fill="#9a93b5"><path d="M20 8h-2.81c-.45-.78-1.07-1.45-1.82-1.96L17 4.41 15.59 3l-2.17 2.17C12.96 5.06 12.49 5 12 5s-.96.06-1.41.17L8.41 3 7 4.41l1.62 1.63C7.88 6.55 7.26 7.22 6.81 8H4v2h2.09c-.05.33-.09.66-.09 1v1H4v2h2v1c0 .34.04.67.09 1H4v2h2.81c1.04 1.79 2.97 3 5.19 3s4.15-1.21 5.19-3H20v-2h-2.09c.05-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.04-.67-.09-1H20zm-6 8h-4v-2h4zm0-4h-4v-2h4z"/></g>
-<text x="124" y="271" font-size="20" font-weight="500" fill="#9a93b5">Bugs from memory</text>
-<path d="M566 264H700m-7 -7 7 7-7 7" fill="none" stroke="#ff4d5e" stroke-opacity="0.9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="746" y="236" width="470" height="56" rx="28" fill="#ff4d5e" fill-opacity=".08" stroke="#ff4d5e" stroke-opacity=".5"/>
-<circle cx="774" cy="264" r="18" fill="#ff4d5e" fill-opacity=".16"/>
-<g transform="translate(763 253) scale(0.9166666666666666)" fill="#ff4d5e"><path d="M20 3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2M10 17H5v-2h5zm0-4H5v-2h5zm0-4H5V7h5zm4.82 6L12 12.16l1.41-1.41 1.41 1.42L17.99 9l1.42 1.42z"/></g>
+<circle cx="92" cy="264" r="18" fill="#8f96b3" fill-opacity=".16"/>
+<g transform="translate(81 253) scale(0.9166666666666666)" fill="#8f96b3"><path d="M20 8h-2.81c-.45-.78-1.07-1.45-1.82-1.96L17 4.41 15.59 3l-2.17 2.17C12.96 5.06 12.49 5 12 5s-.96.06-1.41.17L8.41 3 7 4.41l1.62 1.63C7.88 6.55 7.26 7.22 6.81 8H4v2h2.09c-.05.33-.09.66-.09 1v1H4v2h2v1c0 .34.04.67.09 1H4v2h2.81c1.04 1.79 2.97 3 5.19 3s4.15-1.21 5.19-3H20v-2h-2.09c.05-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.04-.67-.09-1H20zm-6 8h-4v-2h4zm0-4h-4v-2h4z"/></g>
+<text x="124" y="271" font-size="20" font-weight="500" fill="#8f96b3">Bugs from memory</text>
+<path d="M566 264H700m-7 -7 7 7-7 7" fill="none" stroke="#ff3b4e" stroke-opacity="0.9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="746" y="236" width="470" height="56" rx="28" fill="#ff3b4e" fill-opacity=".08" stroke="#ff3b4e" stroke-opacity=".5"/>
+<circle cx="774" cy="264" r="18" fill="#ff3b4e" fill-opacity=".16"/>
+<g transform="translate(763 253) scale(0.9166666666666666)" fill="#ff3b4e"><path d="M20 3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2M10 17H5v-2h5zm0-4H5v-2h5zm0-4H5V7h5zm4.82 6L12 12.16l1.41-1.41 1.41 1.42L17.99 9l1.42 1.42z"/></g>
 <text x="806" y="271" font-size="20" font-weight="700" fill="#ffffff">Verified bugs</text>
 <rect x="64" y="306" width="470" height="56" rx="28" fill="#ffffff" fill-opacity=".03" stroke="#ffffff" stroke-opacity=".1"/>
-<circle cx="92" cy="334" r="18" fill="#9a93b5" fill-opacity=".16"/>
-<g transform="translate(81 323) scale(0.9166666666666666)" fill="#9a93b5"><path d="M23 8c0 1.1-.9 2-2 2-.18 0-.35-.02-.51-.07l-3.56 3.55c.05.16.07.34.07.52 0 1.1-.9 2-2 2s-2-.9-2-2c0-.18.02-.36.07-.52l-2.55-2.55c-.16.05-.34.07-.52.07s-.36-.02-.52-.07l-4.55 4.56c.05.16.07.33.07.51 0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2c.18 0 .35.02.51.07l4.56-4.55C8.02 9.36 8 9.18 8 9c0-1.1.9-2 2-2s2 .9 2 2c0 .18-.02.36-.07.52l2.55 2.55c.16-.05.34-.07.52-.07s.36.02.52.07l3.55-3.56C19.02 8.35 19 8.18 19 8c0-1.1.9-2 2-2s2 .9 2 2"/></g>
-<text x="124" y="341" font-size="20" font-weight="500" fill="#9a93b5">Results scattered</text>
-<path d="M566 334H700m-7 -7 7 7-7 7" fill="none" stroke="#ff4d5e" stroke-opacity="0.9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="746" y="306" width="470" height="56" rx="28" fill="#ff4d5e" fill-opacity=".08" stroke="#ff4d5e" stroke-opacity=".5"/>
-<circle cx="774" cy="334" r="18" fill="#ff4d5e" fill-opacity=".16"/>
-<g transform="translate(763 323) scale(0.9166666666666666)" fill="#ff4d5e"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2M9 17H7v-7h2zm4 0h-2V7h2zm4 0h-2v-4h2z"/></g>
+<circle cx="92" cy="334" r="18" fill="#8f96b3" fill-opacity=".16"/>
+<g transform="translate(81 323) scale(0.9166666666666666)" fill="#8f96b3"><path d="M23 8c0 1.1-.9 2-2 2-.18 0-.35-.02-.51-.07l-3.56 3.55c.05.16.07.34.07.52 0 1.1-.9 2-2 2s-2-.9-2-2c0-.18.02-.36.07-.52l-2.55-2.55c-.16.05-.34.07-.52.07s-.36-.02-.52-.07l-4.55 4.56c.05.16.07.33.07.51 0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2c.18 0 .35.02.51.07l4.56-4.55C8.02 9.36 8 9.18 8 9c0-1.1.9-2 2-2s2 .9 2 2c0 .18-.02.36-.07.52l2.55 2.55c.16-.05.34-.07.52-.07s.36.02.52.07l3.55-3.56C19.02 8.35 19 8.18 19 8c0-1.1.9-2 2-2s2 .9 2 2"/></g>
+<text x="124" y="341" font-size="20" font-weight="500" fill="#8f96b3">Results scattered</text>
+<path d="M566 334H700m-7 -7 7 7-7 7" fill="none" stroke="#ff3b4e" stroke-opacity="0.9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="746" y="306" width="470" height="56" rx="28" fill="#ff3b4e" fill-opacity=".08" stroke="#ff3b4e" stroke-opacity=".5"/>
+<circle cx="774" cy="334" r="18" fill="#ff3b4e" fill-opacity=".16"/>
+<g transform="translate(763 323) scale(0.9166666666666666)" fill="#ff3b4e"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2M9 17H7v-7h2zm4 0h-2V7h2zm4 0h-2v-4h2z"/></g>
 <text x="806" y="341" font-size="20" font-weight="700" fill="#ffffff">Runs in Azure DevOps</text>
 </svg>
