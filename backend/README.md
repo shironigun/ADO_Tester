@@ -1,6 +1,6 @@
-# QA Automation — .NET backend
+# Redline — .NET backend
 
-The .NET 8 backend for the `ADO_Tester` QA Automation app. It runs locally (Kestrel + PostgreSQL)
+The .NET 8 backend for Redline (formerly `ADO_Tester`, the QA Automation app). It runs locally (Kestrel + PostgreSQL)
 and stays **Azure App Service-ready** for a later company deploy. This is now the **sole
 backend**: it replaced the original Python FastAPI app, which was **retired on 2026-06-21** (recover
 it from git history if a parity reference is ever needed).

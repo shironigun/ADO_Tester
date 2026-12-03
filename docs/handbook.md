@@ -1,4 +1,4 @@
-# QA Automation
+# Redline handbook
 
 Locally-hosted web app that turns Azure DevOps stories into
 test cases and bug reports in a QA author's house style, runs a 3-level **API-test automation loop** (scan a
@@ -11,12 +11,12 @@ search for knowledgebase retrieval) + **React 19 + Vite + MUI** frontend (Redux 
 
 > **Re-platformed to .NET.** This was originally a Python FastAPI app. The Python backend has been
 > retired and rewritten in .NET 8 — the .NET backend now lives in `backend/` and is the sole
-> backend. The migration brief and phase log are in [`docs/`](docs/) and
-> [`backend/README.md`](backend/README.md). (Recover the old Python source from git history if a
+> backend. The migration brief and phase log are in [`docs/`](./) and
+> [`backend/README.md`](../backend/README.md). (Recover the old Python source from git history if a
 > parity reference is ever needed.)
 
 ```
-ADO_Tester/
+Redline/
 ├── backend/        # .NET 8 ASP.NET Core Web API + EF Core + PostgreSQL (port 5250)
 │   ├── QaAutomation.sln
 │   ├── src/
@@ -45,7 +45,7 @@ Install these once. Confirm each with the version command.
 | .NET SDK                                                    | 8.0+    | `dotnet --version`   | <https://dotnet.microsoft.com/download/dotnet/8.0>     |
 | Node.js                                                     | 18+     | `node --version`     | <https://nodejs.org/>                                  |
 | Git                                                         | any     | `git --version`      | <https://git-scm.com/>                                 |
-| PostgreSQL                                                  | 16+     | `psql --version`     | [Local Docker setup](docs/setup/postgresql-docker.md)  |
+| PostgreSQL                                                  | 16+     | `psql --version`     | [Local Docker setup](setup/postgresql-docker.md)  |
 | Claude CLI *(recommended — the default LLM provider)*       | any     | `claude --version`   | <https://docs.anthropic.com/en/docs/claude-code/setup> |
 | Python *(optional — only for the migration helper scripts)* | 3.12+   | `py -3.12 --version` | <https://www.python.org/downloads/>                    |
 
@@ -67,7 +67,7 @@ You also need at least one of these credentials:
 ### 2.1 Locate the project
 
 ```powershell
-cd C:\path\to\ADO_Tester
+cd C:\path\to\Redline
 ```
 
 ### 2.2 Create the `.env` file (secrets)
@@ -116,19 +116,19 @@ Set your ADO org and project on the **Settings** page (values saved there overri
 ### 2.3 Backend — restore + build
 
 ```powershell
-cd C:\path\to\ADO_Tester\backend
+cd C:\path\to\Redline\backend
 dotnet restore
 dotnet build
 ```
 
 There is **no separate migration step**. On first run the backend applies PostgreSQL migrations,
 ensures the `tsvector`/GIN full-text schema, and seeds the default project. For local PostgreSQL setup,
-see [`docs/setup/postgresql-docker.md`](docs/setup/postgresql-docker.md).
+see [`docs/setup/postgresql-docker.md`](setup/postgresql-docker.md).
 
 ### 2.4 Frontend — install npm deps
 
 ```powershell
-cd C:\path\to\ADO_Tester\client
+cd C:\path\to\Redline\client
 npm install
 ```
 
@@ -141,7 +141,7 @@ You need **two terminals** — one for backend, one for frontend.
 ### Terminal 1 — Backend
 
 ```powershell
-cd C:\path\to\ADO_Tester\backend
+cd C:\path\to\Redline\backend
 dotnet run --project src\QaAutomation.Api
 ```
 
@@ -151,7 +151,7 @@ This launches on <http://localhost:5250> (the `http` profile) in Development mod
 ### Terminal 2 — Frontend
 
 ```powershell
-cd C:\path\to\ADO_Tester\client
+cd C:\path\to\Redline\client
 npm run dev
 ```
 
@@ -218,7 +218,7 @@ Settings → LLM Providers → Claude CLI:
 ### Run unit tests
 
 ```powershell
-cd C:\path\to\ADO_Tester\backend
+cd C:\path\to\Redline\backend
 dotnet test
 ```
 
@@ -228,7 +228,7 @@ EF Core migrations apply automatically on the next backend start, so you only ne
 Install the EF tool once with `dotnet tool install --global dotnet-ef`, then:
 
 ```powershell
-cd C:\path\to\ADO_Tester\backend
+cd C:\path\to\Redline\backend
 dotnet ef migrations add DescribeTheChange `
   --project src\QaAutomation.Migrations.Npgsql `
   --startup-project src\QaAutomation.Api
@@ -242,14 +242,14 @@ does not touch PostgreSQL. To wipe the Docker database too, use `docker compose 
 database manually); migrations and FTS schema are recreated on the next backend start.
 
 ```powershell
-cd C:\path\to\ADO_Tester
+cd C:\path\to\Redline
 Remove-Item -Recurse -Force backend\data
 ```
 
 ### Build the frontend for production preview
 
 ```powershell
-cd C:\path\to\ADO_Tester\client
+cd C:\path\to\Redline\client
 npm run build
 npm run preview         # serves the built bundle on http://localhost:4173
 ```
@@ -260,7 +260,7 @@ same-origin / Vite dev proxy.
 ### Build the whole backend solution
 
 ```powershell
-cd C:\path\to\ADO_Tester\backend
+cd C:\path\to\Redline\backend
 dotnet build QaAutomation.sln
 ```
 
@@ -457,11 +457,11 @@ whenever the app is running — there is no catch-up for a missed slot.
 ## 9 — File reference
 
 - **Root README** — you're reading it
-- **[`backend/README.md`](backend/README.md)** — .NET backend internals (project layout, services, phase log)
-- **[`docs/dotnet-migration-spec.md`](docs/dotnet-migration-spec.md)** — the authoritative migration brief (locked decisions)
-- **[`docs/dotnet-migration-plan.md`](docs/dotnet-migration-plan.md)** — Python → .NET re-platform plan
-- **[`docs/dotnet-migration-parity-checklist.md`](docs/dotnet-migration-parity-checklist.md)** — per-item definition-of-done
-- **[`docs/manual-verification-and-open-issues.md`](docs/manual-verification-and-open-issues.md)** — living verification log + known issues
+- **[`backend/README.md`](../backend/README.md)** — .NET backend internals (project layout, services, phase log)
+- **[`docs/dotnet-migration-spec.md`](dotnet-migration-spec.md)** — the authoritative migration brief (locked decisions)
+- **[`docs/dotnet-migration-plan.md`](dotnet-migration-plan.md)** — Python → .NET re-platform plan
+- **[`docs/dotnet-migration-parity-checklist.md`](dotnet-migration-parity-checklist.md)** — per-item definition-of-done
+- **[`docs/manual-verification-and-open-issues.md`](manual-verification-and-open-issues.md)** — living verification log + known issues
 - **`.env.example`** — every env var the backend knows about; **`client/.env.example`** — `VITE_QA_API`
 - **`golden_capture.py` / `write_prompts.py`** — migration helper scripts (capture live ADO golden files; extract agent prompts)
 

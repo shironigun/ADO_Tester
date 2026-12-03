@@ -1,6 +1,6 @@
 # Running PostgreSQL in Docker (local development)
 
-PostgreSQL is required to run ADO_Tester. This guide takes you from **nothing installed** to a local
+PostgreSQL is required to run Redline. This guide takes you from **nothing installed** to a local
 PostgreSQL-backed development environment. For Azure deployment see
 [`postgresql-azure.md`](./postgresql-azure.md).
 
@@ -62,7 +62,7 @@ docker exec -it adotester-postgres psql -U qa -d qa -c "select version();"
 
 ---
 
-## Step 3 — Point ADO_Tester at Postgres (.env)
+## Step 3 — Point Redline at Postgres (.env)
 
 Edit the repo-root `.env` (create it from `.env.example` if needed) and add:
 

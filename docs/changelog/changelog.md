@@ -4,6 +4,18 @@ Newest entries first.
 
 ---
 
+## 2026-12-03
+
+### docs: rename the product to Redline
+- The product is now called **Redline** (formerly `ADO_Tester`, the "QA Automation" app). The README, the
+  backend and client READMEs and the docs under `docs/` use the new name.
+- The previous root README (setup, running, features, troubleshooting) moved to [`docs/handbook.md`](../handbook.md);
+  the new root README presents the product.
+- Code, UI strings, container and volume names (`adotester_*`), the JWT issuer and the browser token key keep
+  the old name for now; renaming them changes runtime behaviour and is a separate change.
+
+---
+
 ## 2026-08-02
 
 ### feat(qa-loop): close rail / push / framework gaps

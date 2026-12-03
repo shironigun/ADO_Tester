@@ -1,4 +1,4 @@
-# Deploying ADO_Tester with Docker (backend + frontend + PostgreSQL)
+# Deploying Redline with Docker (backend + frontend + PostgreSQL)
 
 Runs the whole app as three containers on one machine:
 
