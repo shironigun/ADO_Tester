@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/readme/hero.svg" alt="Redline: AI-assisted quality engineering for Azure DevOps teams, from user story to reviewed test cases, bug reports, automation runs and reports" width="100%">
+  <img src="assets/readme/hero.svg" alt="Redline: the app's flask mark and the line From user story to reviewed tests and bugs, a quality line that climbs to a red bar, and the nine workspaces" width="100%">
 </p>
 
 <p align="center">
@@ -38,7 +38,7 @@ Runs are recorded back to Azure DevOps, and every week the board's activity beco
 ## Why Redline
 
 <p align="center">
-  <img src="assets/readme/problem.svg" alt="Today: stories read by hand, test cases typed into Test Plans, bugs written from memory, run results spread across tools. With Redline: agents read the story, knowledge base and linked code; draft cases in house style, checked against existing ones; bug drafts verified against the change, then reviewed; runs recorded in Azure DevOps with Allure and Teams summaries" width="100%">
+  <img src="assets/readme/problem.svg" alt="Today: stories read by hand, test cases typed one by one, bugs written from memory, results scattered. With Redline: agents analyse, house-style drafts, verified bugs, runs in Azure DevOps" width="100%">
 </p>
 
 QA teams spend much of their week on translation: from a story to test cases, from a failure to a bug report, from
@@ -50,16 +50,16 @@ commits, existing test cases and your knowledge base) and every write to Azure D
 
 <table>
   <tr>
-    <td width="50%"><img src="assets/readme/cards/author-tests.svg" alt="Author Tests: story to reviewed test cases. An Analyst reads the story, knowledge base and linked code; a Tester drafts cases in house style and drops duplicates. 3 agents, human review, pushes to Test Plans" width="100%"></td>
-    <td width="50%"><img src="assets/readme/cards/find-bugs.svg" alt="Find Bugs: behaviour to verified bug reports. A Code Verifier checks each test case against the linked changes and a Bug Writer drafts the reports. 3 agents, a verdict per case, bug plus story link" width="100%"></td>
+    <td width="50%"><img src="assets/readme/cards/author-tests.svg" alt="Author Tests: story to reviewed test cases. Story, Analyst, Tester, your approval, Test Plan" width="100%"><br><sub>House-style drafts that skip cases you already have; nothing reaches a Test Plan until you approve it.</sub></td>
+    <td width="50%"><img src="assets/readme/cards/find-bugs.svg" alt="Find Bugs: behaviour to verified bug reports. Analyst, Code Verifier, Bug Writer, your approval, Bug" width="100%"><br><sub>Each test case gets a verdict against the linked code changes before a bug is drafted.</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="assets/readme/cards/qa-loop.svg" alt="QA Loop: source code to API automation. Contract, endpoint and workflow generators write Playwright TypeScript specs and matching Test Cases. The UI phase is in progress" width="100%"></td>
-    <td width="50%"><img src="assets/readme/cards/runs.svg" alt="Runs and pipelines: Scripts Board launches Playwright with a live terminal; results land in Azure DevOps Test Runs and Allure; a watcher runs impacted tests after builds" width="100%"></td>
+    <td width="50%"><img src="assets/readme/cards/qa-loop.svg" alt="QA Loop: source code to API automation. Source, scan, generate, Playwright specs, Test Cases" width="100%"><br><sub>Contract, endpoint and workflow generators write Playwright specs; the UI phase is in progress.</sub></td>
+    <td width="50%"><img src="assets/readme/cards/runs.svg" alt="Runs and pipelines: Scripts, Playwright, results, Azure DevOps Test Runs" width="100%"><br><sub>Results land in Azure DevOps Test Runs and Allure; a watcher runs impacted tests after each build.</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="assets/readme/cards/reports.svg" alt="Weekly reports: one self-contained HTML deck per week with a present mode, speaker notes and an explore mode with filters" width="100%"></td>
-    <td width="50%"><img src="assets/readme/cards/grounding.svg" alt="Knowledge and schema: markdown knowledge in PostgreSQL full-text search feeds the agents; Schema Explorer maps services, tables and relations read-only" width="100%"></td>
+    <td width="50%"><img src="assets/readme/cards/reports.svg" alt="Weekly reports: board activity, AI themes, an HTML deck, ready to present" width="100%"><br><sub>One HTML deck a week: present it with speaker notes, or explore every ticket.</sub></td>
+    <td width="50%"><img src="assets/readme/cards/grounding.svg" alt="Knowledge base: markdown, full-text search, every agent" width="100%"><br><sub>Your markdown, indexed with PostgreSQL full-text search, grounds every agent.</sub></td>
   </tr>
 </table>
 
@@ -80,12 +80,9 @@ Every list above is implemented today. Partial and planned work is listed under 
 ## How it works
 
 <p align="center">
-  <img src="assets/readme/lifecycle.svg" alt="The lifecycle: story, analyse, design, human review, publish, automate, run, report" width="100%">
+  <img src="assets/readme/lifecycle.svg" alt="The lifecycle on one track: story, analyse, design, a human review gate drawn as the red line, then publish, automate, run and report" width="100%">
 </p>
 
-<p align="center">
-  <img src="assets/readme/pipelines.svg" alt="Author Tests runs Analyst, Tester, human review, publish. Find Bugs runs Analyst, Code Verifier, Bug Writer, human review, publish. Agents run on the provider chosen in the app bar" width="100%">
-</p>
 
 - **Live and resumable.** Each run starts in the background and streams its progress to the browser as it happens.
   The narrative is saved with the session, so a reload picks up where it was.
@@ -112,21 +109,21 @@ Switch the provider live from the app bar; nothing restarts.
 ## Architecture
 
 <p align="center">
-  <img src="assets/readme/architecture.svg" alt="A React web app talks to an ASP.NET Core API; singleton orchestrators run agents in the background through a switchable LLM layer; PostgreSQL stores sessions, drafts, settings and the knowledge index; integrations reach Azure DevOps, Playwright, LLM providers and Microsoft Teams" width="100%">
+  <img src="assets/readme/architecture.svg" alt="Architecture: the browser app talks to Redline over /api and server-sent events; Redline stores everything in PostgreSQL 16 and reaches Azure DevOps, the LLM providers, Playwright with Allure, and Microsoft Teams" width="100%">
 </p>
 
 | Layer | Project | Responsibility |
 |---|---|---|
 | Contracts | `backend/src/QaAutomation.Core` | Interfaces, options, entities and DTOs; no implementation dependencies |
-| Implementation | `backend/src/QaAutomation.Infrastructure` | Azure DevOps client, agents, orchestrators, LLM providers, knowledge base, reports, runners; the dependency-injection root |
-| Host | `backend/src/QaAutomation.Api` | Thin ASP.NET Core host: controllers, error middleware, server-sent events |
+| Implementation | `backend/src/QaAutomation.Infrastructure` | Azure DevOps client, 19 agent classes, orchestrators, LLM providers, knowledge base, reports, runners; the dependency-injection root |
+| Host | `backend/src/QaAutomation.Api` | Thin ASP.NET Core host: 18 controllers (162 endpoints), error middleware, server-sent events; outside Development it will not start without a sign-in and a token signing key |
 | Migrations | `backend/src/QaAutomation.Migrations.Npgsql` | PostgreSQL migrations, applied on start |
 | Web app | `client/` | React 19, MUI, React Query and Redux Toolkit; one page per workspace |
 
 **Key decisions**
 
 - **Background work in its own scope.** A request creates the session and returns its id at once; the pipeline runs
-  in a separate dependency-injection scope so it outlives the request, with cancellation and a concurrency cap.
+  in a separate dependency-injection scope so it outlives the request, with cancellation and a cap of four pipelines at once.
 - **Byte-exact Azure DevOps payloads.** Test steps, bug bodies and patch order are locked by golden-file tests, so
   what lands in Azure DevOps never drifts between releases.
 - **Settings in two layers.** A `.env` file sets the defaults and values saved in the app override them, so a team
