@@ -60,8 +60,11 @@ public sealed class QaRunsController : ControllerBase
         var projectId = await _db.ApiTestSessions.Select(s => s.ProjectId).FirstOrDefaultAsync(ct);
         if (projectId == 0) projectId = 1; // fallback to seed id
 
-        // Resolve profile (free-form label, config-driven; defaults to "default")
-        var profile = string.IsNullOrWhiteSpace(req.Profile) ? "default" : req.Profile.Trim();
+        // Resolve profile (free-form label, config-driven): request → AUTOMATION_PROFILE → "default"
+        var envProfile = Environment.GetEnvironmentVariable("AUTOMATION_PROFILE");
+        var profile = !string.IsNullOrWhiteSpace(req.Profile) ? req.Profile.Trim()
+            : !string.IsNullOrWhiteSpace(envProfile) ? envProfile.Trim()
+            : "default";
 
         var run = new TestRun
         {

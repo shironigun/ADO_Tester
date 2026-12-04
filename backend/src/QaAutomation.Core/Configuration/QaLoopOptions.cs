@@ -12,6 +12,10 @@ public sealed class QaLoopOptions
     /// <summary>Active Teams card template: scheduled (default) | compact | developer.</summary>
     public string TeamsTemplate { get; set; } = "scheduled";
 
+    /// <summary>Label shown before the run profile on the scheduled Teams card (default "Target").
+    /// Set via TEAMS_PROFILE_LABEL / teams.profile_label.</summary>
+    public string TeamsProfileLabel { get; set; } = "Target";
+
     /// <summary>Subfolder under DataDirectory where generated Playwright specs are written.</summary>
     public string ScriptsFolderName { get; set; } = "scripts";
 
@@ -47,7 +51,7 @@ public sealed class QaLoopOptions
     public int UiScriptGenerationTimeoutSeconds { get; set; } = 600;
 
     // ── UI phase app auth (Slab 2, QLV2-202) ────────────────────────────────
-    /// <summary>Base URL of the app under test for Playwright UI phase (e.g. "https://ideal.targetcrm.local").
+    /// <summary>Base URL of the app under test for Playwright UI phase (e.g. "https://qa.shop.example.test").
     /// Set via AUTOMATION_APP_URL / qaloop.app_url.</summary>
     public string AppUrl { get; set; } = "";
     /// <summary>Browser-login username for Playwright global-setup storageState.

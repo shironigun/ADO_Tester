@@ -1,0 +1,367 @@
+{
+  "_comment": "FICTIONAL example (an online store) that mirrors the built-in defaults. Copy to config/product-catalog.local.json (git-ignored) and replace with your product's units, or point PRODUCT_CATALOG_FILE at another path. Any list you omit keeps the built-in default.",
+  "ProductCatalog": {
+    "Units": [
+      {
+        "Slug": "gift-cards",
+        "Aliases": [
+          "gift cards",
+          "gift-cards",
+          "gift card"
+        ]
+      },
+      {
+        "Slug": "returns-review",
+        "Aliases": [
+          "returns review",
+          "returns-review"
+        ]
+      },
+      {
+        "Slug": "product-reviews",
+        "Aliases": [
+          "product reviews",
+          "product-reviews",
+          "reviews"
+        ]
+      },
+      {
+        "Slug": "orders",
+        "Aliases": [
+          "orders",
+          "order"
+        ]
+      },
+      {
+        "Slug": "customers",
+        "Aliases": [
+          "customers",
+          "customer"
+        ]
+      },
+      {
+        "Slug": "messaging",
+        "Aliases": [
+          "messaging",
+          "messages",
+          "inbox"
+        ]
+      },
+      {
+        "Slug": "inventory",
+        "Aliases": [
+          "inventory"
+        ]
+      },
+      {
+        "Slug": "cart",
+        "Aliases": [
+          "cart",
+          "basket"
+        ]
+      },
+      {
+        "Slug": "payment",
+        "Aliases": [
+          "payment",
+          "payments"
+        ]
+      },
+      {
+        "Slug": "shipping",
+        "Aliases": [
+          "shipping",
+          "shipments"
+        ]
+      },
+      {
+        "Slug": "tasks",
+        "Aliases": [
+          "tasks",
+          "task"
+        ]
+      },
+      {
+        "Slug": "timeline",
+        "Aliases": [
+          "timeline"
+        ]
+      },
+      {
+        "Slug": "broadcast",
+        "Aliases": [
+          "broadcast"
+        ]
+      },
+      {
+        "Slug": "automation",
+        "Aliases": [
+          "automation"
+        ]
+      },
+      {
+        "Slug": "dashboard",
+        "Aliases": [
+          "dashboard"
+        ]
+      },
+      {
+        "Slug": "settings",
+        "Aliases": [
+          "settings"
+        ]
+      },
+      {
+        "Slug": "promotions",
+        "Aliases": [
+          "promotions",
+          "promotion",
+          "coupons"
+        ]
+      },
+      {
+        "Slug": "catalog",
+        "Aliases": [
+          "catalog",
+          "products"
+        ]
+      },
+      {
+        "Slug": "user-profile",
+        "Aliases": [
+          "user profile",
+          "user-profile",
+          "profile"
+        ]
+      },
+      {
+        "Slug": "authentication",
+        "Aliases": [
+          "authentication",
+          "auth",
+          "login"
+        ]
+      }
+    ],
+    "Selectable": [
+      {
+        "Slug": "orders",
+        "DisplayName": "Orders",
+        "RoutePath": "/orders",
+        "FrontendPath": "src/components/orders",
+        "SourceDirs": [
+          "src/components/orders",
+          "src/services/orders"
+        ]
+      },
+      {
+        "Slug": "gift-cards",
+        "DisplayName": "Gift cards",
+        "ParentShell": "Orders",
+        "RoutePath": "/gift-cards",
+        "FrontendPath": "src/components/gift-cards",
+        "SourceDirs": [
+          "src/components/gift-cards",
+          "gift-cards"
+        ]
+      },
+      {
+        "Slug": "customers",
+        "DisplayName": "Customers",
+        "RoutePath": "/customers",
+        "FrontendPath": "src/components/customer",
+        "SourceDirs": [
+          "src/components/customer"
+        ]
+      },
+      {
+        "Slug": "catalog",
+        "DisplayName": "Catalog",
+        "RoutePath": "/catalog",
+        "FrontendPath": "src/components/catalog",
+        "SourceDirs": [
+          "src/components/catalog"
+        ]
+      },
+      {
+        "Slug": "messaging",
+        "DisplayName": "Messaging",
+        "RoutePath": "/messaging",
+        "FrontendPath": "src/components/messaging",
+        "SourceDirs": [
+          "src/components/messaging",
+          "messaging"
+        ]
+      },
+      {
+        "Slug": "inventory",
+        "DisplayName": "Inventory",
+        "RoutePath": "/inventory",
+        "FrontendPath": "src/components/inventory",
+        "SourceDirs": [
+          "src/components/inventory"
+        ]
+      },
+      {
+        "Slug": "cart",
+        "DisplayName": "Cart",
+        "RoutePath": "/cart",
+        "FrontendPath": "src/components/cart",
+        "SourceDirs": [
+          "src/components/cart"
+        ]
+      },
+      {
+        "Slug": "payment",
+        "DisplayName": "Payment",
+        "RoutePath": "/payment",
+        "FrontendPath": "src/components/payment",
+        "SourceDirs": [
+          "src/components/payment"
+        ]
+      },
+      {
+        "Slug": "shipping",
+        "DisplayName": "Shipping",
+        "RoutePath": "/shipping",
+        "FrontendPath": "src/components/shipping",
+        "SourceDirs": [
+          "src/components/shipping"
+        ]
+      },
+      {
+        "Slug": "dashboard",
+        "DisplayName": "Dashboard",
+        "RoutePath": "/dashboard",
+        "FrontendPath": "src/components/dashboard",
+        "SourceDirs": [
+          "src/components/dashboard"
+        ]
+      },
+      {
+        "Slug": "tasks",
+        "DisplayName": "Tasks",
+        "RoutePath": "/tasks",
+        "FrontendPath": "src/components/orders",
+        "SourceDirs": [
+          "src/components/orders",
+          "src/services/orders"
+        ]
+      },
+      {
+        "Slug": "settings",
+        "DisplayName": "Settings",
+        "RoutePath": "/settings",
+        "FrontendPath": "src/components/setting",
+        "SourceDirs": [
+          "src/components/setting"
+        ]
+      },
+      {
+        "Slug": "broadcast",
+        "DisplayName": "Broadcast",
+        "RoutePath": "/broadcast",
+        "FrontendPath": "src/components/broadcast",
+        "SourceDirs": [
+          "src/components/broadcast"
+        ]
+      },
+      {
+        "Slug": "timeline",
+        "DisplayName": "Timeline",
+        "RoutePath": "/timeline",
+        "FrontendPath": "src/components/timeline",
+        "SourceDirs": [
+          "src/components/timeline"
+        ]
+      },
+      {
+        "Slug": "promotions",
+        "DisplayName": "Promotions",
+        "RoutePath": "/promotions",
+        "FrontendPath": "src/components/promotions",
+        "SourceDirs": [
+          "src/components/promotions"
+        ]
+      },
+      {
+        "Slug": "authentication",
+        "DisplayName": "Authentication",
+        "RoutePath": "/login",
+        "FrontendPath": "src/components/authentication",
+        "SourceDirs": [
+          "src/components/authentication"
+        ]
+      },
+      {
+        "Slug": "user-profile",
+        "DisplayName": "User profile",
+        "RoutePath": "/user-profile",
+        "FrontendPath": "src/components/user-profile",
+        "SourceDirs": [
+          "src/components/user-profile"
+        ]
+      },
+      {
+        "Slug": "automation",
+        "DisplayName": "Automation",
+        "RoutePath": "/automation",
+        "FrontendPath": "src/components/automation",
+        "SourceDirs": [
+          "src/components/automation"
+        ]
+      }
+    ],
+    "ImpactSeeds": [
+      {
+        "Unit": "orders",
+        "Tag": "@orders",
+        "BuildQaRelative": "orders/build/build-qa.yml",
+        "ExtraPathPrefixes": [
+          "storefront/src/components/orders",
+          "automation/modules/orders",
+          "automation/common",
+          "automation/ai"
+        ],
+        "ContractSources": [
+          "storefront/src/components/orders/model",
+          "orders/src/Shop.Orders.Api/Orders/OrderApiRoutes.cs",
+          "orders/src/Shop.Orders.Api/Orders/OrderApi.cs",
+          "/Models/Request/",
+          "/Models/Response/"
+        ]
+      },
+      {
+        "Unit": "messaging",
+        "Tag": "@messaging",
+        "BuildQaRelative": "messaging/build/build-qa.yml",
+        "ExtraPathPrefixes": [
+          "storefront/src/components/messaging",
+          "automation/modules/messaging"
+        ],
+        "ContractSources": [
+          "storefront/src/components/messaging/api",
+          "storefront/src/components/messaging/models",
+          "/Models/Request/",
+          "/Models/Response/"
+        ]
+      },
+      {
+        "Unit": "gift-cards",
+        "Tag": "@gift-cards",
+        "BuildQaRelative": "orders/build/build-qa.yml",
+        "ExtraPathPrefixes": [
+          "storefront/src/components/gift-cards",
+          "gift-cards",
+          "automation/modules/gift-cards"
+        ],
+        "ContractSources": [
+          "storefront/src/components/gift-cards",
+          "gift-cards",
+          "/Models/Request/",
+          "/Models/Response/"
+        ]
+      }
+    ]
+  }
+}

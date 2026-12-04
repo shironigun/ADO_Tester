@@ -20,6 +20,10 @@ public sealed class AutomationAuthOptions
     /// <summary>account id used for the login call.</summary>
     public string? AuthAccountId { get; set; }
 
+    /// <summary>JSON field name the login endpoint expects for <see cref="AuthAccountId"/>
+    /// (env <c>AUTH_ACCOUNT_ID_FIELD</c>). Default <c>accountId</c>.</summary>
+    public string AccountIdFieldName { get; set; } = "accountId";
+
     /// <summary>QA-admin username used for the login call.</summary>
     public string? AuthUsername { get; set; }
 

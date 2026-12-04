@@ -10,7 +10,7 @@ namespace QaAutomation.Infrastructure.QaRuns;
 
 /// <summary>
 /// Pre-run auth: mints a QA bearer token by POSTing the shared QA-admin credentials to the Web API
-/// login endpoint (<c>{WebApiBaseUrl}/Authentication/authentication</c>), mirroring the CRM
+/// login endpoint (<c>{WebApiBaseUrl}/Authentication/authentication</c>), mirroring the product
 /// automation project's <c>mintBearerToken</c>. Singleton with a short-lived cache so a burst of
 /// runs authenticates once; each run still refreshes on demand (forceRefresh) if a spec 401s.
 /// </summary>
@@ -20,8 +20,16 @@ public sealed class AutomationAuthenticator : IAutomationAuthenticator
     private sealed record LoginResponse(
         [property: JsonPropertyName("authToken")] string? AuthToken);
 
-    // The Web API expects: { dealerId, userName, password, token }
-    private sealed record LoginRequest(string dealerId, string userName, string password, string token);
+    // The Web API expects: { <accountIdField>, userName, password, token }. The account-id field name is
+    // product-specific, so it comes from config (AUTH_ACCOUNT_ID_FIELD, default "accountId").
+    internal static Dictionary<string, string> BuildLoginBody(AutomationAuthOptions opts) => new()
+    {
+        [string.IsNullOrWhiteSpace(opts.AccountIdFieldName) ? "accountId" : opts.AccountIdFieldName.Trim()]
+            = opts.AuthAccountId!,
+        ["userName"] = opts.AuthUsername!,
+        ["password"] = opts.AuthPassword!,
+        ["token"] = "",
+    };
 
     private static readonly TimeSpan CacheTtl = TimeSpan.FromMinutes(30);
 
@@ -83,8 +91,7 @@ public sealed class AutomationAuthenticator : IAutomationAuthenticator
     private async Task<string?> MintAsync(AutomationAuthOptions opts, CancellationToken ct)
     {
         var url = $"{opts.WebApiBaseUrl!.TrimEnd('/')}/Authentication/authentication";
-        var body = new LoginRequest(
-            dealerId: opts.AuthAccountId!, userName: opts.AuthUsername!, password: opts.AuthPassword!, token: "");
+        var body = BuildLoginBody(opts);
         try
         {
             using var client = _httpFactory.CreateClient();

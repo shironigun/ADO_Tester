@@ -3,6 +3,9 @@
 *.env
 !.env.example
 
+# Private product config (unit catalog, impact seeds). Only the fictional *.example.json is committed.
+/config/*.local.json
+
 # .NET
 bin/
 obj/
@@ -35,6 +38,5 @@ __pycache__/
 .vs/
 .idea/
 
-# Local scratch/R&D notes (never publish)
-/Incorporate TARGET DOCS FRS into god-tier KB (god audit v3).md
+# Local scratch/R&D notes (never publish; add personal note files to .git/info/exclude)
 /KB + Code Atlas (prompt-first) + QA Loop reshape.md
