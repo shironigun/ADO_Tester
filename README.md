@@ -3,6 +3,10 @@
 </p>
 
 <p align="center">
+  <a href="https://redline-demo.onrender.com"><img alt="Live demo: open Redline with sample data and a guided tour" src="https://img.shields.io/badge/%E2%96%B6%20Live%20demo-sample%20data%20%C2%B7%20guided%20tour-ff3b4e?style=for-the-badge"></a>
+</p>
+
+<p align="center">
   <img alt=".NET 8" src="https://img.shields.io/badge/.NET-8-ff4d5e?style=for-the-badge">
   <img alt="React 19" src="https://img.shields.io/badge/React-19-60a5fa?style=for-the-badge">
   <img alt="PostgreSQL 16" src="https://img.shields.io/badge/PostgreSQL-16-a3e635?style=for-the-badge">
@@ -10,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="#engineering-standards"><img alt="263 xUnit tests" src="https://img.shields.io/badge/tests-263%20xUnit-ff4d5e"></a>
+  <a href="#engineering-standards"><img alt="271 xUnit tests" src="https://img.shields.io/badge/tests-271%20xUnit-ff4d5e"></a>
   <a href="#how-it-works"><img alt="Writes are human-approved" src="https://img.shields.io/badge/writes-human--approved-fbbf24"></a>
   <a href="#ai-providers"><img alt="7 LLM providers" src="https://img.shields.io/badge/LLM%20providers-7-f472b6"></a>
   <a href="SECURITY.md"><img alt="Private vulnerability reporting" src="https://img.shields.io/badge/security-private%20reporting-2dd4bf"></a>
@@ -18,6 +22,7 @@
 </p>
 
 <p align="center">
+  <a href="https://redline-demo.onrender.com"><b>Live demo</b></a> ·
   <a href="#why-redline"><b>Why</b></a> ·
   <a href="#what-it-does"><b>Features</b></a> ·
   <a href="#how-it-works"><b>How it works</b></a> ·
@@ -134,7 +139,7 @@ Switch the provider live from the app bar; nothing restarts.
 
 | Area | Practice |
 |---|---|
-| Tests | 263 xUnit test methods (252 facts, 11 theories) across orchestrators, agents, the Azure DevOps client, parsers and runners; PostgreSQL-backed tests create and drop their own database |
+| Tests | 271 xUnit test methods (260 facts, 11 theories) across orchestrators, agents, the Azure DevOps client, parsers and runners; PostgreSQL-backed tests create and drop their own database |
 | Parity | Golden-file tests compare every Azure DevOps write body byte for byte against a captured reference |
 | Frontend | TypeScript build (`tsc -b`) and ESLint with React hooks rules |
 | Human gates | Drafts only reach Azure DevOps after a person approves them; pipeline watching is read-only |
@@ -167,7 +172,11 @@ Redline runs as one instance per team, with one project per installation.
 
 ## Get started
 
-You need the .NET 8 SDK, Node.js 18+, PostgreSQL 16, an Azure DevOps personal access token and one
+**Try the live demo.** Open **<https://redline-demo.onrender.com>**: sample data and a guided tour, nothing to install and no sign-in. It is
+the same web app built with `VITE_DEMO=only`, which `render.yaml` deploys as a free static site with no backend and no
+secrets ([docs/DEPLOY.md](docs/DEPLOY.md)).
+
+**Run it for your team.** You need the .NET 8 SDK, Node.js 18+, PostgreSQL 16, an Azure DevOps personal access token and one
 [AI provider](#ai-providers).
 
 1. Copy `.env.example` to `.env` and fill in your Azure DevOps organisation, project and token.
