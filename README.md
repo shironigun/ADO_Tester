@@ -199,6 +199,21 @@ Bug reports and proposals are welcome through the [issue forms](../../issues/new
 [MIT](LICENSE) © 2026 Mahmood Ahmad. Third-party packages keep their own licences; the README icons are Material
 Icons (Apache-2.0) via `@mui/icons-material` (MIT).
 
+## More from Mahmood
+
+<table>
+  <tr>
+    <td width="33%"><a href="https://github.com/shironigun/marketplace"><img src="https://raw.githubusercontent.com/shironigun/shironigun/main/assets/nav/marketplace.svg" alt="Claude Code marketplace: 11 plugins, 41 skills, human-gated" width="100%"></a></td>
+    <td width="33%"><a href="https://shironigun.github.io/case-studies/ai-evaluation"><img src="https://raw.githubusercontent.com/shironigun/shironigun/main/assets/nav/evals.svg" alt="Skills Evals Lab: releasing AI features you can trust" width="100%"></a></td>
+    <td width="33%"><a href="https://beacon-demo-2f8e.onrender.com"><img src="https://raw.githubusercontent.com/shironigun/shironigun/main/assets/nav/beacon.svg" alt="Beacon: board analytics that follow your filters" width="100%"></a></td>
+  </tr>
+  <tr>
+    <td width="33%"><a href="https://shironigun.github.io"><img src="https://raw.githubusercontent.com/shironigun/shironigun/main/assets/nav/portfolio.svg" alt="Portfolio: case studies and the thinking behind them" width="100%"></a></td>
+    <td width="33%"><a href="https://github.com/shironigun/PortSwigger-Learning"><img src="https://raw.githubusercontent.com/shironigun/shironigun/main/assets/nav/security.svg" alt="Web security labs: PortSwigger Academy lab write-ups" width="100%"></a></td>
+    <td width="33%"></td>
+  </tr>
+</table>
+
 ---
 
 <p align="center"><sub>Built and maintained by <a href="https://github.com/shironigun">shironigun</a> · Redline, part of the same portfolio as the <a href="https://github.com/shironigun/marketplace">shironigun marketplace</a></sub></p>
