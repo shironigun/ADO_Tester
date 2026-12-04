@@ -228,7 +228,7 @@ export default function KnowledgebasePage() {
     }
   }
 
-  // Folder upload â€” reads webkitRelativePath, strips root, sends JSON batch.
+  // Folder upload: reads webkitRelativePath, strips root, sends JSON batch.
   async function onFolderUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const picked = e.target.files
     if (!picked || picked.length === 0) return
@@ -240,7 +240,7 @@ export default function KnowledgebasePage() {
       return
     }
 
-    setError(''); setUploading(true); setUploadProgress(`Reading ${mdFiles.length} file(s)â€¦`)
+    setError(''); setUploading(true); setUploadProgress(`Reading ${mdFiles.length} file(s)…`)
     try {
       // Read all files as text.
       const items: FolderUploadItem[] = await Promise.all(
@@ -257,13 +257,13 @@ export default function KnowledgebasePage() {
         }),
       )
 
-      setUploadProgress(`Uploading ${items.length} file(s)â€¦`)
+      setUploadProgress(`Uploading ${items.length} file(s)…`)
       const result = await uploadFolder(PROJECT_ID, items)
       await loadDocs()
 
       const msg = result.failed.length === 0
         ? `Uploaded ${result.uploaded.length} file(s) preserving folder structure`
-        : `Uploaded ${result.uploaded.length}, failed ${result.failed.length} â€” check console`
+        : `Uploaded ${result.uploaded.length}, failed ${result.failed.length}, check console`
       if (result.failed.length > 0) console.warn('KB folder upload failures:', result.failed)
       setToast(msg)
     } catch (err: unknown) {
@@ -338,7 +338,7 @@ export default function KnowledgebasePage() {
             </Box>
             <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>Add Markdown to the domain base</Typography>
             <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-              Use <strong>Choose folder</strong> to upload an FRS tree â€” directory structure is preserved in the view.
+              Use <strong>Choose folder</strong> to upload an FRS tree: directory structure is preserved in the view.
               Non-<code>.md</code> files are skipped automatically.
             </Typography>
             <Stack direction="row" spacing={1} sx={{ justifyContent: 'center', flexWrap: 'wrap', gap: 1 }}>
@@ -411,7 +411,7 @@ export default function KnowledgebasePage() {
                             value={Math.round(((hits.length - i) / hits.length) * 100)}
                             sx={{ mb: 1, height: 4, borderRadius: 2 }} />
                           <Typography variant="body2" sx={{ whiteSpace: 'pre-wrap' }}>
-                            {h.content.length > 600 ? h.content.slice(0, 600) + 'â€¦' : h.content}
+                            {h.content.length > 600 ? h.content.slice(0, 600) + '…' : h.content}
                           </Typography>
                         </Box>
                       </StaggerItem>
