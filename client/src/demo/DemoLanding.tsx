@@ -2,7 +2,7 @@
 // backend to sign in to); with VITE_DEMO=on the sign-in page shows <ExploreDemoButton /> instead.
 
 import { Box, Stack, Typography } from '@mui/material'
-import ScienceIcon from '@mui/icons-material/ScienceOutlined'
+import RedlineMark from '../components/RedlineMark'
 import RuleIcon from '@mui/icons-material/RuleOutlined'
 import BugReportIcon from '@mui/icons-material/BugReportOutlined'
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesomeOutlined'
@@ -21,9 +21,7 @@ export default function DemoLanding() {
     <Box sx={{ minHeight: '100vh', display: 'grid', placeItems: 'center', bgcolor: 'background.default', px: 2, py: 6 }}>
       <Stack spacing={3.5} sx={{ maxWidth: 560 }}>
         <Stack direction="row" spacing={1.25} sx={{ alignItems: 'center' }}>
-          <Box sx={{ width: 36, height: 36, borderRadius: 2, display: 'flex', alignItems: 'center', justifyContent: 'center', bgcolor: 'primary.main', color: 'primary.contrastText' }}>
-            <ScienceIcon />
-          </Box>
+          <RedlineMark size={36} />
           <Typography variant="h5" sx={{ fontWeight: 700 }}>Redline</Typography>
         </Stack>
         <Box>
