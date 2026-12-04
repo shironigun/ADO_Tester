@@ -71,7 +71,13 @@ public sealed class ImpactMapServiceTests
             var ordersHit = svc.Simulate(["orders/src/Shop.Orders/Orders/OrderService.cs"]);
             Assert.False(ordersHit.UsedSmokeFallback);
             Assert.Contains("@orders", ordersHit.SelectedTags);
-            Assert.Equal("@orders", ordersHit.Grep);
+            // gift-cards is a nested, first-class unit built by the same orders/build/build-qa.yml, so a change to
+            // the shared Orders service selects both units' tests.
+            Assert.Equal("@gift-cards|@orders", ordersHit.Grep);
+
+            // A change only in the gift-cards frontend selects gift-cards alone.
+            var giftCardsHit = svc.Simulate(["storefront/src/components/gift-cards/GiftCardList.tsx"]);
+            Assert.Equal("@gift-cards", giftCardsHit.Grep);
 
             var sharedHit = svc.Simulate(["shared/src/Shop.Shared/Foo.cs"]);
             Assert.Contains("@orders", sharedHit.SelectedTags);
