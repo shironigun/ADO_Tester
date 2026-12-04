@@ -14,6 +14,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/shironigun/Redline/actions/workflows/ci.yml"><img alt="CI: build and tests" src="https://github.com/shironigun/Redline/actions/workflows/ci.yml/badge.svg?branch=master"></a>
   <a href="#engineering-standards"><img alt="271 xUnit tests" src="https://img.shields.io/badge/tests-271%20xUnit-ff4d5e"></a>
   <a href="#how-it-works"><img alt="Writes are human-approved" src="https://img.shields.io/badge/writes-human--approved-fbbf24"></a>
   <a href="#ai-providers"><img alt="7 LLM providers" src="https://img.shields.io/badge/LLM%20providers-7-f472b6"></a>
@@ -139,7 +140,7 @@ Switch the provider live from the app bar; nothing restarts.
 
 | Area | Practice |
 |---|---|
-| Tests | 271 xUnit test methods (260 facts, 11 theories) across orchestrators, agents, the Azure DevOps client, parsers and runners; PostgreSQL-backed tests create and drop their own database |
+| Tests | 271 xUnit test methods (260 facts, 11 theories) across orchestrators, agents, the Azure DevOps client, parsers and runners; PostgreSQL-backed tests create and drop their own database. [CI](.github/workflows/ci.yml) runs all 315 cases (theories expanded) against PostgreSQL 16 on every push and pull request |
 | Parity | Golden-file tests compare every Azure DevOps write body byte for byte against a captured reference |
 | Frontend | TypeScript build (`tsc -b`) and ESLint with React hooks rules |
 | Human gates | Drafts only reach Azure DevOps after a person approves them; pipeline watching is read-only |
