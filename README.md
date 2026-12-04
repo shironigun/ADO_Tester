@@ -19,7 +19,7 @@
   <a href="#how-it-works"><img alt="Writes are human-approved" src="https://img.shields.io/badge/writes-human--approved-fbbf24"></a>
   <a href="#ai-providers"><img alt="7 LLM providers" src="https://img.shields.io/badge/LLM%20providers-7-f472b6"></a>
   <a href="SECURITY.md"><img alt="Private vulnerability reporting" src="https://img.shields.io/badge/security-private%20reporting-2dd4bf"></a>
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-c9c3e6"></a>
+  <a href="LICENSE"><img alt="License: all rights reserved" src="https://img.shields.io/badge/license-all%20rights%20reserved-c9c3e6"></a>
 </p>
 
 <p align="center">
@@ -197,7 +197,7 @@ Bug reports and proposals are welcome through the [issue forms](../../issues/new
 
 ## License
 
-[MIT](LICENSE) © 2026 Mahmood Ahmad. Third-party packages keep their own licences; the README icons are Material
+© 2026 Mahmood Ahmad. All rights reserved: the code is public to read, not to reuse, and no licence is granted ([LICENSE](LICENSE)). Third-party packages keep their own licences; the README icons are Material
 Icons (Apache-2.0) via `@mui/icons-material` (MIT).
 
 ## More from Mahmood

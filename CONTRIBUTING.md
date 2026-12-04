@@ -82,7 +82,7 @@ documentation is updated. The maintainer may ask for changes, split a pull reque
 
 - Only submit work you wrote yourself or have the right to submit. Do not submit anything that belongs to your
   employer or a client, or that you received under confidentiality.
-- Contributions are accepted under the repository's licence, as stated in [LICENSE](LICENSE) at the time of the
-  contribution.
+- Redline is all rights reserved ([LICENSE](LICENSE)). By submitting a contribution you agree that Mahmood Ahmad may
+  use it in Redline under those terms; it grants you no rights to the code.
 - A merged contribution does not make you a maintainer and gives you no rights to the Redline name or its artwork.
 - For substantial contributions the maintainer may ask you to agree to written contribution terms before merging.
