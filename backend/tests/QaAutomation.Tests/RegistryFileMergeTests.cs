@@ -11,7 +11,7 @@ public sealed class RegistryFileMergeTests
         const string existing = """
             {
               "unit": "deals",
-              "note": "CRM registry",
+              "note": "Product registry",
               "entries": {
                 "GET /deals/{dealId}": {
                   "schemaFile": "modules/deals/api/schemas/old.schema.ts",
@@ -27,7 +27,7 @@ public sealed class RegistryFileMergeTests
         var root = doc.RootElement;
 
         Assert.Equal("deals", root.GetProperty("unit").GetString());
-        Assert.Equal("CRM registry", root.GetProperty("note").GetString());
+        Assert.Equal("Product registry", root.GetProperty("note").GetString());
 
         var entries = root.GetProperty("entries");
         Assert.True(entries.TryGetProperty("GET /deals/{dealId}", out var oldEntry));

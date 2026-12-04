@@ -12,9 +12,9 @@ public sealed class FrontendModuleParserTests
 
     private const string Routes = """
         import CustomersPage from 'components/customer/CustomersPage';
-        import LeadsPage from 'components/leads';
-        import Deals from 'components/deals/deals';
-        import TaskBoard from 'components/lead/components/task-board/task-board';
+        import CartPage from 'components/cart';
+        import Orders from 'components/orders/orders';
+        import TaskBoard from 'components/fulfillment/components/task-board/task-board';
         import { SurveyPage, SurveysPage } from 'components/survey';
         import PrivateRoute from './private-route';
         import config from 'config';
@@ -24,11 +24,11 @@ public sealed class FrontendModuleParserTests
         const privateRoutes: RouteType[] = [
           { path: '/tasks', component: TaskBoard, exact: true },
           { path: '/customers', component: CustomersPage, exact: true },
-          { path: '/leads', component: LeadsPage, exact: true },
+          { path: '/cart', component: CartPage, exact: true },
           { path: '/', exact: true, component: DashboardPage },
           { path: '/surveys', component: SurveysPage, exact: true },
           { path: '/surveys/:id/designer', component: SurveyPage, exact: true },
-          { path: '/deals', component: Deals, exact: true },
+          { path: '/orders', component: Orders, exact: true },
         ];
         """;
 
@@ -37,20 +37,20 @@ public sealed class FrontendModuleParserTests
     {
         var mods = FrontendModuleParser.Parse(Routes, Root, BaseUrl);
 
-        var deals = Assert.Single(mods, m => m.ModuleName == "deals");
-        Assert.Equal("/deals", deals.RoutePath);
-        Assert.Equal("web-app/src/app/src/components/deals", deals.ComponentPath);
-        Assert.Equal("https://your-frontend-qa.example.net/deals", deals.Url);
+        var orders = Assert.Single(mods, m => m.ModuleName == "orders");
+        Assert.Equal("/orders", orders.RoutePath);
+        Assert.Equal("web-app/src/app/src/components/orders", orders.ComponentPath);
+        Assert.Equal("https://your-frontend-qa.example.net/orders", orders.Url);
     }
 
     [Fact]
     public void Parse_derives_module_from_first_segment_after_components_for_nested_imports()
     {
         var mods = FrontendModuleParser.Parse(Routes, Root, BaseUrl);
-        // TaskBoard imports components/lead/components/task-board/task-board → module "lead", route /tasks
-        var lead = Assert.Single(mods, m => m.ModuleName == "lead");
-        Assert.Equal("/tasks", lead.RoutePath);
-        Assert.Equal("web-app/src/app/src/components/lead", lead.ComponentPath);
+        // TaskBoard imports components/fulfillment/components/task-board/task-board → module "fulfillment", route /tasks
+        var fulfillment = Assert.Single(mods, m => m.ModuleName == "fulfillment");
+        Assert.Equal("/tasks", fulfillment.RoutePath);
+        Assert.Equal("web-app/src/app/src/components/fulfillment", fulfillment.ComponentPath);
     }
 
     [Fact]

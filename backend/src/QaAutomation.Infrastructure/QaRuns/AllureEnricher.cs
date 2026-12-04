@@ -70,7 +70,7 @@ public sealed class AllureEnricher
             var display = LevelDisplay(levelDir);
             var labels = root["labels"] as JsonArray ?? (JsonArray)(root["labels"] = new JsonArray());
 
-            // Suites tab: Level → describe title (e.g. "Endpoint: PUT lead/deal/…")
+            // Suites tab: Level → describe title (e.g. "Endpoint: PUT orders/…")
             var describe = GetLabel(labels, "subSuite") ?? GetLabel(labels, "suite") ?? "";
             SetLabel(labels, "parentSuite", display);
             if (describe.Length > 0) SetLabel(labels, "suite", describe);

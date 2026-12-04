@@ -23,17 +23,17 @@ option pick, hover, and scroll is its OWN step. A 12-action flow has 12 rows.
 Test: point at any step and ask "what exactly did the tester do?" If the answer is two things, SPLIT IT.
 
 WRONG (bundled — forbidden):
-- "Navigate to Inventory and click Equipment Locator"
+- "Navigate to Inventory and click Stock Finder"
 - "Open the filter drawer and set Status to Active"
 - "Fill in the form and save"
-- "Click Equipment Locator button and verify drawer opens"  ← title may say this; steps must still split
+- "Click Stock Finder button and verify drawer opens"  ← title may say this; steps must still split
 
 RIGHT (atomic):
 1. Login to {{PRODUCT}} → User is logged in and the main dashboard loads
 2. Close the email registration popup if it appears → Popup is dismissed (or was not shown)
 3. Click on Inventory module in the side menu → The Inventory module page loads
-4. Click the Equipment Locator button → The Equipment Locator drawer opens
-5. Verify that the Equipment Locator drawer is visible → Drawer shows locator controls / content
+4. Click the Stock Finder button → The Stock Finder drawer opens
+5. Verify that the Stock Finder drawer is visible → Drawer shows finder controls / content
 
 Never collapse "click X and verify Y" into one step — click is one step; verify is the next (or the
 expected of that click if it is the sole outcome of that one click).

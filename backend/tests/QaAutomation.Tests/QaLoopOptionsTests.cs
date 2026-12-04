@@ -35,9 +35,9 @@ public sealed class QaLoopOptionsTests
         var o = new QaLoopOptions
         {
             FrontendRoot = "web-app/src/app/src",
-            AutomationRoot = @"C:\repos\CRM Project\automation",
+            AutomationRoot = @"C:\repos\Shop Project\automation",
         };
         Assert.Equal("web-app/src/app/automation", o.DerivedAutomationRoot);
-        Assert.Equal(@"C:\repos\CRM Project\automation", o.EffectiveAutomationRoot);
+        Assert.Equal(@"C:\repos\Shop Project\automation", o.EffectiveAutomationRoot);
     }
 }

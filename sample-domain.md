@@ -1,4 +1,4 @@
-# Ideal CRM — Purchasing Domain Notes
+# Sample Store — Purchasing Domain Notes
 
 ## Purchase Order Receiving Report
 The Receiving Report prints at the time of PO Receiving and finalizing the Purchase Order.

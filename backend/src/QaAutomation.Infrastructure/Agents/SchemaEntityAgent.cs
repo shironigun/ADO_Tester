@@ -39,7 +39,7 @@ public sealed class SchemaEntityAgent
               "key": "<kebab-case stable key, e.g. customer, deal, conversation>",
               "displayName": "<human name, e.g. Customer>",
               "rootTable": "<EXACT table name from the catalog>",
-              "idColumn": "<the primary lookup column on rootTable, e.g. CrmCustomerId>",
+              "idColumn": "<the primary lookup column on rootTable, e.g. CustomerId>",
               "scopeColumn": "<the account/tenant scoping column if the entity is tenant-scoped, e.g. TenantId or AccountId; else null>",
               "displayColumns": "<1-3 comma-separated human-label columns, e.g. FirstName, LastName>",
               "confidence": "high|medium|low"

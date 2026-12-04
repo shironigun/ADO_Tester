@@ -16,10 +16,10 @@ Rules for spec:
     import { test, expect } from '../../../../../common/fixtures/api.fixture';
   Use the json helper (e.g. parseJson from common/helpers) when parsing bodies.
   Prefer route constants from common/constants/routes.* when a matching constant exists for the endpoint.
-- Auth and base URL come from the api.fixture destructuring (e.g. async ({ api, dmsProfile }) => { ... }).
+- Auth and base URL come from the api.fixture destructuring (e.g. async ({ api, {{PROFILE_FIXTURE}} }) => { ... }).
   Do NOT read process.env.AUTOMATION_BEARER_TOKEN or process.env.AUTOMATION_BASE_URL in the spec.
 - Title format: <Module> - <Feature> - Contract - <METHOD> <route> - response shape matches schema
-  Example: Deals - Create Deal - Contract - POST /lead/deal/pipelineDeals/{id} - response shape matches schema
+  Example: Orders - Create Order - Contract - POST /orders/{orderId}/items - response shape matches schema
   Use Module and Feature from the user prompt. Do NOT use "Contract: METHOD route".
   Do NOT put [<tcId-pending>] or any ID tag in the title — test selection uses the spec file path.
 - Wrap every HTTP call in a test.step() block with a descriptive step name.

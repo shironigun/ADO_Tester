@@ -167,14 +167,14 @@ public sealed class ScriptBoardExecutionServiceTests : IDisposable
         var runner = new StubPlaywrightRunner();
         var sut = CreateSut(db, runner);
         var runId = await sut.StartAsync(new ScriptBoardRunFilter(
-            "leads", null, null, null, null, null, false, null, Profile: "infinity"));
+            "leads", null, null, null, null, null, false, null, Profile: "staging-eu"));
 
         var run = await db.ScriptBoardRuns.FindAsync(runId);
-        Assert.Equal("infinity", run!.Profile);
+        Assert.Equal("staging-eu", run!.Profile);
 
         await sut.ExecuteAsync(runId);
 
-        Assert.Equal("infinity", runner.LastSpec!.Profile);
+        Assert.Equal("staging-eu", runner.LastSpec!.Profile);
     }
 
     [Fact]

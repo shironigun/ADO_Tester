@@ -7,7 +7,7 @@ namespace QaAutomation.Core.Abstractions;
 public interface IImpactMapService
 {
     /// <summary>
-    /// Rebuild/merge Deals (+ future unit) entries from CRM <c>build-qa.yml</c> files.
+    /// Rebuild/merge the configured units' entries from the product's service <c>build-qa.yml</c> files.
     /// Writes only under <c>AUTOMATION_ROOT/resources/</c>.
     /// </summary>
     ImpactMapSeedResult SeedFromBuildQa();

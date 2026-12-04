@@ -16,7 +16,7 @@ public sealed class ApiTestSession
     public string? SuiteUnitMapJson { get; set; }
     /// <summary>Serialized <see cref="PlanImportMeta"/> — last Plan import batch counters (INT-201/203).</summary>
     public string? PlanImportMetaJson { get; set; }
-    /// <summary>JSON array of repo-relative directories to scan (e.g. ["Lead/src/.../Deal"]).
+    /// <summary>JSON array of repo-relative directories to scan (e.g. ["orders/src/.../Orders"]).
     /// When null/empty, FetchSourceAsync falls back to treating Module as a top-level scopePath.
     /// For frontend-module-driven scans this is DERIVED (backend dirs traced from the frontend apis/).</summary>
     public string? SourceDirsJson { get; set; }

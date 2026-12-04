@@ -19,7 +19,7 @@ public sealed class ScriptBoardRun
     public string SpecFilePathsJson { get; set; } = "[]";
     public bool Headed { get; set; }
     public int? Workers { get; set; }
-    /// <summary>run profile key (e.g. infinity) — passed to Playwright as AUTOMATION_PROFILE.</summary>
+    /// <summary>run profile key (e.g. staging-eu) — passed to Playwright as AUTOMATION_PROFILE.</summary>
     public string? Profile { get; set; }
     public TestRunStatus Status { get; set; } = TestRunStatus.Queued;
     public int Passed { get; set; }

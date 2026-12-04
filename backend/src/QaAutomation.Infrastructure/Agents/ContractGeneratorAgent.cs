@@ -56,7 +56,7 @@ public static partial class TitleTag
     }
 
     /// <summary>Resolve a human feature name for a route: match FRS FeaturesJson apis when present,
-    /// else derive from METHOD + path (e.g. POST …/pipelineDeals → "Create Pipeline Deals").</summary>
+    /// else derive from METHOD + path (e.g. POST …/orderItems → "Create Order Items").</summary>
     public static string ResolveFeatureName(string method, string route, string? extraContext = null)
     {
         var fromFrs = TryMatchFrsFeature(method, route, extraContext);
@@ -166,7 +166,7 @@ public static partial class TitleTag
             .Select(HumanizeToken)
             .Where(p => p.Length > 0)
             .ToList();
-        // Prefer the last two meaningful segments (e.g. deal / pipelineDeals → Deal Pipeline Deals),
+        // Prefer the last two meaningful segments (e.g. order / orderItems → Order Order Items),
         // but collapse to the last one when only one exists.
         var noun = parts.Count == 0 ? "API" : parts[^1];
         // Singular-ish cleanup handled by HumanizeToken; verb from HTTP method.
