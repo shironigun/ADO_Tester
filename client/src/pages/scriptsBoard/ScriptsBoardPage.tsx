@@ -23,6 +23,7 @@ import {
 } from '../../api/scriptsBoard'
 import TermConsole from '../../components/TermConsole'
 import AllSelect from './AllSelect'
+import { DEMO_ACTIVE } from '../../demo/mode'
 
 const IN_FLIGHT = new Set(['Queued', 'Running'])
 
@@ -198,6 +199,7 @@ export default function ScriptsBoardPage({
     const qs = new URLSearchParams()
     if (module) qs.set('module', module)
     if (runId != null) qs.set('runId', String(runId))
+    if (DEMO_ACTIVE) qs.set('demo', '') // the popup does not inherit this tab's demo session
     const q = qs.toString()
     const url = `${paths.scriptsBoardFullscreen}${q ? `?${q}` : ''}`
     window.open(url, 'scripts-board', 'noopener,noreferrer')

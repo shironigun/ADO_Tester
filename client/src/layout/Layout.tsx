@@ -1,4 +1,4 @@
-import { AppBar, Box, Divider, Drawer, IconButton, Menu, MenuItem, Stack, Toolbar, Tooltip, Typography } from '@mui/material'
+import { AppBar, Box, Button, Chip, Divider, Drawer, IconButton, Menu, MenuItem, Stack, Toolbar, Tooltip, Typography } from '@mui/material'
 import { NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import LightModeIcon from '@mui/icons-material/LightModeOutlined'
@@ -17,7 +17,8 @@ import HubIcon from '@mui/icons-material/HubOutlined'
 import TerminalIcon from '@mui/icons-material/TerminalOutlined'
 import AccountCircleIcon from '@mui/icons-material/AccountCircleOutlined'
 import LogoutIcon from '@mui/icons-material/LogoutOutlined'
-import { useState, type ReactNode } from 'react'
+import HelpIcon from '@mui/icons-material/HelpOutlineOutlined'
+import { lazy, Suspense, useState, type ReactNode } from 'react'
 
 import ProviderSwitcher from '../components/ProviderSwitcher'
 import EmptyState from '../components/EmptyState'
@@ -25,6 +26,7 @@ import { PageTransition } from '../motion/primitives'
 import { useColorMode } from '../theme/ColorModeContext'
 import { useAuth } from '../app/AuthContext'
 import { paths } from '../routes/paths'
+import { DEMO_ACTIVE, exitDemo } from '../demo/mode'
 
 import SettingsPage from '../pages/SettingsPage'
 import KnowledgebasePage from '../pages/KnowledgebasePage'
@@ -37,6 +39,9 @@ import QaRunsPage from '../pages/QaRunsPage'
 import QaPipelinesPage from '../pages/QaPipelinesPage'
 import SchemaExplorerPage from '../pages/SchemaExplorerPage'
 import ScriptsBoardPage from '../pages/ScriptsBoardPage'
+
+// Demo only (VITE_DEMO + ?demo): welcome dialog + guided tour, loaded on demand.
+const DemoTour = DEMO_ACTIVE ? lazy(() => import('../demo/DemoTour')) : null
 
 const DRAWER_WIDTH = 244
 const COLLAPSED_WIDTH = 64
@@ -104,7 +109,7 @@ function AccountMenu() {
 
 function NavRow({ item, open }: { item: NavItem; open: boolean }) {
   return (
-    <NavLink to={item.path} style={{ textDecoration: 'none' }}>
+    <NavLink to={item.path} style={{ textDecoration: 'none' }} data-tour={`nav-${item.path.slice(1)}`}>
       {({ isActive }) => (
         <Box sx={{ position: 'relative', px: 1.5, py: 0.25 }}>
           {isActive && (
@@ -165,7 +170,21 @@ export default function Layout() {
           <Typography variant="body2" color="text.secondary" sx={{ display: { xs: 'none', sm: 'block' } }}>
             LLM
           </Typography>
-          <ProviderSwitcher />
+          {DEMO_ACTIVE && (
+            <Tooltip title="Every ticket, person and host here is fictional. Changes stay in this browser tab.">
+              <Chip data-tour="demo-badge" size="small" color="warning" variant="outlined" label="Demo · sample data"
+                sx={{ display: { xs: 'none', md: 'flex' }, fontWeight: 600 }} />
+            </Tooltip>
+          )}
+          <Box data-tour="provider" sx={{ display: 'flex' }}><ProviderSwitcher /></Box>
+          {DEMO_ACTIVE && (
+            <>
+              <Tooltip title="Take the guided tour">
+                <IconButton color="inherit" aria-label="Help" onClick={() => window.dispatchEvent(new Event('demo:tour'))}><HelpIcon /></IconButton>
+              </Tooltip>
+              <Button color="inherit" size="small" onClick={exitDemo} sx={{ whiteSpace: 'nowrap' }}>Exit demo</Button>
+            </>
+          )}
           <ColorModeToggle />
           <AccountMenu />
         </Toolbar>
@@ -188,7 +207,7 @@ export default function Layout() {
         </Box>
       </Drawer>
 
-      <Box component="main" sx={{ flexGrow: 1, minWidth: 0, p: { xs: 2, md: 3 }, mt: 8 }}>
+      <Box component="main" data-tour="page" sx={{ flexGrow: 1, minWidth: 0, p: { xs: 2, md: 3 }, mt: 8 }}>
         <AnimatePresence mode="wait">
           <PageTransition key={location.pathname}>
             <Routes location={location}>
@@ -211,6 +230,7 @@ export default function Layout() {
           </PageTransition>
         </AnimatePresence>
       </Box>
+      {DemoTour && <Suspense fallback={null}><DemoTour /></Suspense>}
     </Box>
   )
 }

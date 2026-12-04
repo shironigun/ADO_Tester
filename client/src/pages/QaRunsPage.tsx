@@ -31,6 +31,7 @@ import {
   type TestRunSummary, type TestRunDetail, type TestFailureDto, type RunImpactTest,
 } from '../api/qaRuns'
 import { PROJECT_ID } from '../config/env'
+import { demoUrl } from '../demo/mode'
 
 const IN_FLIGHT: string[] = ['Queued', 'Running']
 
@@ -380,8 +381,8 @@ function RunDrawer({ run, adoBaseUrl, onClose }: { run: TestRunSummary; adoBaseU
             {!isInFlight && !detailQ.isLoading && (
               detail?.reportPath
                 ? <>
-                    <Button size="small" startIcon={<OpenInNewIcon />} component="a" href={`/api/qaloop/runs/${run.id}/report/`} target="_blank" rel="noopener">Report ↗</Button>
-                    <Button size="small" startIcon={<DownloadIcon />} component="a" href={`/api/qaloop/runs/${run.id}/report?dl=true`} download={`qa-run-${run.id}-report.zip`}>Download</Button>
+                    <Button size="small" startIcon={<OpenInNewIcon />} component="a" href={demoUrl(`/api/qaloop/runs/${run.id}/report/`) ?? `/api/qaloop/runs/${run.id}/report/`} target="_blank" rel="noopener">Report ↗</Button>
+                    <Button size="small" startIcon={<DownloadIcon />} component="a" href={demoUrl(`/api/qaloop/runs/${run.id}/report?dl=true`) ?? `/api/qaloop/runs/${run.id}/report?dl=true`} download={`qa-run-${run.id}-report.zip`}>Download</Button>
                   </>
                 : liveStatus !== 'Error' && liveStatus !== 'Cancelled'
                   && <Typography variant="caption" color="text.disabled" sx={{ alignSelf: 'center' }}>report unavailable</Typography>

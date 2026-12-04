@@ -4,6 +4,18 @@ Newest entries first.
 
 ---
 
+## 2026-12-04
+
+### feat(client): backend-free demo mode (`VITE_DEMO`)
+- New build flag `VITE_DEMO` (`off` default | `on` | `only`), modelled on Beacon's demo. With it unset the app is
+  unchanged; the demo code lives in lazily loaded chunks that never load.
+- In the demo (`?demo`) the client answers every API call, SSE stream and report/preview link in the browser from
+  fictional sample data ("Contoso Outdoor", project "Storefront"), replays scripted agent runs at a watchable pace,
+  skips login with a demo user, and shows a "Demo · sample data" badge, a welcome dialog and a guided tour.
+- Root `render.yaml` deploys it as a free Render static site (`redline-demo`). See [`docs/DEPLOY.md`](../DEPLOY.md).
+
+---
+
 ## 2026-12-03
 
 ### docs: rename the product to Redline
