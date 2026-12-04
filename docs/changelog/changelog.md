@@ -4,6 +4,18 @@ Newest entries first.
 
 ---
 
+## 2026-12-03
+
+### docs: rename the product to Redline
+- The product is now called **Redline** (formerly `ADO_Tester`, the "QA Automation" app). The README, the
+  backend and client READMEs and the docs under `docs/` use the new name.
+- The previous root README (setup, running, features, troubleshooting) moved to [`docs/handbook.md`](../handbook.md);
+  the new root README presents the product.
+- Code, UI strings, container and volume names (`adotester_*`), the JWT issuer and the browser token key keep
+  the old name for now; renaming them changes runtime behaviour and is a separate change.
+
+---
+
 ## 2026-08-02
 
 ### feat(qa-loop): close rail / push / framework gaps
@@ -245,7 +257,7 @@ Each run entry on the QA Runs board can now be cancelled while in-flight and del
 - **Frontend:** QA Runs table row shows a **Cancel** button (in-flight) or **Delete** button (terminal); a Cancel-run button also appears in the run drawer; delete goes through a confirmation dialog. Verified end-to-end against PostgreSQL (start → terminal → cancel-guard 409 → delete 204 → gone) plus the browser delete flow.
 
 ### feat(qlv2): QA Loop v2 Slab 2 — UI Testing Phase (COMPLETE)
-All 8 tasks (QLV2-201..208) VERIFIED. See [`docs/features/qa-loop-ui-phase.md`](features/qa-loop-ui-phase.md) for details.
+All 8 tasks (QLV2-201..208) VERIFIED. See [`docs/features/qa-loop-ui-phase.md`](../features/qa-loop-ui-phase.md) for details.
 - **DB:** 4 new columns — `ApiTestSessions.HasUiPhase/UiStatus`; `ApiTestDrafts.DraftKind/Bucket`. `ApiDraftKind` + `ApiUiStatus` enums. SQLite + Npgsql migrations applied.
 - **Settings:** `QaLoopOptions` += `AppUrl/AppUsername/AppPassword/PlaywrightRoot`; runtime-settings registered; `scripts/fixtures/auth.setup.ts` Playwright login scaffold.
 - **Backend:** `UiCaseAuthorAgent` + embedded `ui_case_author_system.txt`; `IPlaywrightAgentService` / `PlaywrightAgentService` (generate + heal via Claude CLI); orchestrator `AuthorUiCasesAsync`, `GenerateUiScriptsAsync`, `HealSpecsAsync`, `EnsureUiBucketSuitesAsync`; `PlaywrightRunner.EnableCapture`; three new controller endpoints.
@@ -253,7 +265,7 @@ All 8 tasks (QLV2-201..208) VERIFIED. See [`docs/features/qa-loop-ui-phase.md`](
 - **Tests:** 3 new orchestrator tests (AuthorUiCases / GenerateUiScripts / HealSpecs paths); 163/163 pass.
 
 ### feat(qlv2): QA Loop v2 Slab 1 — Free-text context + merge-refine (COMPLETE)
-All 13 tasks (QLV2-101..113) VERIFIED. See [`docs/features/qa-loop-free-text.md`](features/qa-loop-free-text.md) for details.
+All 13 tasks (QLV2-101..113) VERIFIED. See [`docs/features/qa-loop-free-text.md`](../features/qa-loop-free-text.md) for details.
 - **DB:** 3 new columns on `ApiTestSessions` (`AdditionalContext`, `GenerateContext`, `LastFeedback`); SQLite + Npgsql migrations applied.
 - **Backend:** `ModuleAnalyzerAgent.RefineInventoryAsync` + `additionalContext` injection; generator `RefineAsync` overloads + `extraContext`; `QaLoopOrchestrator.RerunAnalyzeAsync`/`RefineDraftsAsync` + route/workflow matchers; `QaLoopController` three new endpoints; contracts.
 - **Frontend:** `qaLoop.ts` API additions; `qaLoop.tsx` — start form additional-context field, AwaitingReview refine-analysis panel, DraftsByLevel per-draft feedback + regenerate.
@@ -283,14 +295,14 @@ All 13 tasks (QLV2-101..113) VERIFIED. See [`docs/features/qa-loop-free-text.md`
 
 ### feat(ate): Author Tests Enhancements — Phase 1, 2, 3
 Full implementation of free-text context, code discovery, refine loops, and existing-test dedup.
-See [`docs/features/author-tests-enhancements.md`](features/author-tests-enhancements.md) for details.
+See [`docs/features/author-tests-enhancements.md`](../features/author-tests-enhancements.md) for details.
 - **38 tasks** (ATE-001 through ATE-039) implemented and pushed in branch `claude/chat-session-flzhjh`.
 - Backend: new `TestSession` columns, `AuthorRunContext`, extended contracts, `ICodeContextService` / `CodeContextService`, `IExistingTestsIndexService` / `ExistingTestsIndexService`, `TestPlanScan` + `ExistingTestCaseIndexEntry` entities, Analyst/Tester refine overloads, `AgentOrchestrator` refine methods + `ReconcileDrafts`, 4 new controller endpoints, DI singletons.
 - Frontend: pipeline step insert (Discover = step 2), Analyst refine panel, Tester refine UI (per-test + overall), reference-plan pickers (start form + Analyst gate), dedup result card, code-context card, API methods for all new endpoints.
 
 ### feat(pgm): PostgreSQL Migration — Phase 1, 2, 3 + migrations-assembly scaffold
 Full dual-provider plumbing + FTS abstraction.
-See [`docs/progress/RalphLoop/postgresql-migration/progress.md`](progress/RalphLoop/postgresql-migration/progress.md) for details.
+See `docs/progress/RalphLoop/postgresql-migration/progress.md` (not in this public repository) for details.
 - `ITextSearchProvider` abstraction (`SqliteFts5Search` + `PostgresFtsSearch`).
 - `DatabaseOptions` + `DATABASE_PROVIDER` env-var boot-time provider selection.
 - `KnowledgebaseService` and `ExistingTestsIndexService` delegate all FTS to the provider.

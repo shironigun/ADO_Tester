@@ -1,12 +1,12 @@
 # Using the Cursor Agent CLI provider
 
-This guide sets up the **CursorCli** LLM provider for ADO_Tester — agents run through the local
+This guide sets up the **CursorCli** LLM provider for Redline — agents run through the local
 Cursor **`agent`** / **`cursor-agent`** CLI (not the IDE `cursor.exe`, and not the npm `@cursor/sdk`
 package). Auth is your Cursor subscription via `agent login` or a `CURSOR_API_KEY`.
 
 > **Headless mode:** the backend invokes `agent -p --output-format text --force --trust` with a
 > scratch `--workspace` under `Storage:DataDirectory/llm-scratch/cursor`, so LLM prompts do **not**
-> edit the ADO_Tester checkout.
+> edit the Redline checkout.
 
 AppBar chips next to the provider switcher show the active model / effort / context as **display-only**.
 Change those values in **Settings → LLM Providers → Cursor CLI**.
@@ -43,7 +43,7 @@ Or set in the repo-root `.env`:
 CURSOR_API_KEY=<your-key>
 ```
 
-## Step 3 — Enable in ADO_Tester
+## Step 3 — Enable in Redline
 
 1. Restart the backend after `.env` changes.
 2. Open **Settings → LLM Providers → Cursor CLI**. Featured models at the top:

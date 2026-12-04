@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-label="QA Loop: Source code to API automation. Flow: Source, Scan, Generate, Specs, Test Cases" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">
+<title>QA Loop: Source code to API automation. Flow: Source, Scan, Generate, Specs, Test Cases</title>
+<defs>
+  <linearGradient id="c-qa-loop-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b0e16"/><stop offset="1" stop-color="#161b31"/></linearGradient>
+  <radialGradient id="c-qa-loop-glow" cx="1" cy="0" r="0.9"><stop offset="0" stop-color="#ff3b4e" stop-opacity=".22"/><stop offset="1" stop-color="#ff3b4e" stop-opacity="0"/></radialGradient>
+  <pattern id="c-qa-loop-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#ffffff" fill-opacity=".06"/></pattern>
+</defs>
+<rect width="640" height="300" rx="24" fill="url(#c-qa-loop-bg)"/>
+<rect width="640" height="300" rx="24" fill="url(#c-qa-loop-dots)"/>
+<rect width="640" height="300" rx="24" fill="url(#c-qa-loop-glow)"/>
+<rect x=".5" y=".5" width="639" height="299" rx="24" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
+<rect x="44" y="40" width="84" height="84" rx="22" fill="#f472b6" fill-opacity=".15" stroke="#f472b6" stroke-opacity=".5"/>
+<g transform="translate(62.480000000000004 58.480000000000004) scale(1.9600000000000002)" fill="#f472b6"><path d="m19 9 1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25z"/></g>
+<text x="150" y="82" font-size="31" font-weight="700" fill="#ffffff">QA Loop</text>
+<text x="150" y="112" font-size="18" font-weight="500" fill="#f472b6">Source code to API automation</text>
+<rect x="70.2" y="177" width="58" height="58" rx="16" fill="#f472b6" fill-opacity=".12" stroke="#f472b6" stroke-opacity=".45" stroke-width="1"/>
+<g transform="translate(84.2 191) scale(1.25)" fill="#f472b6"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6z"/></g>
+<text x="99.2" y="261" text-anchor="middle" font-size="15" font-weight="600" fill="#cfd3e2">Source</text>
+<path d="M136.2 206H172.60000000000002m-7 -7 7 7-7 7" fill="none" stroke="#8f96b3" stroke-opacity="0.7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="180.60000000000002" y="177" width="58" height="58" rx="16" fill="#f472b6" fill-opacity=".12" stroke="#f472b6" stroke-opacity=".45" stroke-width="1"/>
+<g transform="translate(194.60000000000002 191) scale(1.25)" fill="#f472b6"><path d="M7 9H2V7h5zm0 3H2v2h5zm13.59 7-3.83-3.83c-.8.52-1.74.83-2.76.83-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5c0 1.02-.31 1.96-.83 2.75L22 17.59zM17 11c0-1.65-1.35-3-3-3s-3 1.35-3 3 1.35 3 3 3 3-1.35 3-3M2 19h10v-2H2z"/></g>
+<text x="209.60000000000002" y="261" text-anchor="middle" font-size="15" font-weight="600" fill="#cfd3e2">Scan</text>
+<path d="M246.60000000000002 206H283m-7 -7 7 7-7 7" fill="none" stroke="#8f96b3" stroke-opacity="0.7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="291" y="177" width="58" height="58" rx="16" fill="#f472b6" fill-opacity=".12" stroke="#f472b6" stroke-opacity=".45" stroke-width="1"/>
+<g transform="translate(305 191) scale(1.25)" fill="#f472b6"><path d="m19 9 1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25z"/></g>
+<text x="320" y="261" text-anchor="middle" font-size="15" font-weight="600" fill="#cfd3e2">Generate</text>
+<path d="M357 206H393.4m-7 -7 7 7-7 7" fill="none" stroke="#8f96b3" stroke-opacity="0.7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="401.40000000000003" y="177" width="58" height="58" rx="16" fill="#f472b6" fill-opacity=".12" stroke="#f472b6" stroke-opacity=".45" stroke-width="1"/>
+<g transform="translate(415.40000000000003 191) scale(1.25)" fill="#f472b6"><path d="M20 4H4c-1.11 0-2 .9-2 2v12c0 1.1.89 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.89-2-2-2m0 14H4V8h16zm-2-1h-6v-2h6zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4z"/></g>
+<text x="430.40000000000003" y="261" text-anchor="middle" font-size="15" font-weight="600" fill="#cfd3e2">Specs</text>
+<path d="M467.40000000000003 206H503.80000000000007m-7 -7 7 7-7 7" fill="none" stroke="#8f96b3" stroke-opacity="0.7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="511.79999999999995" y="177" width="58" height="58" rx="16" fill="#f472b6" fill-opacity=".12" stroke="#f472b6" stroke-opacity=".45" stroke-width="1"/>
+<g transform="translate(525.8 191) scale(1.25)" fill="#f472b6"><path d="M16.54 11 13 7.46l1.41-1.41 2.12 2.12 4.24-4.24 1.41 1.41zM11 7H2v2h9zm10 6.41L19.59 12 17 14.59 14.41 12 13 13.41 15.59 16 13 18.59 14.41 20 17 17.41 19.59 20 21 18.59 18.41 16zM11 15H2v2h9z"/></g>
+<text x="540.8" y="261" text-anchor="middle" font-size="15" font-weight="600" fill="#cfd3e2">Test Cases</text>
+
+</svg>

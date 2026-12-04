@@ -1,4 +1,4 @@
-# Deploying ADO_Tester on Azure (PostgreSQL + App Service)
+# Deploying Redline on Azure (PostgreSQL + App Service)
 
 This guide deploys the backend to **Azure App Service** with **Azure Database for PostgreSQL Flexible
 Server**. It assumes you've already verified PostgreSQL locally

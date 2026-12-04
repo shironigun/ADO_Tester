@@ -7,7 +7,7 @@
 
 ## What it is
 
-ADO_Tester now offers **Ollama** as a separate LLM provider. It uses Ollama’s native `/api/chat`
+Redline now offers **Ollama** as a separate LLM provider. It uses Ollama’s native `/api/chat`
 endpoint for both a local Ollama daemon and Ollama Cloud.
 
 The existing `OpenAICompatible` provider remains unchanged for GitHub Models, OpenAI, Groq, and

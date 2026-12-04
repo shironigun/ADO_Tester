@@ -1,6 +1,6 @@
-# QA Automation — client (React + Vite)
+# Redline — client (React + Vite)
 
-Frontend for the QA Automation app: pick an Azure DevOps story and run the Analyst → Tester / Bug
+Frontend for Redline: pick an Azure DevOps story and run the Analyst → Tester / Bug
 Writer pipelines, manage the knowledgebase, and generate board reports. Talks to the .NET backend
 ([`../backend`](../backend)) under `/api`.
 

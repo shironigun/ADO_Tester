@@ -1,13 +1,13 @@
 # Using the GitHub Copilot CLI provider
 
-This guide sets up the **Copilot CLI** LLM provider for ADO_Tester — the agents run through GitHub's
+This guide sets up the **Copilot CLI** LLM provider for Redline — the agents run through GitHub's
 local `copilot` CLI against your Copilot subscription, no per‑token API billing. It works for both the
 local dev run and the Docker deployment.
 
 > **The one thing to know up front:** the backend calls the CLI in **headless/print mode**
 > (`copilot -p …`). That mode does **not** use the interactive `copilot` chat login (`/login`) — it
 > **requires a GitHub token**. Your interactive `copilot` chat working is *not* the same as `copilot -p`
-> working. This is a GitHub Copilot CLI limitation, not an ADO_Tester one.
+> working. This is a GitHub Copilot CLI limitation, not an Redline one.
 
 ---
 

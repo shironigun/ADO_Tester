@@ -1,6 +1,6 @@
 # Ollama Setup
 
-ADO_Tester supports **Ollama** as a separate native LLM provider. It uses Ollama's `/api/chat`
+Redline supports **Ollama** as a separate native LLM provider. It uses Ollama's `/api/chat`
 endpoint, rather than the OpenAI-compatible provider.
 
 ## Choose an endpoint
@@ -10,7 +10,7 @@ endpoint, rather than the OpenAI-compatible provider.
 | Local Ollama | `http://localhost:11434/api` | Optional |
 | Ollama Cloud | `https://ollama.com/api` | Required |
 
-You may also provide the host root without `/api` (for example, `https://ollama.com`); ADO_Tester
+You may also provide the host root without `/api` (for example, `https://ollama.com`); Redline
 adds `/api` automatically.
 
 ## Configure `.env`
@@ -45,7 +45,7 @@ ollama serve
 
 If the Ollama desktop/service installation is already running, `ollama serve` is not needed.
 
-## Select the provider in ADO_Tester
+## Select the provider in Redline
 
 1. Start the backend and frontend.
 2. Open **Settings**.
@@ -68,7 +68,7 @@ A successful result shows:
 | `401` or `403` | Check the cloud API key and account entitlement. |
 | Model not found | Run `ollama pull <model>` locally, or use a cloud model name available to your account. |
 | Connection refused locally | Confirm the Ollama service is running and port `11434` is reachable. |
-| ADO_Tester still uses another provider | Select **Ollama** from the app-bar provider selector after saving Settings. |
+| Redline still uses another provider | Select **Ollama** from the app-bar provider selector after saving Settings. |
 
 ## Provider distinction
 

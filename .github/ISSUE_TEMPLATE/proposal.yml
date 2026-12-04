@@ -1,0 +1,30 @@
+name: Proposal
+description: Suggest a feature or improvement. Agree the approach here before writing code.
+title: "proposal(<area>): <short summary>"
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: Who has it, how often, and what they do today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you propose
+      description: The workflow, what it reads, what it writes, and where a person approves.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact
+      description: Settings, migrations, Azure DevOps scopes, new dependencies or hosts.
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contribution
+      options:
+        - label: I would like to build this myself once the approach is agreed.

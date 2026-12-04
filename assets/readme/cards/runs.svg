@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-label="Runs and pipelines: Run, record and triage. Flow: Scripts, Playwright, Results, Test Runs" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif">
+<title>Runs and pipelines: Run, record and triage. Flow: Scripts, Playwright, Results, Test Runs</title>
+<defs>
+  <linearGradient id="c-runs-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b0e16"/><stop offset="1" stop-color="#161b31"/></linearGradient>
+  <radialGradient id="c-runs-glow" cx="1" cy="0" r="0.9"><stop offset="0" stop-color="#ff3b4e" stop-opacity=".22"/><stop offset="1" stop-color="#ff3b4e" stop-opacity="0"/></radialGradient>
+  <pattern id="c-runs-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#ffffff" fill-opacity=".06"/></pattern>
+</defs>
+<rect width="640" height="300" rx="24" fill="url(#c-runs-bg)"/>
+<rect width="640" height="300" rx="24" fill="url(#c-runs-dots)"/>
+<rect width="640" height="300" rx="24" fill="url(#c-runs-glow)"/>
+<rect x=".5" y=".5" width="639" height="299" rx="24" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
+<rect x="44" y="40" width="84" height="84" rx="22" fill="#60a5fa" fill-opacity=".15" stroke="#60a5fa" stroke-opacity=".5"/>
+<g transform="translate(62.480000000000004 58.480000000000004) scale(1.9600000000000002)" fill="#60a5fa"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2M9.5 16.5v-9l7 4.5z"/></g>
+<text x="150" y="82" font-size="31" font-weight="700" fill="#ffffff">Runs and pipelines</text>
+<text x="150" y="112" font-size="18" font-weight="500" fill="#60a5fa">Run, record and triage</text>
+<rect x="84" y="177" width="58" height="58" rx="16" fill="#60a5fa" fill-opacity=".12" stroke="#60a5fa" stroke-opacity=".45" stroke-width="1"/>
+<g transform="translate(98 191) scale(1.25)" fill="#60a5fa"><path d="M20 4H4c-1.11 0-2 .9-2 2v12c0 1.1.89 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.89-2-2-2m0 14H4V8h16zm-2-1h-6v-2h6zM7.5 17l-1.41-1.41L8.67 13l-2.59-2.59L7.5 9l4 4z"/></g>
+<text x="113" y="261" text-anchor="middle" font-size="15" font-weight="600" fill="#cfd3e2">Scripts</text>
+<path d="M150 206H214m-7 -7 7 7-7 7" fill="none" stroke="#8f96b3" stroke-opacity="0.7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="222" y="177" width="58" height="58" rx="16" fill="#60a5fa" fill-opacity=".12" stroke="#60a5fa" stroke-opacity=".45" stroke-width="1"/>
+<g transform="translate(236 191) scale(1.25)" fill="#60a5fa"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2M9.5 16.5v-9l7 4.5z"/></g>
+<text x="251" y="261" text-anchor="middle" font-size="15" font-weight="600" fill="#cfd3e2">Playwright</text>
+<path d="M288 206H352m-7 -7 7 7-7 7" fill="none" stroke="#8f96b3" stroke-opacity="0.7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="360" y="177" width="58" height="58" rx="16" fill="#60a5fa" fill-opacity=".12" stroke="#60a5fa" stroke-opacity=".45" stroke-width="1"/>
+<g transform="translate(374 191) scale(1.25)" fill="#60a5fa"><path d="M20 3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2M10 17H5v-2h5zm0-4H5v-2h5zm0-4H5V7h5zm4.82 6L12 12.16l1.41-1.41 1.41 1.42L17.99 9l1.42 1.42z"/></g>
+<text x="389" y="261" text-anchor="middle" font-size="15" font-weight="600" fill="#cfd3e2">Results</text>
+<path d="M426 206H490m-7 -7 7 7-7 7" fill="none" stroke="#8f96b3" stroke-opacity="0.7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="498" y="177" width="58" height="58" rx="16" fill="#60a5fa" fill-opacity=".12" stroke="#60a5fa" stroke-opacity=".45" stroke-width="1"/>
+<g transform="translate(512 191) scale(1.25)" fill="#60a5fa"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></g>
+<text x="527" y="261" text-anchor="middle" font-size="15" font-weight="600" fill="#cfd3e2">Test Runs</text>
+
+</svg>

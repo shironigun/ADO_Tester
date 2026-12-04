@@ -1,7 +1,7 @@
 # Feature: Automation Framework Bridge
 
 **Status:** Phases 0–5 + UX + Polish complete (INT-001..501, INT-UX-*, INT-901)  
-**Ralph loop:** [`docs/progress/RalphLoop/qa-loop-automation-integrate/`](../progress/RalphLoop/qa-loop-automation-integrate/)  
+**Ralph loop:** `docs/progress/RalphLoop/qa-loop-automation-integrate/` (not in this public repository)  
 **Tasks:** `INT-###` · Predecessor: [QA Loop FRS-Grounded](qa-loop-frs-grounded.md)
 
 ### Phase 1 shipped (summary)
@@ -45,7 +45,7 @@
 
 ## What it is
 
-ADO_Tester is the **control plane** (cases, review, inventory, launch, ADO TC/bug glue).  
+Redline is the **control plane** (cases, review, inventory, launch, ADO TC/bug glue).  
 Product `{repo}/automation/` is the **code of record** for Playwright specs, fixtures, registry,
 impact maps, and automation CI.
 
@@ -60,10 +60,10 @@ one-by-one through the same path — no empty-module scaffold big-bang.
 | Rule | Detail |
 |------|--------|
 | **Write boundary** | Agents may **read** the whole product repo; may **write only** under `{productRepo}/automation/`. Never edit `Lead/`, `customer/`, `web-app/`, service `*/build/*.yml`, or any path outside `automation/`. |
-| **Ownership** | Framework under `automation/` = code of record. ADO_Tester does not become a second script home for product work. |
+| **Ownership** | Framework under `automation/` = code of record. Redline does not become a second script home for product work. |
 | **CI (now)** | **Parallel** — do not edit module `*-QA` YAMLs. Automation runs only from YAMLs under `automation/pipelines/`. |
-| **Playwright root** | `AUTOMATION_ROOT` = absolute path to product `automation/`. Product runs must not write to ADO_Tester `backend/data/scripts` or private `generated/ui/`. |
-| **Push ≠ CI** | Disk write under `automation/` is local until **committed/PR’d**. CI consumes git, not ADO_Tester RAM. |
+| **Playwright root** | `AUTOMATION_ROOT` = absolute path to product `automation/`. Product runs must not write to Redline `backend/data/scripts` or private `generated/ui/`. |
+| **Push ≠ CI** | Disk write under `automation/` is local until **committed/PR’d**. CI consumes git, not Redline RAM. |
 
 ---
 
@@ -86,7 +86,7 @@ unit slug. Parent nav is context only (entry route / permissions).
 
 ## Artifact shape (structured)
 
-When ADO_Tester generates or pushes a script, output must be **framework-shaped**:
+When Redline generates or pushes a script, output must be **framework-shaped**:
 
 ```text
 automation/
@@ -248,8 +248,8 @@ Activity treated as a phase/tab.
 ## Explicit non-goals
 
 - Injecting Playwright into each module `*-QA` pipeline (deferred).
-- Merging codebases or moving framework generators into ADO_Tester.
-- Replacing framework discovery/registry/impact with ADO_Tester logic.
+- Merging codebases or moving framework generators into Redline.
+- Replacing framework discovery/registry/impact with Redline logic.
 - Auto-committing generated specs from CI.
 
 ---
@@ -269,11 +269,11 @@ Activity treated as a phase/tab.
 
 ## Key files (implementation targets)
 
-**ADO_Tester:** `QaLoopOptions` / `StorageOptions`, Scripts Board + `PlaywrightRunner`,
+**Redline:** `QaLoopOptions` / `StorageOptions`, Scripts Board + `PlaywrightRunner`,
 `QaLoopOrchestrator` → `ScriptPathAdapter`, client QA Loop session config.
 
 **Product framework:** `modules/`, `playwright.config.ts`, `resources/`, `pipelines/` on the
 product repo (the target project under test).
 
-**Design / backlog:** [`solution.md`](../progress/RalphLoop/qa-loop-automation-integrate/solution.md) ·
-[`prd.md`](../progress/RalphLoop/qa-loop-automation-integrate/prd.md)
+**Design / backlog:** `solution.md` ·
+`prd.md`, in that folder (not in this public repository)

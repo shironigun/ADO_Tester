@@ -1,7 +1,7 @@
 # The AI QA Copilot — Concept, Capabilities & Build Blueprint
 
 > **Purpose of this document.** This is a self-contained, hand-off brief describing *everything* an
-> existing tool ("ADO_Tester" / "QA Automation") does — its vision, every feature, how it works under
+> existing tool ("Redline", formerly "ADO_Tester" / "QA Automation") does — its vision, every feature, how it works under
 > the hood, and the design ideas that make it good. It is written so another AI or team can take the
 > idea and **build something great** from it: reimplement it, extend it, retarget it to a different
 > tracker, or spin off new products from its parts. You do **not** need the original source to use this.
