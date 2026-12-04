@@ -1,0 +1,76 @@
+# Builds and tests Redline on every push and pull request: the .NET backend against a real PostgreSQL 16
+# (the same image and defaults as docker-compose.yml), and the React client in both its normal and its
+# public-demo build.
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend (.NET 8, xUnit, PostgreSQL 16)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: qa
+          POSTGRES_PASSWORD: qa
+          POSTGRES_DB: qa
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U qa -d qa"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      POSTGRES_CONNECTION_STRING: Host=localhost;Port=5432;Username=qa;Password=qa;Database=qa
+      DOTNET_NOLOGO: "true"
+      DOTNET_CLI_TELEMETRY_OPTOUT: "true"
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet restore QaAutomation.sln
+      - run: dotnet build QaAutomation.sln --no-restore -c Release
+      - run: dotnet test QaAutomation.sln --no-build -c Release --logger "trx;LogFileName=results.trx" --logger "console;verbosity=minimal"
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-test-results
+          path: backend/**/TestResults/*.trx
+
+  client:
+    name: Client (React 19, lint and build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: client
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+      - run: npm ci
+      - name: Lint (report-only until the existing findings are cleared)
+        run: npm run lint
+        continue-on-error: true
+      - run: npm run build
+      - name: Public demo build
+        run: npm run build
+        env:
+          VITE_DEMO: only
