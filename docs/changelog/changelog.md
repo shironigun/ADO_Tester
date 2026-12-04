@@ -26,11 +26,11 @@ Newest entries first.
 - **New Scan MD attach:** scan-scoped `.md` file/folder (not permanent KB); injected into analyzer + generators.
 - **Explain → Heal | Draft Bug** (Draft Bug links Find Bugs; Heal calls healSpecs).
 
-### feat(qa-loop): automation-unit picker + CPQ+ E2E (Deals sibling)
-- New Scan picks **automation units** (not only side-menu routes): e.g. **CPQ+ · under Deals**.
-- CPQ admin (Settings CPQ tab / `/cpq/admin*`) stays under unit `cpq-plus`.
-- Data Review / Feedback deferred (no FRS docs yet); aliases remain for Plan mapping only.
-- Impact-map seeds `@cpq-plus`; live CPQ session wrote `automation/modules/cpq-plus/` + registry.
+### feat(qa-loop): automation-unit picker + Gift cards E2E (Orders sibling)
+- New Scan picks **automation units** (not only side-menu routes): e.g. **Gift cards · under Orders**.
+- Gift-card admin (Settings Gift cards tab / `/gift-cards/admin*`) stays under unit `gift-cards`.
+- Returns Review / Product Reviews deferred (no FRS docs yet); aliases remain for Plan mapping only.
+- Impact-map seeds `@gift-cards`; live Gift cards session wrote `automation/modules/gift-cards/` + registry.
 - Cancel marks parked sessions Cancelled; demo seeder opt-in via `QALOOP_SEED_DEMO=1`.
 
 ### feat(bridge): Phase 4 impact + automation CI + Push git hint (INT-401..403)
@@ -76,7 +76,7 @@ Newest entries first.
 ### feat(scripts-board): inventory product AUTOMATION_ROOT (INT-102)
 - Scripts Board inventories `{AUTOMATION_ROOT}/modules/{unit}/api|ui/**/*.spec.ts` when
   `qaloop.automation_root` is set (legacy private scripts still scanned when present).
-- Live: CRM deals specs show as orphan_disk until linked drafts exist.
+- Live: product orders specs show as orphan_disk until linked drafts exist.
 
 ### feat(bridge): AUTOMATION_ROOT setting (INT-101)
 - `qaloop.automation_root` / env `AUTOMATION_ROOT` — absolute path to product `{repo}/automation/`.

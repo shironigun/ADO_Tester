@@ -387,7 +387,7 @@ Also supports "bug from a failed test verdict" (instant, or agent-reviewed). Orc
 
 **What:** run the generated specs and turn failures into bugs. **How (the flow):**
 
-1. **Start** — runs are launched from **Scripts Board**, not from this page: pick a module (optionally filtered by level/tag) and a target **DMS profile** (one
+1. **Start** — runs are launched from **Scripts Board**, not from this page: pick a module (optionally filtered by level/tag) and a **target profile** (one
    profile is credentialed for the MVP; the others are reserved). Runs can also be fired for you by a
    pipeline watcher (§7.7).
 2. **Execute** — `PlaywrightRunner` provisions a Node runtime once, then runs the selected specs
