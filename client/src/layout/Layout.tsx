@@ -9,7 +9,7 @@ import RuleIcon from '@mui/icons-material/RuleOutlined'
 import BugReportIcon from '@mui/icons-material/BugReportOutlined'
 import AssessmentIcon from '@mui/icons-material/AssessmentOutlined'
 import SettingsIcon from '@mui/icons-material/SettingsOutlined'
-import ScienceIcon from '@mui/icons-material/ScienceOutlined'
+import RedlineMark from '../components/RedlineMark'
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesomeOutlined'
 import PlayCircleIcon from '@mui/icons-material/PlayCircleOutlined'
 import AccountTreeIcon from '@mui/icons-material/AccountTreeOutlined'
@@ -156,13 +156,7 @@ export default function Layout() {
       <AppBar position="fixed" sx={{ zIndex: t => t.zIndex.drawer + 1 }}>
         <Toolbar sx={{ gap: 2 }}>
           <Stack direction="row" spacing={1.25} sx={{ alignItems: 'center', flexGrow: 1, minWidth: 0 }}>
-            <Box sx={{
-              width: 30, height: 30, borderRadius: 2, display: 'flex',
-              alignItems: 'center', justifyContent: 'center',
-              bgcolor: 'primary.main', color: 'primary.contrastText',
-            }}>
-              <ScienceIcon sx={{ fontSize: 19 }} />
-            </Box>
+            <RedlineMark size={30} />
             <Typography variant="h6" noWrap sx={{ fontFamily: theme => theme.typography.h6.fontFamily }}>
               {moduleTitle}
             </Typography>

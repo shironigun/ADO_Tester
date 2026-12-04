@@ -1,6 +1,6 @@
 import { lazy, Suspense, useState, type FormEvent } from 'react'
 import { Alert, Box, Button, Card, CardContent, Stack, TextField, Typography } from '@mui/material'
-import ScienceIcon from '@mui/icons-material/ScienceOutlined'
+import RedlineMark from '../components/RedlineMark'
 import { useAuth } from '../app/AuthContext'
 import { DEMO_SETTING } from '../demo/mode'
 
@@ -36,13 +36,7 @@ export default function LoginPage() {
           <Box component="form" onSubmit={onSubmit}>
             <Stack spacing={3}>
               <Stack spacing={1.25} sx={{ alignItems: 'center' }}>
-                <Box sx={{
-                  width: 44, height: 44, borderRadius: 2, display: 'flex',
-                  alignItems: 'center', justifyContent: 'center',
-                  bgcolor: 'primary.main', color: 'primary.contrastText',
-                }}>
-                  <ScienceIcon />
-                </Box>
+                <RedlineMark size={44} />
                 <Typography variant="h6">Sign in to ADO_Tester</Typography>
               </Stack>
 
