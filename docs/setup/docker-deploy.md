@@ -19,6 +19,9 @@ The browser only talks to the **frontend** origin, so requests are same-origin (
 - A repo-root **`.env`** (copy from `.env.example`). At minimum set `ADOACCESS_PAT` and your
   `ADO_ORGANIZATION` / `ADO_PROJECT`. You do **not** need to set `DATABASE_PROVIDER` or the Postgres
   connection string — `docker-compose.yml` forces those at the container Postgres.
+- The web login in the same `.env`: `APP_LOGIN_USERNAME`, `APP_LOGIN_PASSWORD` and `APP_LOGIN_JWT_SECRET`
+  (a long random value). The backend container runs in Production, and there it refuses to start
+  without a login or without a signing secret (see [Login settings](#login-settings) below).
 
 ## 2. Build & start
 
@@ -134,10 +137,25 @@ POSTGRES_CONNECTION_STRING: Host=postgres;Port=5432;Database=qa;Username=qa;Pass
 Override the DB name/user/password by exporting `POSTGRES_DB` / `POSTGRES_USER` / `POSTGRES_PASSWORD`
 before `docker compose up` (they flow into both the Postgres container and the connection string).
 
+### Login settings
+
+One username and password protect the web UI. They are separate from the QA Loop `AUTH_*` settings,
+which mint tokens for test automation. Set them in `.env`; recreate the backend after a change.
+
+| Setting | Required in Docker | Meaning |
+| --- | --- | --- |
+| `APP_LOGIN_USERNAME` | Yes | The login name |
+| `APP_LOGIN_PASSWORD` | Yes | The login password |
+| `APP_LOGIN_JWT_SECRET` | Yes | The key that signs login tokens. Use a long random value. Outside Development the backend will not start without it |
+| `APP_LOGIN_TOKEN_MINUTES` | No | How long a login lasts, in minutes. Default 120 |
+| `APP_LOGIN_ENABLED` | No | `true` or `false` to force the login on or off. Default: on when both username and password are set. Outside Development the backend will not start with the login off |
+
 ## 8. Troubleshooting
 
 | Symptom                                                  | Fix                                                                                                                                                                                       |
 | -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Backend exits: "Login required outside Development"      | Set `APP_LOGIN_USERNAME` and `APP_LOGIN_PASSWORD` in `.env`, then `docker compose up -d --force-recreate backend`. |
+| Backend exits: "Set APP_LOGIN_JWT_SECRET"                 | Set `APP_LOGIN_JWT_SECRET` to a long random value in `.env`, then recreate the backend the same way. |
 | `env file .env not found`                                | Create it: `Copy-Item .env.example .env`, then fill in `ADOACCESS_PAT`.                                                                                                                   |
 | Frontend loads but every call 502s                       | Backend isn't up yet or crashed — `docker compose logs backend`. It waits for Postgres to be healthy first.                                                                               |
 | LLM calls fail with "Claude CLI not found" / auth error  | Run the login in step 3; confirm `docker compose exec backend claude --version` works and the `adotester_claude` volume is mounted.                                                       |
