@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
 import { getSession, login as apiLogin, logout as apiLogout, type AuthSession } from '../api/auth'
 import { getTokenExpiryMs, setToken } from '../api/authToken'
+import { DEMO_ACTIVE, exitDemo } from '../demo/mode'
 
 // Auth state for the whole SPA. The login gate (App.tsx) reads `session` to decide whether to show
 // the login screen; the AppBar account menu calls `logout`. Login issues a JWT that the api layer
@@ -64,6 +65,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const logout = useCallback(async () => {
+    if (DEMO_ACTIVE) { exitDemo(); return } // the demo user "signs out" by leaving the demo
     try {
       await apiLogout()
     } finally {

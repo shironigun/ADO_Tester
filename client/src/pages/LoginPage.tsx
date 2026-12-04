@@ -1,7 +1,11 @@
-import { useState, type FormEvent } from 'react'
+import { lazy, Suspense, useState, type FormEvent } from 'react'
 import { Alert, Box, Button, Card, CardContent, Stack, TextField, Typography } from '@mui/material'
 import ScienceIcon from '@mui/icons-material/ScienceOutlined'
 import { useAuth } from '../app/AuthContext'
+import { DEMO_SETTING } from '../demo/mode'
+
+// VITE_DEMO=on: the sign-in page also offers the sample-data demo (loaded only in those builds).
+const ExploreDemoButton = DEMO_SETTING === 'on' ? lazy(() => import('../demo/ExploreDemoButton')) : null
 
 // Full-screen login gate shown by App.tsx when the server requires auth and no valid token is held.
 export default function LoginPage() {
@@ -55,6 +59,8 @@ export default function LoginPage() {
                 disabled={submitting || !username || !password}>
                 {submitting ? 'Signing in…' : 'Sign in'}
               </Button>
+
+              {ExploreDemoButton && <Suspense fallback={null}><ExploreDemoButton /></Suspense>}
             </Stack>
           </Box>
         </CardContent>

@@ -5,6 +5,7 @@
 // Empty VITE_QA_API → same-origin (the Vite dev proxy forwards /api → :5250 in dev; a reverse proxy
 // or static-host rewrite serves /api in prod). A set value (e.g. https://api.example.com) is used verbatim.
 import { getToken } from '../api/authToken'
+import { DEMO_ACTIVE, demoUrl } from '../demo/mode'
 
 const API_BASE = (import.meta.env.VITE_QA_API ?? '').replace(/\/+$/, '')
 
@@ -13,6 +14,12 @@ const API_BASE = (import.meta.env.VITE_QA_API ?? '').replace(/\/+$/, '')
  *  (EventSource/SSE, the Reports iframe/download, the Settings preview window) that can't send an
  *  Authorization header. Axios calls do NOT use this helper; they send the Bearer header instead. */
 export function apiUrl(path: string): string {
+  // Demo: report HTML / downloads / previews become local blob: URLs (streams keep their /api path
+  // and are answered by the demo EventSource).
+  if (DEMO_ACTIVE) {
+    const local = demoUrl(path)
+    if (local) return local
+  }
   const url = `${API_BASE}${path.startsWith('/') ? path : `/${path}`}`
   const token = getToken()
   if (!token) return url

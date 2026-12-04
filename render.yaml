@@ -1,0 +1,26 @@
+# Render Blueprint: the public Redline demo.
+#
+# One free static site built with VITE_DEMO=only: a landing page plus the sample-data demo with
+# its guided tour. No backend, no database, no secrets. Every page is answered in the browser from
+# fictional sample data (client/src/demo).
+#
+# To run Redline for a real team, run the .NET backend + PostgreSQL + the client; see docs/handbook.md.
+# More options in docs/DEPLOY.md.
+
+services:
+  - type: web
+    name: redline-demo
+    runtime: static
+    buildCommand: cd client && npm ci && npm run build
+    staticPublishPath: ./client/dist
+    pullRequestPreviewsEnabled: false
+    envVars:
+      - key: VITE_DEMO
+        value: only
+      - key: NODE_VERSION
+        value: "22"
+    routes:
+      # The client uses react-router: every path serves the SPA shell.
+      - type: rewrite
+        source: /*
+        destination: /index.html
