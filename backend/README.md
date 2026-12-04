@@ -5,8 +5,8 @@ and stays **Azure App Service-ready** for a later company deploy. This is now th
 backend**: it replaced the original Python FastAPI app, which was **retired on 2026-06-21** (recover
 it from git history if a parity reference is ever needed).
 
-- Authoritative migration brief + locked decisions: [`../docs/dotnet-migration-spec.md`](../docs/dotnet-migration-spec.md) (§10).
-- End-to-end runtime status + current open issues: [`../docs/manual-verification-and-open-issues.md`](../docs/manual-verification-and-open-issues.md).
+- Authoritative migration brief + locked decisions: `docs/dotnet-migration-spec.md` (not in this public repository) (§10).
+- End-to-end runtime status + current open issues: `docs/manual-verification-and-open-issues.md` (not in this public repository).
 
 ## Layout
 
@@ -42,7 +42,7 @@ dotnet run --project backend\src\QaAutomation.Api
 The full migration has landed. B0–B4 below were each verified by golden-file diffs against the
 then-live Python plus adversarial port-parity audits. B5+ (orchestration/SSE/EventBus, KB, reports,
 batches, settings/diagnostics, and the eight feature controllers) is built and smoke-tested end-to-end
-— see the [verification log](../docs/manual-verification-and-open-issues.md) for what is confirmed
+— see the verification log (`docs/manual-verification-and-open-issues.md`, not in this public repository) for what is confirmed
 working and the remaining open issues (notably large-ticket Tester generation, Open Issue #1).
 
 - **B0 — Skeleton ✅** solution + 4 projects, `Program.cs` (`AddCustom*`), Swagger, CORS (`:5173`/`:5174`),

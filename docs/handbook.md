@@ -55,6 +55,8 @@ You also need at least one of these credentials:
   create at <https://dev.azure.com/{your-org}/_usersSettings/tokens>
 - **At least one LLM provider** — pick any:
   - **Claude CLI** *(default — no key, no per-run cost)* — uses your local `claude` CLI login (Pro/Max sub)
+  - Copilot CLI — your GitHub Copilot subscription, run headless with a GitHub token (`COPILOT_GITHUB_TOKEN`) → [setup](setup/copilot-cli.md)
+  - Cursor CLI — the local Cursor `agent` CLI, signed in with `agent login` or a `CURSOR_API_KEY` → [setup](setup/cursor-cli.md)
   - Anthropic API key (paid) → <https://console.anthropic.com>
   - Azure OpenAI (3 fields)
   - OpenAI-compatible — **GitHub Models is free**: a GitHub PAT works → <https://github.com/settings/tokens>
@@ -193,6 +195,8 @@ If all three pass, you're good. (Quick backend-only smoke test: `GET http://loca
 | Provider           | Needs                        | Notes                                                                                 |
 | ------------------ | ---------------------------- | ------------------------------------------------------------------------------------- |
 | `ClaudeCli`        | local `claude` CLI logged in | **Default.** Uses your Pro/Max sub, no API key, no per-run cost. Slower (~2–5s/call). |
+| `CopilotCli`       | local `copilot` CLI + `COPILOT_GITHUB_TOKEN` | Copilot subscription, no per-token billing. Setup: [copilot-cli.md](setup/copilot-cli.md). |
+| `CursorCli`        | local `agent` CLI, signed in or `CURSOR_API_KEY` | Cursor subscription. Setup: [cursor-cli.md](setup/cursor-cli.md). |
 | `Anthropic`        | `ANTHROPIC_API_KEY` (paid)   | Most stable for large generations; ~$0.15–$0.60/ticket.                               |
 | `AzureOpenAI`      | endpoint + key + deployment  | Use if procurement requires Azure-native AI.                                          |
 | `OpenAICompatible` | base URL + key + model       | **GitHub Models = free**, also Groq / OpenAI.                                         |
@@ -268,7 +272,7 @@ dotnet build QaAutomation.sln
 
 ## 7 — Features (what the app does and how it works)
 
-The app is one React SPA with **nine pages** in the left sidebar, all backed by the flat `/api` .NET
+The app is one React SPA with **eleven pages** in the left sidebar, all backed by the flat `/api` .NET
 backend. This section covers every feature and the mechanism behind it.
 
 | #   | Page (sidebar)    | Route            | What it does                                                                                             |
@@ -276,12 +280,14 @@ backend. This section covers every feature and the mechanism behind it.
 | 1   | **Dashboard**     | `/projects`      | Live snapshot of the workspace — KPI tiles, an outcome donut, a recent-activity feed, quick-launch tiles |
 | 2   | **Knowledgebase** | `/knowledgebase` | Upload `.md` files/folders; indexed with PostgreSQL `tsvector`; `ts_rank` verifies retrieval             |
 | 3   | **QA Loop**       | `/qa-loop`       | Scan an API module → 3-level coverage matrix → generate Playwright specs + ADO Test Cases                |
-| 4   | **QA Runs**       | `/qa-runs`       | Execute specs against a DMS profile → ADO Test Run + AI failure triage → draft bugs + Allure report      |
+| 4   | **QA Runs**       | `/qa-runs`       | History of recorded runs → ADO Test Run + AI failure triage → draft bugs + Allure report; runs start from Scripts Board or a pipeline |
 | 5   | **QA Pipelines**  | `/qa-pipelines`  | Watch an ADO pipeline; each build an AI impact analyzer picks the affected tests and fires a run         |
-| 6   | **Author Tests**  | `/author-tests`  | Pick a story → Analyst → Tester → review/edit → push to a Test Plan/Suite                                |
-| 7   | **Find Bugs**     | `/find-bugs`     | Pick a story → Analyst → paste actual behavior → Bug Writer → review/edit → push Bug work items          |
-| 8   | **Reports**       | `/reports`       | Date-range HTML board-activity report; auto-fires Thursday 11:00 while the app is running                |
-| 9   | **Settings**      | `/settings`      | ADO connection, LLM providers (live switch), Author-Tests / Reports / QA-Loop defaults, diagnostics      |
+| 6   | **Schema Explorer** | `/schema-explorer` | Map a product database's services, tables and relations into a mindmap; read-only queries |
+| 7   | **Scripts Board** | `/scripts-board` | The one place to launch Playwright: reconcile the spec inventory, pick specs and a run profile, watch the live terminal |
+| 8   | **Author Tests**  | `/author-tests`  | Pick a story → Analyst → Tester → review/edit → push to a Test Plan/Suite                                |
+| 9   | **Find Bugs**     | `/find-bugs`     | Pick a story → Analyst → paste actual behavior → Bug Writer → review/edit → push Bug work items          |
+| 10  | **Reports**       | `/reports`       | Date-range HTML board-activity report; auto-fires Thursday 11:00 while the app is running                |
+| 11  | **Settings**      | `/settings`      | ADO connection, LLM providers (live switch), Author-Tests / Reports / QA-Loop defaults, diagnostics      |
 
 > Two surfaces have **no sidebar entry**: **Batch (Epic) runs** — launched from Author Tests / Find
 > Bugs to fan a pipeline across every child of an epic (`/api/batches`) — and **Diagnostics**, folded
@@ -289,7 +295,7 @@ backend. This section covers every feature and the mechanism behind it.
 
 ### 7.0 — How the pipelines work (shared plumbing)
 
-Six of the nine pages drive a long-running LLM pipeline, and they all share the same machinery:
+Most of the pages drive a long-running LLM pipeline, and they all share the same machinery:
 
 - **ADO integration** — one cached `AzureDevOpsClient` (PAT Basic auth) reads work items, test
   plans/suites, comments/updates, Git diffs/commits/code-search, and pipeline builds, and **writes**
@@ -381,7 +387,7 @@ Also supports "bug from a failed test verdict" (instant, or agent-reviewed). Orc
 
 **What:** run the generated specs and turn failures into bugs. **How (the flow):**
 
-1. **Start** — pick a module (optionally filtered by level/tag) and a target **DMS profile** (one
+1. **Start** — runs are launched from **Scripts Board**, not from this page: pick a module (optionally filtered by level/tag) and a target **DMS profile** (one
    profile is credentialed for the MVP; the others are reserved). Runs can also be fired for you by a
    pipeline watcher (§7.7).
 2. **Execute** — `PlaywrightRunner` provisions a Node runtime once, then runs the selected specs
@@ -456,12 +462,12 @@ whenever the app is running — there is no catch-up for a missed slot.
 
 ## 9 — File reference
 
-- **Root README** — you're reading it
+- **[Root README](../README.md)** — what Redline is and how it works
 - **[`backend/README.md`](../backend/README.md)** — .NET backend internals (project layout, services, phase log)
-- **[`docs/dotnet-migration-spec.md`](dotnet-migration-spec.md)** — the authoritative migration brief (locked decisions)
-- **[`docs/dotnet-migration-plan.md`](dotnet-migration-plan.md)** — Python → .NET re-platform plan
-- **[`docs/dotnet-migration-parity-checklist.md`](dotnet-migration-parity-checklist.md)** — per-item definition-of-done
-- **[`docs/manual-verification-and-open-issues.md`](manual-verification-and-open-issues.md)** — living verification log + known issues
+- **`docs/dotnet-migration-spec.md`** (not in this public repository) — the authoritative migration brief (locked decisions)
+- **`docs/dotnet-migration-plan.md`** (not in this public repository) — Python → .NET re-platform plan
+- **`docs/dotnet-migration-parity-checklist.md`** (not in this public repository) — per-item definition-of-done
+- **`docs/manual-verification-and-open-issues.md`** (not in this public repository) — living verification log + known issues
 - **`.env.example`** — every env var the backend knows about; **`client/.env.example`** — `VITE_QA_API`
 - **`golden_capture.py` / `write_prompts.py`** — migration helper scripts (capture live ADO golden files; extract agent prompts)
 

@@ -1,7 +1,7 @@
 # Feature: Automation Framework Bridge
 
 **Status:** Phases 0–5 + UX + Polish complete (INT-001..501, INT-UX-*, INT-901)  
-**Ralph loop:** [`docs/progress/RalphLoop/qa-loop-automation-integrate/`](../progress/RalphLoop/qa-loop-automation-integrate/)  
+**Ralph loop:** `docs/progress/RalphLoop/qa-loop-automation-integrate/` (not in this public repository)  
 **Tasks:** `INT-###` · Predecessor: [QA Loop FRS-Grounded](qa-loop-frs-grounded.md)
 
 ### Phase 1 shipped (summary)
@@ -275,5 +275,5 @@ Activity treated as a phase/tab.
 **Product framework:** `modules/`, `playwright.config.ts`, `resources/`, `pipelines/` on the
 product repo (the target project under test).
 
-**Design / backlog:** [`solution.md`](../progress/RalphLoop/qa-loop-automation-integrate/solution.md) ·
-[`prd.md`](../progress/RalphLoop/qa-loop-automation-integrate/prd.md)
+**Design / backlog:** `solution.md` ·
+`prd.md`, in that folder (not in this public repository)
