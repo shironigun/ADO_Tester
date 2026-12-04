@@ -307,6 +307,7 @@ public static class DependencyInjection
             {
                 o.TeamsWebhookUrl = Env("TEAMS_WEBHOOK_URL") ?? o.TeamsWebhookUrl;
                 o.TeamsTemplate = Env("TEAMS_TEMPLATE") ?? o.TeamsTemplate;
+                o.TeamsProfileLabel = Env("TEAMS_PROFILE_LABEL") ?? o.TeamsProfileLabel;
                 if (Env("QALOOP_POLL_INTERVAL_MINUTES") is { } pi && int.TryParse(pi, out var piv))
                     o.PollIntervalMinutes = Math.Max(1, piv);
                 o.ReportProvider = Env("QALOOP_REPORT_PROVIDER") ?? o.ReportProvider;
@@ -327,6 +328,7 @@ public static class DependencyInjection
             {
                 o.TeamsWebhookUrl = rt.Get("teams.webhook_url") ?? o.TeamsWebhookUrl;
                 o.TeamsTemplate = rt.Get("teams.template") ?? o.TeamsTemplate;
+                o.TeamsProfileLabel = rt.Get("teams.profile_label") ?? o.TeamsProfileLabel;
                 if (rt.Get("qaloop.poll_interval_minutes") is { } pi && int.TryParse(pi, out var piv))
                     o.PollIntervalMinutes = Math.Max(1, piv);
                 o.ReportProvider = rt.Get("qaloop.report_provider") ?? o.ReportProvider;
@@ -343,6 +345,12 @@ public static class DependencyInjection
                 o.AutomationBaseBranch = rt.Get("qaloop.automation_base_branch") ?? o.AutomationBaseBranch;
             });
 
+        // Product unit catalog + impact-map seeds (fictional defaults unless a ProductCatalog section is
+        // supplied, e.g. by the git-ignored config/product-catalog.local.json layered in by the host).
+        var catalogSection = config.GetSection(ProductCatalogOptions.SectionName);
+        services.AddOptions<ProductCatalogOptions>().Bind(catalogSection);
+        Core.Models.AutomationUnitCatalog.Configure(catalogSection.Get<ProductCatalogOptions>());
+
         // Automation target + pre-run auth (single base URL for all targets; bearer minted per run).
         services.AddOptions<AutomationAuthOptions>()
             .Bind(config.GetSection(AutomationAuthOptions.SectionName))
@@ -354,6 +362,8 @@ public static class DependencyInjection
                     ?? o.ApiBaseUrl;
                 o.WebApiBaseUrl  = Env("WEB_API_BASE_URL") ?? o.WebApiBaseUrl;
                 o.AuthAccountId   = Env("AUTH_ACCOUNT_ID") ?? o.AuthAccountId;
+                o.AccountIdFieldName = Env("AUTH_ACCOUNT_ID_FIELD") is { Length: > 0 } f
+                    ? f.Trim() : o.AccountIdFieldName;
                 o.AuthUsername   = Env("AUTH_USERNAME") ?? o.AuthUsername;
                 o.AuthPassword   = Env("AUTH_PASSWORD") ?? o.AuthPassword;
             });

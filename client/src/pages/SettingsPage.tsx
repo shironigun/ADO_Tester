@@ -984,7 +984,7 @@ export default function SettingsPage() {
                         fullWidth
                         value={qaLoopAutomationRoot}
                         onChange={e => setQaLoopAutomationRoot(e.target.value)}
-                        placeholder="C:\path\to\CRM Project\automation"
+                        placeholder="C:\path\to\Product Repo\automation"
                         helperText="Settings key qaloop.automation_root · env AUTOMATION_ROOT"
                         slotProps={{ input: { sx: { fontFamily: MONO_FONT, fontSize: 13 } } }}
                       />

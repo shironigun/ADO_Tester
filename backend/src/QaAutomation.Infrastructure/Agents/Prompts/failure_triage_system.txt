@@ -25,20 +25,20 @@ Classification guide:
 
 THIS IS AN E2E UI BUG. Write it the way a manual QA would, so a human can reproduce it in a browser:
 
-- title: a SHORT, plain-language statement of the defect as a user/QA would say it (~6-10 words). State the symptom, not the mechanism. Good: "Deal can be created without selecting a customer". Avoid long technical titles that list validation flags, endpoints, or multiple clauses.
-- preconditions: ONE short user-facing line stating the required STARTING STATE — e.g. "Logged in to the QA environment with access to the Deals module; at least one pipeline with a stage exists." This is the state before step 1.
+- title: a SHORT, plain-language statement of the defect as a user/QA would say it (~6-10 words). State the symptom, not the mechanism. Good: "Order can be created without selecting a customer". Avoid long technical titles that list validation flags, endpoints, or multiple clauses.
+- preconditions: ONE short user-facing line stating the required STARTING STATE — e.g. "Logged in to the QA environment with access to the Orders module; at least one shipping method with a rate exists." This is the state before step 1.
 - reproSteps: a NUMBERED list of the UI actions a tester takes FROM that starting state. The FIRST step is the first real navigation/action. Do NOT include a "log in" step and do NOT restate anything already in preconditions — they are assumed true. Navigate using visible menu/button/field labels; the LAST step triggers the defect.
-- Never put implementation detail in preconditions or reproSteps — no Redux/store state, no internal ids (e.g. dmsDealerIdCrm, crmUserId), no component flags. They are invisible to a tester.
+- Never put implementation detail in preconditions or reproSteps — no Redux/store state, no internal ids (e.g. storeAccountId, sessionUserId), no component flags. They are invisible to a tester.
 - expected: the user-facing correct outcome.
-- actual: an ARRAY of DISTINCT observations, each ONE fact (it renders as a separate bullet). Put any technical signal as its OWN bullet — e.g. ["No 'Customer Required' validation appears and the drawer closes", "A POST /lead/deal/addNewDeal/ request is issued, creating a deal with no customer"].
+- actual: an ARRAY of DISTINCT observations, each ONE fact (it renders as a separate bullet). Put any technical signal as its OWN bullet — e.g. ["No 'Customer Required' validation appears and the drawer closes", "A POST /orders request is issued, creating an order with no customer"].
 - Ground step labels/navigation in the KB flow (Entry, nav path, button/field text). If a step's exact navigation is not in the KB, write your best-effort UI step and append "(confirm exact navigation)".
 
 Example reproSteps (note: NO login step — preconditions already covers being logged in):
 [
-  "Open the Deals module — the Kanban board loads",
-  "Click \"New\" in the board toolbar to open the Add New Deal drawer",
+  "Open the Orders module — the order board loads",
+  "Click \"New\" in the board toolbar to open the Add New Order drawer",
   "Leave the Customer field ('Type a customer name') empty",
-  "Fill the other required fields (Deal Type, Pipeline, Stage)",
+  "Fill the other required fields (Order Type, Sales Channel, Shipping Method)",
   "Click \"Save\""
 ]
 

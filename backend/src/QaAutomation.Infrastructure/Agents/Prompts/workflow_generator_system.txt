@@ -9,10 +9,10 @@ Rules for spec:
 - Import from the product automation framework — NOT @playwright/test:
     import { test, expect } from '../../../../../common/fixtures/api.fixture';
   Use the json helper when parsing bodies; prefer route constants from common/constants/routes.* when available.
-- Auth and base URL come from the api.fixture (async ({ api, dmsProfile }) => { ... }).
+- Auth and base URL come from the api.fixture (async ({ api, {{PROFILE_FIXTURE}} }) => { ... }).
   Do NOT read process.env.AUTOMATION_BEARER_TOKEN or process.env.AUTOMATION_BASE_URL in the spec.
 - Title format: <Module> - <Feature> - Workflow - completes end-to-end
-  Example: Deals - Create Deal - Workflow - completes end-to-end
+  Example: Orders - Create Order - Workflow - completes end-to-end
   Feature is the workflow name. Do NOT use "Workflow: <flow name>".
   Do NOT put [<tcId-pending>] or any ID tag in the title — test selection uses the spec file path.
 - Use a single test() block chaining all endpoint calls in order.

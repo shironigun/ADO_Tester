@@ -61,6 +61,7 @@ public sealed class TeamsNotifier : ITeamsNotifier
             ["duration"]         = duration,
             ["trigger"]          = TriggerLabel(run.TriggerSource),
             ["profile"]          = run.Profile.ToString(),
+            ["profile_label"]    = ProfileLabel(opts),
             ["ado_run_url"]      = adoRunUrl,
             ["has_failures"]     = (failed > 0).ToString().ToLowerInvariant(),
             ["level_breakdown"]  = BuildLevelBreakdown(run),
@@ -106,6 +107,7 @@ public sealed class TeamsNotifier : ITeamsNotifier
             ["duration"]     = "",
             ["trigger"]      = TriggerLabel(run.TriggerSource),
             ["profile"]      = run.Profile.ToString(),
+            ["profile_label"] = ProfileLabel(opts),
             ["ado_run_url"]  = "",
             ["has_failures"] = "false",
             ["level_breakdown"] = bugSummary,
@@ -144,6 +146,10 @@ public sealed class TeamsNotifier : ITeamsNotifier
 
     private static string TriggerLabel(TriggerSource source) =>
         source == TriggerSource.Manual ? "Manual run" : "Automated run";
+
+    /// <summary>Label before the run profile on the card (config: TEAMS_PROFILE_LABEL, default "Target").</summary>
+    private static string ProfileLabel(QaLoopOptions opts) =>
+        string.IsNullOrWhiteSpace(opts.TeamsProfileLabel) ? "Target" : opts.TeamsProfileLabel.Trim();
 
     private static string Greeting(TriggerSource source) =>
         source == TriggerSource.Manual

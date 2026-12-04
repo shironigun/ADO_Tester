@@ -403,7 +403,7 @@ hosted SaaS tier for teams that don't want to run it locally.
 - **Contract / Endpoint / Workflow** — the three API test levels (shape, status/auth/validation, chained flow).
 - **Impact analysis** — picking only the tests a code change affects, instead of running everything.
 - **Triage classification** — real_bug / flaky / test_issue / stale_test verdict on a failure.
-- **DMS profile** — a named target environment (base URL + credentials) a run executes against.
+- **Target profile** — a named target environment (base URL + credentials) a run executes against.
 - **SSE** — Server-Sent Events, the one-way stream that powers the live console.
 - **FTS5 / BM25** — SQLite full-text search and its ranking function, used for local KB retrieval.
 - **Golden-file diff** — a test that asserts output is byte-identical to a captured reference.

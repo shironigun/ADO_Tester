@@ -6,7 +6,7 @@ using QaAutomation.Core.Models;
 public sealed class PlaywrightRunSpec
 {
     public int RunId { get; init; }
-    /// <summary>run profile key (e.g. "infinity") — set as AUTOMATION_PROFILE on child process env.</summary>
+    /// <summary>run profile key (e.g. "staging-eu") — set as AUTOMATION_PROFILE on child process env.</summary>
     public string Profile { get; init; } = "";
     /// <summary>Numeric ADO Test Case ids — still used for ADO Test Run point mapping even when
     /// test selection uses spec file paths instead of grep.</summary>

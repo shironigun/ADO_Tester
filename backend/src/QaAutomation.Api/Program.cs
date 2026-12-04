@@ -20,6 +20,9 @@ var dataDir = string.IsNullOrWhiteSpace(configuredDataDir)
     : Path.GetFullPath(configuredDataDir, builder.Environment.ContentRootPath);
 builder.Configuration["Storage:DataDirectory"] = dataDir;
 
+// Product-specific unit catalog + impact-map seeds (git-ignored config/product-catalog.local.json).
+builder.Configuration.AddProductCatalogFile(builder.Environment.ContentRootPath);
+
 builder.Services.AddCustomControllers();
 builder.Services.AddCustomCors();
 var authOptions = AuthOptions.FromEnvironment();

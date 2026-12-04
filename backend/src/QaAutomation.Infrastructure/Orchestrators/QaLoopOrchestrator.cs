@@ -2225,7 +2225,7 @@ public sealed class QaLoopOrchestrator : IQaLoopOrchestrator
             if (sourceDirs.Count > 0)
             {
                 // Fetch each supplied directory — this is the only reliable way to find a module
-                // that isn't a top-level repo folder (e.g. Lead/src/.../Deal nested several levels in).
+                // that isn't a top-level repo folder (e.g. orders/src/.../Orders nested several levels in).
                 foreach (var dir in sourceDirs)
                 {
                     try
@@ -2746,7 +2746,7 @@ public sealed class QaLoopOrchestrator : IQaLoopOrchestrator
     }
 
     /// <summary>QAL-071: matches the one local relative import a generated spec uses for its schema,
-    /// e.g. <c>from './get-lead-deal-dealId.schema'</c> or <c>from '../schemas/x.schema'</c> — captures
+    /// e.g. <c>from './get-orders-orderId.schema'</c> or <c>from '../schemas/x.schema'</c> — captures
     /// the quote char (group 1) and the path (group 2). Package imports (@playwright/test,
     /// allure-playwright, ...) are never relative so they never match.</summary>
     private static readonly System.Text.RegularExpressions.Regex SchemaImportPattern =

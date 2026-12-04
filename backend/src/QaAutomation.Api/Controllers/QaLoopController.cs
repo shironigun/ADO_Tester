@@ -80,7 +80,7 @@ public sealed class QaLoopController : ControllerBase
         }
     }
 
-    /// <summary>Automation units for New Scan (includes nested surfaces: CPQ+, Data Review, Feedback).</summary>
+    /// <summary>Automation units for New Scan (includes nested surfaces, e.g. a unit under its side-menu parent).</summary>
     [HttpGet("automation-units")]
     public IActionResult AutomationUnits()
         => Ok(AutomationUnitCatalog.Selectable.Select(u => new

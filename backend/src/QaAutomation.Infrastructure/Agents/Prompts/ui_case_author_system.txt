@@ -20,8 +20,8 @@ Respond with a JSON array only — no markdown, no prose, no ```json fences. Eac
 ## CHILDLIKE GRANULARITY — the single most important rule
 
 Every click, navigation, and field entry is its OWN step. Never bundle with "and" / "then" / arrows.
-WRONG: "Click Equipment Locator and verify drawer opens"
-RIGHT: (1) Click the Equipment Locator button → drawer opens. (2) Verify that … if needed as its own step.
+WRONG: "Click Stock Finder and verify drawer opens"
+RIGHT: (1) Click the Stock Finder button → drawer opens. (2) Verify that … if needed as its own step.
 
 ## EVERY CASE IS END-TO-END (mandatory — all buckets)
 

@@ -222,22 +222,22 @@ public sealed class QaLoopOrchestratorTests
     [Fact]
     public async Task GenerateDrafts_product_mode_slug_matches_ScriptPathAdapter()
     {
-        const string cpqRouteJson = """
+        const string rewardsRouteJson = """
             {"inventory":{"routes":[
-                {"method":"GET","route":"/cpq+/items","requestDto":null,"responseDto":null,"validationRules":[],"authRequirements":[]}
+                {"method":"GET","route":"/rewards+/items","requestDto":null,"responseDto":null,"validationRules":[],"authRequirements":[]}
             ],"dtos":[],"workflows":[]},"surfaceMatrix":{"rows":[
-                {"id":"c1","level":"contract","label":"Contract GET /cpq+/items","status":"gap"}
+                {"id":"c1","level":"contract","label":"Contract GET /rewards+/items","status":"gap"}
             ]},"additionalFilesNeeded":[]}
             """;
         const string specJson = """{"spec":"import x from './old.schema';","schema":"{}"}""";
-        const string tcJson = """[{"title":"[<tcId-pending>] CPQ item contract","preconditions":"","steps":[{"action":"x","expected":"y"}]}]""";
+        const string tcJson = """[{"title":"[<tcId-pending>] Rewards item contract","preconditions":"","steps":[{"action":"x","expected":"y"}]}]""";
 
         var autoRoot = Path.Combine(Path.GetTempPath(), "auto_slug_" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(autoRoot);
         try
         {
             using var h = Harness.Create(
-                new StubLlmClient(cpqRouteJson, specJson, tcJson),
+                new StubLlmClient(rewardsRouteJson, specJson, tcJson),
                 qaLoop: new QaLoopOptions
                 {
                     AutomationRoot = autoRoot,
@@ -245,7 +245,7 @@ public sealed class QaLoopOrchestratorTests
                     RunsFolderName = "runs",
                 });
 
-            var sid = await h.SeedSessionAsync(module: "cpq-plus", autoHandoff: false);
+            var sid = await h.SeedSessionAsync(module: "rewards-plus", autoHandoff: false);
             await h.Orchestrator.StartAsync(sid);
             await h.WaitForTerminalAsync(sid, ApiSessionStatus.AwaitingReview);
             await h.Orchestrator.GenerateDraftsAsync(sid);
@@ -254,9 +254,9 @@ public sealed class QaLoopOrchestratorTests
             using var scope = h.Provider.CreateScope();
             var draft = scope.ServiceProvider.GetRequiredService<QaDbContext>()
                 .ApiTestDrafts.Single(d => d.SessionId == sid);
-            var expectedSlug = ScriptPathAdapter.Slug("GET /cpq+/items");
+            var expectedSlug = ScriptPathAdapter.Slug("GET /rewards+/items");
             Assert.Contains($"{expectedSlug}.spec.ts", draft.SpecFilePath!, StringComparison.OrdinalIgnoreCase);
-            Assert.Equal("get-cpq-plus-items", expectedSlug);
+            Assert.Equal("get-rewards-plus-items", expectedSlug);
         }
         finally
         {

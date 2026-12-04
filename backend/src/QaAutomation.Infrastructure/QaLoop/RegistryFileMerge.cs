@@ -5,7 +5,7 @@ namespace QaAutomation.Infrastructure.QaLoop;
 
 /// <summary>
 /// INT-302 — merge spec paths into <c>resources/registry.{unit}.json</c> without replacing
-/// CRM-shaped <c>entries</c> objects.
+/// product-shaped <c>entries</c> objects.
 /// </summary>
 internal static class RegistryFileMerge
 {

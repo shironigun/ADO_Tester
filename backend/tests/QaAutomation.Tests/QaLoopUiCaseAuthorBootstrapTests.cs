@@ -8,7 +8,7 @@ public sealed class QaLoopUiCaseAuthorBootstrapTests
     [Fact]
     public void EnsureBootstrapSteps_prepends_login_popup_and_module_nav()
     {
-        var raw = """[{"action":"Click Equipment Locator button","expected":"Drawer opens"}]""";
+        var raw = """[{"action":"Click Stock Finder button","expected":"Drawer opens"}]""";
         var json = QaLoopUiCaseAuthorAgent.EnsureBootstrapSteps("Inventory", raw);
         using var doc = JsonDocument.Parse(json);
         var steps = doc.RootElement.EnumerateArray().ToList();
@@ -17,7 +17,7 @@ public sealed class QaLoopUiCaseAuthorBootstrapTests
         Assert.Contains("email registration", steps[1].GetProperty("action").GetString()!, StringComparison.OrdinalIgnoreCase);
         Assert.Contains("Inventory", steps[2].GetProperty("action").GetString()!);
         Assert.Contains("side menu", steps[2].GetProperty("action").GetString()!, StringComparison.OrdinalIgnoreCase);
-        Assert.Equal("Click Equipment Locator button", steps[3].GetProperty("action").GetString());
+        Assert.Equal("Click Stock Finder button", steps[3].GetProperty("action").GetString());
     }
 
     [Fact]
@@ -28,14 +28,14 @@ public sealed class QaLoopUiCaseAuthorBootstrapTests
           {"action":"Login to the application","expected":"ok"},
           {"action":"Close the email registration popup if it appears","expected":"ok"},
           {"action":"Click on Inventory module in the side menu","expected":"ok"},
-          {"action":"Click Equipment Locator button","expected":"Drawer opens"}
+          {"action":"Click Stock Finder button","expected":"Drawer opens"}
         ]
         """;
         var json = QaLoopUiCaseAuthorAgent.EnsureBootstrapSteps("Inventory", raw);
         using var doc = JsonDocument.Parse(json);
         var steps = doc.RootElement.EnumerateArray().ToList();
         Assert.Equal(4, steps.Count);
-        Assert.Equal("Click Equipment Locator button", steps[3].GetProperty("action").GetString());
+        Assert.Equal("Click Stock Finder button", steps[3].GetProperty("action").GetString());
     }
 
     [Fact]

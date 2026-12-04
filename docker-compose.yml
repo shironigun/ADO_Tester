@@ -53,6 +53,7 @@ services:
     volumes:
       - adotester_data:/app/data        # KB uploads + generated reports
       - adotester_claude:/home/appuser  # persisted Claude CLI + GitHub Copilot CLI subscription logins
+      - ./config:/app/config:ro         # optional product-catalog.local.json (unit map, impact seeds)
     # Backend is reachable in-network as http://backend:8080. Host-mapped for Swagger/debugging.
     ports:
       - "5250:8080"

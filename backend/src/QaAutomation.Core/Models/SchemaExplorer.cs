@@ -134,7 +134,7 @@ public sealed class SchemaRelation
 
 /// <summary>
 /// A user-meaningful entity root in the registry (Customer, Deal, Conversation, …), or a
-/// tenant-scoped settings entity (Oversending Control, Pipeline, Sync Settings) addressed by a
+/// tenant-scoped settings entity (Notification Limits, Shipping Rules, Sync Settings) addressed by a
 /// scope column instead of its own id. Tied to the PRODUCT (not a scan) and references its root
 /// table by NAME so curation survives a rescan. Table: SchemaEntities.
 /// </summary>
@@ -142,12 +142,12 @@ public sealed class SchemaEntity
 {
     public int Id { get; set; }
     public int ProductId { get; set; }
-    /// <summary>Stable key (e.g. "customer", "deal", "oversending-control").</summary>
+    /// <summary>Stable key (e.g. "customer", "order", "notification-limits").</summary>
     public string Key { get; set; } = string.Empty;
     public string DisplayName { get; set; } = string.Empty;
     /// <summary>Root table this entity starts from, referenced by name so it survives rescans.</summary>
     public string? RootTableName { get; set; }
-    /// <summary>The id column the user supplies (e.g. "CrmCustomerId", "DealId").</summary>
+    /// <summary>The id column the user supplies (e.g. "CustomerId", "OrderId").</summary>
     public string? IdColumn { get; set; }
     /// <summary>For tenant-scoped settings entities: the scope column (e.g. "TenantId", "AccountId").</summary>
     public string? ScopeColumn { get; set; }

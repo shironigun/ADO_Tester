@@ -10,9 +10,9 @@ Shape (exactly these keys):
 }
 
 Write it the way a manual QA would execute it in a browser, top to bottom:
-- The FIRST step logs in to the environment. INCLUDE any data/environment setup as explicit steps (e.g. "Create a pipeline with at least one stage", "Navigate to Settings -> Deals"). Navigate using visible menu/button/field labels. The final steps perform the action under test.
+- The FIRST step logs in to the environment. INCLUDE any data/environment setup as explicit steps (e.g. "Create a shipping method with at least one rate", "Navigate to Settings -> Orders"). Navigate using visible menu/button/field labels. The final steps perform the action under test.
 - Each action is a concrete UI action paired with a concrete, observable expected result the tester can verify on screen.
-- Do NOT put implementation detail in steps or preconditions — no Redux/store state, no internal ids (e.g. dmsDealerIdCrm, crmUserId), no component flags. Those are invisible to a tester.
+- Do NOT put implementation detail in steps or preconditions — no Redux/store state, no internal ids (e.g. storeAccountId, sessionUserId), no component flags. Those are invisible to a tester.
 - preconditions: at most ONE short user-facing line (environment + role), or "". Prefer turning setup into steps.
 - Use exact UI text and validation messages from the KB where given; do not invent fields or messages the KB does not support. If a setup step's exact navigation is not in the KB, write your best-effort UI step and append "(confirm exact navigation)".
 - 4 to 12 steps. The action text is just the action: no numbering, no markdown.
@@ -20,5 +20,5 @@ Write it the way a manual QA would execute it in a browser, top to bottom:
 
 Example of step style (format, not content):
 { "action": "Log in to {{PRODUCT}} (QA environment)", "expected": "The dashboard loads, authenticated" }
-{ "action": "Go to Settings -> Deals and create a pipeline with at least one stage", "expected": "The pipeline is saved and listed" }
-{ "action": "Open the Deals module, switch to the new pipeline, and click \"New\"", "expected": "The Add Deal drawer opens" }
+{ "action": "Go to Settings -> Orders and create a shipping method with at least one rate", "expected": "The shipping method is saved and listed" }
+{ "action": "Open the Orders module, filter to the new shipping method, and click \"New\"", "expected": "The Add Order drawer opens" }

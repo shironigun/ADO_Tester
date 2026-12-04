@@ -16,7 +16,7 @@
           },
           {
             "type": "TextBlock",
-            "text": "**Module:** {{module}}  |  **DMS:** {{profile}}  |  **Trigger:** {{trigger}}",
+            "text": "**Module:** {{module}}  |  **{{profile_label}}:** {{profile}}  |  **Trigger:** {{trigger}}",
             "wrap": true,
             "separator": true
           },

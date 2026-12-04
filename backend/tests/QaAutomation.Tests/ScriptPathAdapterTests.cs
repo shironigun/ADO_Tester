@@ -97,7 +97,7 @@ public sealed class ScriptPathAdapterTests
     [Fact]
     public void Slug_and_level_helpers()
     {
-        Assert.Equal("cpq-plus", ScriptPathAdapter.Slug("CPQ+"));
+        Assert.Equal("rewards-plus", ScriptPathAdapter.Slug("Rewards+"));
         Assert.Equal("contracts", ScriptPathAdapter.ApiLevelDir(TestLevel.Contract));
         Assert.Equal("endpoints", ScriptPathAdapter.ApiLevelDir(TestLevel.Endpoint));
         Assert.Equal("workflows", ScriptPathAdapter.ApiLevelDir(TestLevel.Workflow));

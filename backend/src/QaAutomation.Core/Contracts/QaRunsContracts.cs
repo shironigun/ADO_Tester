@@ -9,7 +9,8 @@ public sealed class RunStartRequest
     public string? ModuleFilter { get; set; }
     public string? LevelFilter { get; set; }
     public string? TagFilter { get; set; }
-    public string Profile { get; set; } = "infinity";
+    /// <summary>Run profile key; blank → env <c>AUTOMATION_PROFILE</c>, else "default".</summary>
+    public string Profile { get; set; } = "";
     public List<int>? DraftIds { get; set; }
 }
 

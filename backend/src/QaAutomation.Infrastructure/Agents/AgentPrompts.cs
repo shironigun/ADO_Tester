@@ -97,11 +97,14 @@ internal static class AgentPrompts
         var product = Env("PROMPT_PRODUCT", "the application");
         var org = Env("PROMPT_ORG", "the organization");
         var author = Env("PROMPT_QA_AUTHOR", "the lead QA analyst");
+        // Name of the run-profile fixture the product's api.fixture exposes to generated specs.
+        var profileFixture = Env("PROMPT_PROFILE_FIXTURE", "targetProfile");
         return prompt
             .Replace("{{PRODUCT_UC}}", product.ToUpperInvariant())
             .Replace("{{PRODUCT}}", product)
             .Replace("{{ORG}}", org)
-            .Replace("{{QA_AUTHOR}}", author);
+            .Replace("{{QA_AUTHOR}}", author)
+            .Replace("{{PROFILE_FIXTURE}}", profileFixture);
     }
 
     private static string Env(string key, string fallback)

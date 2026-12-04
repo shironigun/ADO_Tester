@@ -2,7 +2,9 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 using QaAutomation.Core.Abstractions;
+using QaAutomation.Core.Configuration;
 
 namespace QaAutomation.Infrastructure.QaLoop;
 
@@ -12,7 +14,8 @@ namespace QaAutomation.Infrastructure.QaLoop;
 /// </summary>
 public sealed class ImpactMapService(
     IScriptPathAdapter paths,
-    ILogger<ImpactMapService> log) : IImpactMapService
+    ILogger<ImpactMapService> log,
+    IOptions<ProductCatalogOptions>? catalog = null) : IImpactMapService
 {
     private static readonly JsonSerializerOptions JsonOpts = new()
     {
@@ -21,64 +24,85 @@ public sealed class ImpactMapService(
         DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
     };
 
-    /// <summary>Deals first, then grow one unit at a time — never empty-module scaffold.</summary>
-    private static readonly UnitSeed[] UnitSeeds =
+    /// <summary>
+    /// Fictional defaults (online store): Orders first, then grow one unit at a time — never
+    /// empty-module scaffold. A real product's seeds come from <see cref="ProductCatalogOptions.ImpactSeeds"/>.
+    /// </summary>
+    internal static readonly UnitSeed[] DefaultUnitSeeds =
     [
         new(
-            Unit: "deals",
-            Tag: "@deals",
-            BuildQaRelative: "Lead/build/build-qa.yml",
+            Unit: "orders",
+            Tag: "@orders",
+            BuildQaRelative: "orders/build/build-qa.yml",
             ExtraPathPrefixes:
             [
-                "web-app/src/target-crm/src/components/deals",
-                "automation/modules/deals",
+                "storefront/src/components/orders",
+                "automation/modules/orders",
                 "automation/common",
                 "automation/ai",
             ],
             ContractSources:
             [
-                "web-app/src/target-crm/src/components/deals/model",
-                "Lead/src/Target.Crm.Lead/Target.Crm.Lead.Api/Target.Crm.Lead.Api/Deal/DealApiRoutes.cs",
-                "Lead/src/Target.Crm.Lead/Target.Crm.Lead.Api/Target.Crm.Lead.Api/Deal/DealApi.cs",
+                "storefront/src/components/orders/model",
+                "orders/src/Shop.Orders.Api/Orders/OrderApiRoutes.cs",
+                "orders/src/Shop.Orders.Api/Orders/OrderApi.cs",
                 "/Models/Request/",
                 "/Models/Response/",
             ]),
-        // INT-501 — Messaging (second unit). Specs appear under modules/messaging only when generated.
+        // Second unit. Specs appear under modules/messaging only when generated.
         new(
             Unit: "messaging",
             Tag: "@messaging",
             BuildQaRelative: "messaging/build/build-qa.yml",
             ExtraPathPrefixes:
             [
-                "web-app/src/target-crm/src/components/messaging",
+                "storefront/src/components/messaging",
                 "automation/modules/messaging",
             ],
             ContractSources:
             [
-                "web-app/src/target-crm/src/components/messaging/api",
-                "web-app/src/target-crm/src/components/messaging/models",
+                "storefront/src/components/messaging/api",
+                "storefront/src/components/messaging/models",
                 "/Models/Request/",
                 "/Models/Response/",
             ]),
         // Nested / permission-gated units (first-class — not collapsed into side-menu parent).
         new(
-            Unit: "cpq-plus",
-            Tag: "@cpq-plus",
-            BuildQaRelative: "Lead/build/build-qa.yml",
+            Unit: "gift-cards",
+            Tag: "@gift-cards",
+            BuildQaRelative: "orders/build/build-qa.yml",
             ExtraPathPrefixes:
             [
-                "web-app/src/target-crm/src/components/cpq-plus",
-                "cpq-plus",
-                "automation/modules/cpq-plus",
+                "storefront/src/components/gift-cards",
+                "gift-cards",
+                "automation/modules/gift-cards",
             ],
             ContractSources:
             [
-                "web-app/src/target-crm/src/components/cpq-plus",
-                "cpq-plus",
+                "storefront/src/components/gift-cards",
+                "gift-cards",
                 "/Models/Request/",
                 "/Models/Response/",
             ]),
     ];
+
+    /// <summary>Configured seeds when present; otherwise <see cref="DefaultUnitSeeds"/>.</summary>
+    private IReadOnlyList<UnitSeed> UnitSeeds
+    {
+        get
+        {
+            var configured = catalog?.Value.ImpactSeeds
+                .Where(s => !string.IsNullOrWhiteSpace(s.Unit) && !string.IsNullOrWhiteSpace(s.BuildQaRelative))
+                .Select(s => new UnitSeed(
+                    s.Unit.Trim(),
+                    string.IsNullOrWhiteSpace(s.Tag) ? "@" + s.Unit.Trim() : s.Tag.Trim(),
+                    s.BuildQaRelative.Trim(),
+                    s.ExtraPathPrefixes,
+                    s.ContractSources))
+                .ToList();
+            return configured is { Count: > 0 } ? configured : DefaultUnitSeeds;
+        }
+    }
 
     public ImpactMapSeedResult SeedFromBuildQa()
     {
@@ -210,7 +234,7 @@ public sealed class ImpactMapService(
 
     private static string NormalizeRel(string rel) => rel.Replace('\\', '/');
 
-    private sealed record UnitSeed(
+    internal sealed record UnitSeed(
         string Unit,
         string Tag,
         string BuildQaRelative,

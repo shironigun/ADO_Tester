@@ -36,8 +36,8 @@
 
 | Flow | What the operator sees |
 |------|------------------------|
-| Impact seed | Scripts Board can refresh product `impact-map.json` from CRM `*/build/build-qa.yml` path includes (read-only); Deals + deps map to `@deals` |
-| Path simulate | Changed Lead/shared/customer/orders/deals FE paths → `@deals`; unrelated → `@smoke` |
+| Impact seed | Scripts Board can refresh product `impact-map.json` from the service `*/build/build-qa.yml` path includes (read-only); each configured unit + deps map to its tag (e.g. Orders → `@orders`) |
+| Path simulate | Changed orders/shared/customer service + orders FE paths → `@orders`; unrelated → `@smoke` |
 | Automation CI | Product `automation/pipelines/` Execute stage runs **API + UI** projects for selected tags — no service `*-QA` YAML edits |
 | Push tab | Shows **repo lane**: uncommitted files under `automation/` + reminder that Push ≠ CI (commit required) |
 
@@ -50,7 +50,7 @@ Product `{repo}/automation/` is the **code of record** for Playwright specs, fix
 impact maps, and automation CI.
 
 QA Loop sessions drive **import → improve → gap-fill → structured push** into that folder for one
-**automation unit** at a time. Bridge starts on the existing **Deals** slice; other units grow
+**automation unit** at a time. Bridge starts on one existing slice (e.g. **Orders**); other units grow
 one-by-one through the same path — no empty-module scaffold big-bang.
 
 ---
@@ -59,7 +59,7 @@ one-by-one through the same path — no empty-module scaffold big-bang.
 
 | Rule | Detail |
 |------|--------|
-| **Write boundary** | Agents may **read** the whole product repo; may **write only** under `{productRepo}/automation/`. Never edit `Lead/`, `customer/`, `web-app/`, service `*/build/*.yml`, or any path outside `automation/`. |
+| **Write boundary** | Agents may **read** the whole product repo; may **write only** under `{productRepo}/automation/`. Never edit service folders (e.g. `orders/`, `customer/`), the frontend app folder, service `*/build/*.yml`, or any path outside `automation/`. |
 | **Ownership** | Framework under `automation/` = code of record. Redline does not become a second script home for product work. |
 | **CI (now)** | **Parallel** — do not edit module `*-QA` YAMLs. Automation runs only from YAMLs under `automation/pipelines/`. |
 | **Playwright root** | `AUTOMATION_ROOT` = absolute path to product `automation/`. Product runs must not write to Redline `backend/data/scripts` or private `generated/ui/`. |
@@ -74,10 +74,14 @@ FRS module **or** a nested tab/permission-gated area.
 
 | Example | Unit slug (default) | Must not collapse into |
 |---------|---------------------|------------------------|
-| Deals | `deals` | — |
-| CPQ+ (permission-gated; includes Settings CPQ admin tab) | `cpq-plus` | `deals` |
-| Customers → Data Review | `customers-data-review` *(deferred — no FRS docs yet)* | plain Customers list |
-| Survey → Feedback | `survey-feedback` *(deferred — no FRS docs yet)* | Survey designer only |
+| Orders | `orders` | — |
+| Gift cards (permission-gated; includes Settings Gift cards admin tab) | `gift-cards` | `orders` |
+| Orders → Returns Review | `returns-review` *(deferred — no FRS docs yet)* | plain Orders list |
+| Catalog → Product Reviews | `product-reviews` *(deferred — no FRS docs yet)* | Catalog list only |
+
+The unit list is product-specific: committed defaults are a fictional online store, and the real map
+(units, aliases, New Scan entries, impact seeds) is loaded from the git-ignored
+`config/product-catalog.local.json` (see `config/product-catalog.example.json`).
 
 **Convention:** flat kebab slugs. Sessions, `@qa-meta.module`, disk paths, and impact tags use the
 unit slug. Parent nav is context only (entry route / permissions).
@@ -113,7 +117,7 @@ Operator always supplies the product’s **complete** Azure Test Plan id.
 
 ```text
 1. Fetch suite tree + test cases
-2. AI maps folders/suites → automation units (aliases: CPQ, Data Review, Feedback, …)
+2. AI maps folders/suites → automation units (aliases from the configured catalog, e.g. Gift cards, Returns Review, …)
 3. Persist full map; session imports only the selected unit (+ optional siblings)
 4. Per case:
    - EXISTING + thin (title only / empty steps) → Draft with AdoTestCaseId → IMPROVE
@@ -159,7 +163,7 @@ changed files
   → fail automation pipeline if any selected suite fails
 ```
 
-Service `Lead QA` / `Customer QA` / … pipelines stay **unchanged** (deep-link only, later).  
+Service `Orders QA` / `Customer QA` / … pipelines stay **unchanged** (deep-link only, later).  
 v1 cost valve: run **all committed** API + UI specs for selected units.
 
 ---
@@ -224,7 +228,7 @@ Activity treated as a phase/tab.
 | Spec write | `ScriptPathAdapter`: unit + api\|ui + level\|bucket + file → path under root |
 | Imports | Framework `common/*` only |
 | Registry | Update `resources/registry.{unit}.json`; no orphan specs |
-| Profiles | `AUTOMATION_PROFILE`; per-unit permission overrides when needed (e.g. CPQ) |
+| Profiles | `AUTOMATION_PROFILE`; per-unit permission overrides when needed (e.g. Gift cards) |
 | Determinism | CI never calls LLM; heal/generate at authoring time / Scripts Board / bg jobs |
 | Notify | One owner per run path |
 
@@ -235,10 +239,10 @@ Activity treated as a phase/tab.
 | Phase | Done when |
 |-------|-----------|
 | **0** Contract (this page) | ✅ Both sides can point here |
-| **1** `AUTOMATION_ROOT` + Scripts Board run Deals | ✅ Real Deals API specs run from framework disk |
-| **2** Plan import / improve / gaps | ✅ Deals session imports + improve queue; no dup creates |
-| **3** ScriptPathAdapter | ✅ Framework-shaped files under `modules/deals/...` only |
-| **4** Impact + `automation/pipelines/` | ✅ Path sim selects Deals; API+UI; no `*-QA` edits |
+| **1** `AUTOMATION_ROOT` + Scripts Board run Orders | ✅ Real Orders API specs run from framework disk |
+| **2** Plan import / improve / gaps | ✅ Orders session imports + improve queue; no dup creates |
+| **3** ScriptPathAdapter | ✅ Framework-shaped files under `modules/orders/...` only |
+| **4** Impact + `automation/pipelines/` | ✅ Path sim selects Orders; API+UI; no `*-QA` edits |
 | **5** Grow units | ✅ Messaging onboarded (impact + triggers); more units one-by-one |
 | UX | Step rail + Activity | ✅ INT-UX-01..05 |
 | **Polish** Deep-links, retire private scripts, optional JUnit | ✅ Pipeline URL deep-link; product-mode inventory skips legacy scripts; Teams = one webhook owner; JUnit stays in product pipeline |
@@ -257,7 +261,7 @@ Activity treated as a phase/tab.
 ## Success criteria
 
 1. Scripts Board cwd = product `automation/`; status matches console (no false Passed).
-2. Generated Deals API/UI land under `modules/deals/api|ui/...`, not `backend/data/scripts`.
+2. Generated Orders API/UI land under `modules/orders/api|ui/...`, not `backend/data/scripts`.
 3. Service `*-QA` pipelines unchanged.
 4. Product `git status` for this work shows changes **only under `automation/`**.
 5. Structured API output (schema + test + shared imports).

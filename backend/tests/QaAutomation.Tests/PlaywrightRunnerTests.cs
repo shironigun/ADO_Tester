@@ -14,10 +14,10 @@ public sealed class PlaywrightRunnerTests
     {
         var env = new Dictionary<string, string?>();
 
-        PlaywrightRunner.ApplyAutomationEnv(env, profile: "infinity",
+        PlaywrightRunner.ApplyAutomationEnv(env, profile: "staging-eu",
             baseUrl: "https://api.example.test", bearerToken: "tok-123");
 
-        Assert.Equal("infinity", env["AUTOMATION_PROFILE"]);
+        Assert.Equal("staging-eu", env["AUTOMATION_PROFILE"]);
         Assert.Equal("https://api.example.test", env["AUTOMATION_BASE_URL"]);
         Assert.Equal("https://api.example.test", env["BASE_URL"]);
         Assert.Equal("tok-123", env["AUTOMATION_BEARER_TOKEN"]);
@@ -28,9 +28,9 @@ public sealed class PlaywrightRunnerTests
     {
         var env = new Dictionary<string, string?>();
 
-        PlaywrightRunner.ApplyAutomationEnv(env, profile: "ideal", baseUrl: null, bearerToken: "");
+        PlaywrightRunner.ApplyAutomationEnv(env, profile: "staging-us", baseUrl: null, bearerToken: "");
 
-        Assert.Equal("ideal", env["AUTOMATION_PROFILE"]);
+        Assert.Equal("staging-us", env["AUTOMATION_PROFILE"]);
         Assert.False(env.ContainsKey("AUTOMATION_BASE_URL"));
         Assert.False(env.ContainsKey("BASE_URL"));
         Assert.False(env.ContainsKey("AUTOMATION_BEARER_TOKEN"));
@@ -53,7 +53,7 @@ public sealed class PlaywrightRunnerTests
     {
         var env = new Dictionary<string, string?>();
 
-        PlaywrightRunner.ApplyAutomationEnv(env, profile: "infinity",
+        PlaywrightRunner.ApplyAutomationEnv(env, profile: "staging-eu",
             baseUrl: "https://app.example.test", bearerToken: null,
             appUrl: "https://app.example.test", appUsername: "qa", appPassword: "secret");
 

@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 using QaAutomation.Core.Configuration;
@@ -5,11 +6,11 @@ using QaAutomation.Infrastructure.QaLoop;
 
 namespace QaAutomation.Tests;
 
-/// <summary>INT-401 — seed impact-map from build-qa.yml; path sim selects Deals (+ deps).</summary>
+/// <summary>INT-401 — seed impact-map from build-qa.yml; path sim selects Orders (+ deps).</summary>
 public sealed class ImpactMapServiceTests
 {
     [Fact]
-    public void ParseIncludes_reads_Lead_style_paths()
+    public void ParseIncludes_reads_service_style_paths()
     {
         const string yaml = """
             trigger:
@@ -18,10 +19,10 @@ public sealed class ImpactMapServiceTests
                 - qa
               paths:
                 include:
-                - Lead/src/*
+                - orders/src/*
                 - shared/src/*
                 - customer/src/*
-                - dealer/src/*
+                - store/src/*
 
             pool:
               vmImage: 'windows-latest'
@@ -29,29 +30,29 @@ public sealed class ImpactMapServiceTests
 
         var includes = BuildQaPathIncludeParser.ParseIncludes(yaml);
         Assert.Equal(4, includes.Count);
-        Assert.Contains("Lead/src/*", includes);
-        Assert.Contains("dealer/src/*", includes);
+        Assert.Contains("orders/src/*", includes);
+        Assert.Contains("store/src/*", includes);
         Assert.DoesNotContain("qa", includes);
     }
 
     [Fact]
-    public void Seed_and_simulate_selects_deals_for_Lead_and_deps()
+    public void Seed_and_simulate_selects_orders_for_service_and_deps()
     {
         var repo = Path.Combine(Path.GetTempPath(), "impact_repo_" + Guid.NewGuid().ToString("N"));
         var auto = Path.Combine(repo, "automation");
-        var leadYmlDir = Path.Combine(repo, "Lead", "build");
+        var ordersYmlDir = Path.Combine(repo, "orders", "build");
         Directory.CreateDirectory(auto);
-        Directory.CreateDirectory(leadYmlDir);
+        Directory.CreateDirectory(ordersYmlDir);
         Directory.CreateDirectory(Path.Combine(auto, "resources"));
 
-        File.WriteAllText(Path.Combine(leadYmlDir, "build-qa.yml"), """
+        File.WriteAllText(Path.Combine(ordersYmlDir, "build-qa.yml"), """
             trigger:
               paths:
                 include:
-                - Lead/src/*
+                - orders/src/*
                 - shared/src/*
                 - customer/src/*
-                - dealer/src/*
+                - store/src/*
             pool:
               vmImage: ubuntu-latest
             """);
@@ -63,20 +64,20 @@ public sealed class ImpactMapServiceTests
             var svc = new ImpactMapService(adapter, NullLogger<ImpactMapService>.Instance);
 
             var seed = svc.SeedFromBuildQa();
-            Assert.Contains("deals", seed.UnitsSeeded);
+            Assert.Contains("orders", seed.UnitsSeeded);
             Assert.True(seed.PathPrefixCount >= 4);
             Assert.True(File.Exists(Path.Combine(auto, "resources", "impact-map.json")));
 
-            var leadHit = svc.Simulate(["Lead/src/Target.Crm.Lead/Deal/DealService.cs"]);
-            Assert.False(leadHit.UsedSmokeFallback);
-            Assert.Contains("@deals", leadHit.SelectedTags);
-            Assert.Equal("@deals", leadHit.Grep);
+            var ordersHit = svc.Simulate(["orders/src/Shop.Orders/Orders/OrderService.cs"]);
+            Assert.False(ordersHit.UsedSmokeFallback);
+            Assert.Contains("@orders", ordersHit.SelectedTags);
+            Assert.Equal("@orders", ordersHit.Grep);
 
-            var sharedHit = svc.Simulate(["shared/src/Target.Crm.Shared/Foo.cs"]);
-            Assert.Contains("@deals", sharedHit.SelectedTags);
+            var sharedHit = svc.Simulate(["shared/src/Shop.Shared/Foo.cs"]);
+            Assert.Contains("@orders", sharedHit.SelectedTags);
 
-            var feHit = svc.Simulate(["web-app/src/target-crm/src/components/deals/DealList.tsx"]);
-            Assert.Contains("@deals", feHit.SelectedTags);
+            var feHit = svc.Simulate(["storefront/src/components/orders/OrderList.tsx"]);
+            Assert.Contains("@orders", feHit.SelectedTags);
 
             var unrelated = svc.Simulate(["docs/readme.md"]);
             Assert.True(unrelated.UsedSmokeFallback);
@@ -93,15 +94,15 @@ public sealed class ImpactMapServiceTests
     {
         var repo = Path.Combine(Path.GetTempPath(), "impact_msg_" + Guid.NewGuid().ToString("N"));
         var auto = Path.Combine(repo, "automation");
-        Directory.CreateDirectory(Path.Combine(repo, "Lead", "build"));
+        Directory.CreateDirectory(Path.Combine(repo, "orders", "build"));
         Directory.CreateDirectory(Path.Combine(repo, "messaging", "build"));
         Directory.CreateDirectory(Path.Combine(auto, "resources"));
 
-        File.WriteAllText(Path.Combine(repo, "Lead", "build", "build-qa.yml"), """
+        File.WriteAllText(Path.Combine(repo, "orders", "build", "build-qa.yml"), """
             trigger:
               paths:
                 include:
-                - Lead/src/*
+                - orders/src/*
                 - shared/src/*
             pool:
               vmImage: ubuntu-latest
@@ -113,7 +114,7 @@ public sealed class ImpactMapServiceTests
                 - messaging/src/*
                 - shared/src/*
                 - customer/src/*
-                - dealer/src/*
+                - store/src/*
             pool:
               vmImage: ubuntu-latest
             """);
@@ -125,21 +126,21 @@ public sealed class ImpactMapServiceTests
             var svc = new ImpactMapService(adapter, NullLogger<ImpactMapService>.Instance);
 
             var seed = svc.SeedFromBuildQa();
-            Assert.Contains("deals", seed.UnitsSeeded);
+            Assert.Contains("orders", seed.UnitsSeeded);
             Assert.Contains("messaging", seed.UnitsSeeded);
             // No empty modules/messaging scaffold — only resources/impact-map.json
             Assert.False(Directory.Exists(Path.Combine(auto, "modules", "messaging")));
 
-            var msgHit = svc.Simulate(["messaging/src/Target.Crm.Messaging/Api/Foo.cs"]);
+            var msgHit = svc.Simulate(["messaging/src/Shop.Messaging/Api/Foo.cs"]);
             Assert.Contains("@messaging", msgHit.SelectedTags);
-            Assert.DoesNotContain("@deals", msgHit.SelectedTags);
+            Assert.DoesNotContain("@orders", msgHit.SelectedTags);
 
-            var feHit = svc.Simulate(["web-app/src/target-crm/src/components/messaging/components/messenger.tsx"]);
+            var feHit = svc.Simulate(["storefront/src/components/messaging/components/messenger.tsx"]);
             Assert.Contains("@messaging", feHit.SelectedTags);
 
             // Shared deps can hit both units once both are seeded
             var shared = svc.Simulate(["shared/src/X.cs"]);
-            Assert.Contains("@deals", shared.SelectedTags);
+            Assert.Contains("@orders", shared.SelectedTags);
             Assert.Contains("@messaging", shared.SelectedTags);
             Assert.Contains("|", shared.Grep);
 
@@ -154,23 +155,37 @@ public sealed class ImpactMapServiceTests
     }
 
     [Fact]
-    public void Live_CRM_seed_selects_deals_when_env_set()
+    public void Live_product_seed_selects_configured_units_when_env_set()
     {
+        // Optional live check against a real product checkout + its private catalog — skip silently
+        // unless both ADO_LIVE_AUTOMATION_ROOT and PRODUCT_CATALOG_FILE point at existing paths.
         var auto = Environment.GetEnvironmentVariable("ADO_LIVE_AUTOMATION_ROOT");
-        if (string.IsNullOrWhiteSpace(auto) || !Directory.Exists(auto))
-            return; // optional live check — skip silently when unset
+        var catalogFile = Environment.GetEnvironmentVariable(ProductCatalogOptions.FileEnvVar);
+        if (string.IsNullOrWhiteSpace(auto) || !Directory.Exists(auto)
+            || string.IsNullOrWhiteSpace(catalogFile) || !File.Exists(catalogFile))
+            return;
+
+        using var doc = System.Text.Json.JsonDocument.Parse(File.ReadAllText(catalogFile));
+        var catalog = doc.RootElement.GetProperty(ProductCatalogOptions.SectionName)
+            .Deserialize<ProductCatalogOptions>(new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true })!;
+        Assert.NotEmpty(catalog.ImpactSeeds);
 
         var adapter = new ScriptPathAdapter(
             new StaticOptionsMonitor<QaLoopOptions>(new QaLoopOptions { AutomationRoot = auto }));
-        var svc = new ImpactMapService(adapter, NullLogger<ImpactMapService>.Instance);
+        var svc = new ImpactMapService(adapter, NullLogger<ImpactMapService>.Instance, Options.Create(catalog));
         var seed = svc.SeedFromBuildQa();
-        Assert.Contains("deals", seed.UnitsSeeded);
-        Assert.Contains("messaging", seed.UnitsSeeded);
-        Assert.Contains("@deals", svc.Simulate(["Lead/src/a.cs"]).SelectedTags);
-        Assert.Contains("@messaging", svc.Simulate(["messaging/src/b.cs"]).SelectedTags);
-        Assert.Contains("@deals", svc.Simulate(["customer/src/b.cs"]).SelectedTags);
+        foreach (var unit in catalog.ImpactSeeds.Select(s => s.Unit).Distinct())
+            Assert.Contains(unit, seed.UnitsSeeded);
+        // Each seed's service folder selects that seed's tag.
+        foreach (var s in catalog.ImpactSeeds)
+        {
+            var serviceDir = s.BuildQaRelative.Split('/')[0];
+            Assert.Contains(s.Tag, svc.Simulate([$"{serviceDir}/src/a.cs"]).SelectedTags);
+        }
         Assert.Equal("@smoke", svc.Simulate(["unrelated/readme.md"]).Grep);
-        Assert.False(Directory.Exists(Path.Combine(auto, "modules", "messaging")),
-            "INT-501 must not empty-scaffold modules/messaging");
+        // INT-501: seeding never empty-scaffolds a module folder for units after the first.
+        foreach (var unit in catalog.ImpactSeeds.Skip(1).Select(s => s.Unit))
+            Assert.False(Directory.Exists(Path.Combine(auto, "modules", unit)) && !Directory.EnumerateFileSystemEntries(Path.Combine(auto, "modules", unit)).Any(),
+                $"INT-501 must not empty-scaffold modules/{unit}");
     }
 }

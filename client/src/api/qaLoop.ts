@@ -40,7 +40,7 @@ export interface FrontendModule {
   url: string
 }
 
-/** First-class automation unit for New Scan (includes nested CPQ / Data Review / Feedback). */
+/** First-class automation unit for New Scan (includes nested surfaces under a side-menu parent). */
 export interface AutomationUnitChoice {
   slug: string
   displayName: string

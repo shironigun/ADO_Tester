@@ -363,7 +363,7 @@ export function QaLoopStartForm({ onStarted, onError, onClose }: StartFormProps)
               helperText={unitsLoading ? 'Loading units…'
                 : unit
                   ? `${unit.slug} · ${unit.routePath}`
-                  : 'Includes nested units (e.g. CPQ+ under Deals). Data Review / Feedback deferred.'} />}
+                  : 'Includes nested units (a surface listed under its side-menu parent).'} />}
           />
         ) : (
           <Stack direction="row" spacing={1} sx={{ alignItems: 'flex-start' }}>

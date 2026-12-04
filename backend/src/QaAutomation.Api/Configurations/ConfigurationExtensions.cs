@@ -21,6 +21,40 @@ public static class ConfigurationExtensions
     /// <summary>Vite dev origins: 5173 default, 5174 fallback when 5173 is taken (spec §5.4).</summary>
     private static readonly string[] DevOrigins = { "http://localhost:5173", "http://localhost:5174" };
 
+    /// <summary>
+    /// Layers the product catalog JSON (automation units + impact-map seeds, a <c>ProductCatalog</c>
+    /// section) over appsettings. File = env <c>PRODUCT_CATALOG_FILE</c> (absolute, or relative to the
+    /// repo root) else the git-ignored <c>config/product-catalog.local.json</c>, found by walking up from
+    /// the content root (same idea as the <c>.env</c> TraversePath). Missing file → fictional defaults.
+    /// </summary>
+    public static IConfigurationBuilder AddProductCatalogFile(this IConfigurationBuilder config, string contentRoot)
+    {
+        var configured = Environment.GetEnvironmentVariable(ProductCatalogOptions.FileEnvVar);
+        var relative = string.IsNullOrWhiteSpace(configured)
+            ? ProductCatalogOptions.DefaultLocalFile
+            : configured.Trim();
+
+        string? path = null;
+        if (Path.IsPathRooted(relative))
+            path = relative;
+        else
+        {
+            foreach (var start in new[] { contentRoot, Directory.GetCurrentDirectory() })
+            {
+                for (var dir = new DirectoryInfo(start); dir is not null; dir = dir.Parent)
+                {
+                    var candidate = Path.Combine(dir.FullName, relative);
+                    if (File.Exists(candidate)) { path = candidate; break; }
+                }
+                if (path is not null) break;
+            }
+        }
+
+        if (path is not null)
+            config.AddJsonFile(path, optional: true, reloadOnChange: false);
+        return config;
+    }
+
     public static IServiceCollection AddCustomControllers(this IServiceCollection services)
     {
         services.AddControllers()
